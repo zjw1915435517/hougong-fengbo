@@ -649,6 +649,177 @@
     #flipBtn.ready{animation:none;}
     .flipInner{transition:none;}
   }
+
+  /* ===== 第二十四版：游戏首页 · 翻牌子选牌 ===== */
+  .bigBtn:disabled{filter:grayscale(.8) brightness(.82); box-shadow:none; cursor:not-allowed;}
+  .flipPick{
+    margin:10px 0 4px; text-align:left; border:2px solid rgba(51,48,42,.55); border-radius:12px;
+    background:rgba(255,253,246,.55); padding:10px 10px 7px;
+  }
+  .flipPickHead{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .flipPickTitle{
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:21px; letter-spacing:3px;
+    color:#1d4a36; line-height:1.2;
+  }
+  .flipPickCount{
+    flex:0 0 auto; background:linear-gradient(180deg,#2e6b4f,#1d4a36); color:#fff8e6;
+    border:1.8px solid #33302a; border-radius:999px; padding:1px 10px;
+    font-size:12.5px; font-weight:900; letter-spacing:1px; line-height:1.6;
+  }
+  .flipPickHint{font-size:12px; line-height:1.5; color:#4c5a4e; font-weight:600; margin:3px 0 8px;}
+  .flipPickGrid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .flipPickCard{
+    position:relative; display:flex; align-items:center; gap:8px; text-align:left;
+    min-height:62px; padding:8px 9px; border-radius:10px;
+    border:2px solid rgba(51,48,42,.5); touch-action:manipulation;
+  }
+  .flipPickCard.good{
+    background:linear-gradient(180deg,#fff6d8,#f3d98b); color:var(--ink);
+    box-shadow:inset 0 0 0 1.5px rgba(201,162,39,.55);
+  }
+  .flipPickCard.bad{
+    background:linear-gradient(180deg,#5a2e2a,#3d2126); color:#f3d9d0;
+    box-shadow:inset 0 0 0 1.5px rgba(176,58,46,.6);
+  }
+  .flipPickCard.selected{
+    border-color:var(--gold);
+    box-shadow:0 0 0 2px rgba(231,198,90,.9), 0 4px 10px rgba(60,40,10,.35);
+  }
+  .flipPickCard:not(.selected){opacity:.45; filter:grayscale(.55);}
+  .flipPickIcon{
+    flex:0 0 34px; text-align:center;
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:29px; line-height:1.1;
+  }
+  .flipPickCard.good .flipPickIcon{color:#b84a2e;}
+  .flipPickCard.bad .flipPickIcon{color:#ff9a7a;}
+  .flipPickMain{flex:1; min-width:0;}
+  .flipPickName{display:block; font-size:15px; font-weight:900; letter-spacing:1.5px; line-height:1.3;}
+  .flipPickDesc{display:block; font-size:11.5px; font-weight:600; line-height:1.4; opacity:.88;}
+  .flipPickCheck{
+    position:absolute; top:-7px; right:-5px; width:21px; height:21px; border-radius:50%;
+    display:none; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#2e6b4f,#1d4a36); color:#fff8e6;
+    border:2px solid #33302a; font-size:12px; font-weight:900; line-height:1;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .flipPickCard.selected .flipPickCheck{display:flex;}
+  .flipPickWarn{
+    min-height:17px; margin-top:4px; text-align:center;
+    font-size:12.5px; font-weight:900; letter-spacing:1px; color:#b03a2e; line-height:1.4;
+  }
+  /* 首页：宫廷场景（纯 CSS 绘制，与鼠尾草手绘配色协调）+ 两入口 */
+  .homePanel{padding:14px 14px 12px;}
+  .homePanel h1{font-size:38px; letter-spacing:7px; text-indent:7px;}
+  .homePanel .tagline{font-size:12.5px; margin:3px 0 10px;}
+  .palaceScene{
+    position:relative; height:332px; border:2.5px solid #33302a; border-radius:14px; overflow:hidden;
+    background:
+      repeating-linear-gradient(63deg, rgba(70,84,72,.08) 0 1px, transparent 1px 11px),
+      linear-gradient(180deg,#dfe5d2 0%,#c9d4c0 46%,#aebba4 72%,#9fb09c 100%);
+    box-shadow:inset 0 0 0 2px rgba(251,247,236,.35), 0 6px 16px rgba(46,51,44,.3);
+  }
+  .palaceScene .sun{position:absolute; right:34px; top:26px; width:44px; height:44px; border-radius:50%;
+    background:radial-gradient(circle at 42% 40%, #fff3cf, #e7c65a 78%); border:2px solid rgba(138,109,47,.65);
+    box-shadow:0 0 22px rgba(231,198,90,.75);}
+  .palaceScene .cloud{position:absolute; height:15px; border-radius:999px; background:rgba(251,247,236,.85);
+    box-shadow:18px 5px 0 -3px rgba(251,247,236,.8), -16px 6px 0 -4px rgba(251,247,236,.75);}
+  .palaceScene .cloud.c1{left:30px; top:34px; width:66px;}
+  .palaceScene .cloud.c2{left:118px; top:66px; width:48px; opacity:.75;}
+  .palaceScene .tree{position:absolute; bottom:86px; width:74px; height:74px; border-radius:50% 50% 46% 46%;
+    background:radial-gradient(circle at 38% 32%, #7d9478, #55694f 72%); border:2px solid rgba(51,48,42,.55);}
+  .palaceScene .tree.t1{left:-16px;} .palaceScene .tree.t2{right:-16px; bottom:96px; width:62px; height:62px;}
+  .palaceScene .sideWall{position:absolute; bottom:52px; width:21%; height:74px;
+    background:repeating-linear-gradient(0deg, rgba(93,58,58,.16) 0 1.5px, transparent 1.5px 15px),
+      linear-gradient(180deg,#c0856d,#a96a52);
+    border:2px solid #33302a;}
+  .palaceScene .sideWall.l{left:0; border-left:none; border-radius:0 4px 0 0;}
+  .palaceScene .sideWall.r{right:0; border-right:none; border-radius:4px 0 0 0;}
+  .palaceScene .sideWall::before{content:""; position:absolute; left:-4px; right:-4px; top:-13px; height:13px;
+    background:repeating-linear-gradient(90deg, rgba(251,247,236,.14) 0 2px, transparent 2px 10px),
+      linear-gradient(180deg,#4c554d,#39423a);
+    border:2px solid #33302a; border-radius:3px;}
+  .palaceScene .roofMain{position:absolute; left:9%; right:9%; top:52px; height:62px;
+    background:repeating-linear-gradient(90deg, rgba(251,247,236,.13) 0 2px, transparent 2px 11px),
+      linear-gradient(180deg,#55645a,#39423a 78%);
+    border:2.5px solid #33302a;
+    clip-path:polygon(0 88%,6% 62%,18% 72%,30% 30%,42% 14%,50% 6%,58% 14%,70% 30%,82% 72%,94% 62%,100% 88%,96% 100%,4% 100%);}
+  .palaceScene .ridge{position:absolute; left:50%; top:44px; transform:translateX(-50%);
+    width:56px; height:13px; border-radius:4px 4px 2px 2px;
+    background:linear-gradient(180deg,#c85a38,#a8432a); border:2px solid #33302a;}
+  .palaceScene .upperWall{position:absolute; left:17%; right:17%; top:112px; height:56px;
+    background:linear-gradient(180deg,#f4eedd,#e7dbc0); border:2.5px solid #33302a; border-top:none;}
+  .palaceScene .pillar{position:absolute; top:0; bottom:0; width:11px;
+    background:linear-gradient(90deg,#a8432a,#c85a38,#a8432a);}
+  .palaceScene .lattice{position:absolute; top:9px; width:44px; height:38px;
+    background:repeating-linear-gradient(90deg, rgba(61,56,48,.75) 0 2px, transparent 2px 11px),
+      repeating-linear-gradient(0deg, rgba(61,56,48,.75) 0 2px, transparent 2px 11px),
+      linear-gradient(180deg,#fdf6e0,#f0dfba);
+    border:2px solid #33302a;}
+  .palaceScene .plaque{position:absolute; left:50%; top:118px; transform:translateX(-50%);
+    background:linear-gradient(180deg,#c85a38,#a8432a); color:#fff8e6; border:2px solid #33302a;
+    border-radius:6px; padding:2px 14px 4px; white-space:nowrap;
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:21px; letter-spacing:6px; text-indent:6px;
+    box-shadow:0 3px 8px rgba(60,30,15,.4);}
+  .palaceScene .roofLow{position:absolute; left:6%; right:6%; top:166px; height:40px;
+    background:repeating-linear-gradient(90deg, rgba(251,247,236,.13) 0 2px, transparent 2px 11px),
+      linear-gradient(180deg,#4c554d,#333d35 80%);
+    border:2.5px solid #33302a;
+    clip-path:polygon(0 82%,7% 48%,22% 62%,50% 26%,78% 62%,93% 48%,100% 82%,97% 100%,3% 100%);}
+  .palaceScene .gateWall{position:absolute; left:13%; right:13%; top:204px; height:82px;
+    background:repeating-linear-gradient(0deg, rgba(93,58,58,.13) 0 1.5px, transparent 1.5px 16px),
+      linear-gradient(180deg,#cf9076,#b9785a);
+    border:2.5px solid #33302a; border-top:none;}
+  .palaceScene .gate{position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    width:92px; height:76px; border:2.5px solid #33302a; border-bottom:none;
+    border-radius:44px 44px 0 0; overflow:hidden;
+    background:linear-gradient(90deg,#8e3524 0 49%,#5d2418 49% 51%,#a8432a 51% 100%);}
+  .palaceScene .gate::before{content:""; position:absolute; inset:9px 11px 0;
+    background:radial-gradient(circle, #e7c65a 2.6px, transparent 3.2px) 0 0/17px 17px;}
+  .palaceScene .gateRing{position:absolute; top:40px; width:15px; height:15px; border-radius:50%;
+    border:3px solid var(--gold2); background:transparent; box-shadow:0 1px 3px rgba(0,0,0,.45);}
+  .palaceScene .lantern{position:absolute; top:212px; width:27px; height:34px; border-radius:50%;
+    background:radial-gradient(circle at 50% 36%, #ffb37a, #c23a2a 74%); border:2px solid #7a2d1c;
+    box-shadow:0 0 18px rgba(240,138,75,.85);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff3d6; font-family:"Ma Shan Zheng","STKaiti",serif; font-size:15px;}
+  .palaceScene .lantern::before{content:""; position:absolute; left:50%; top:-14px; width:2px; height:14px;
+    background:rgba(51,48,42,.8);}
+  .palaceScene .lantern.l{left:19%;} .palaceScene .lantern.r{right:19%;}
+  .palaceScene .steps{position:absolute; left:50%; bottom:22px; transform:translateX(-50%);
+    width:150px; height:26px;
+    background:repeating-linear-gradient(0deg, rgba(51,48,42,.55) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg,#e6ebdf,#c9d4c0);
+    border:2px solid #33302a; clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);}
+  .palaceScene .ground{position:absolute; left:0; right:0; bottom:0; height:24px;
+    background:repeating-linear-gradient(90deg, rgba(70,84,72,.28) 0 2px, transparent 2px 34px),
+      linear-gradient(180deg,#bcc9b9,#9fb09c);
+    border-top:2px solid rgba(51,48,42,.6);}
+  .homeHint{min-height:20px; margin-top:8px; text-align:center;
+    font-size:12.5px; font-weight:900; letter-spacing:1px; color:#b03a2e; line-height:1.5;}
+  .homeBtns{display:flex; gap:10px; margin-top:2px;}
+  .homeBtns .bigBtn{flex:1.35; width:auto; padding:12px 6px; font-size:21px; letter-spacing:4px;}
+  #bagBtn{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:7px;
+    padding:8px 6px; border-radius:12px; border:2.5px solid #33302a; color:#fff8e6;
+    background:repeating-linear-gradient(63deg, rgba(255,248,230,.06) 0 1px, transparent 1px 9px),
+      linear-gradient(180deg,#2e6b4f,#1d4a36 60%,#173d2c);
+    box-shadow:0 4px 0 #33302a, inset 0 0 0 2px rgba(231,198,90,.8);
+    font-size:19px; font-weight:900; letter-spacing:3px;
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;
+  }
+  #bagBtn:active{transform:translateY(3px); box-shadow:0 1px 0 #33302a, inset 0 0 0 2px rgba(231,198,90,.9);}
+  #bagBtn small{display:block; font-size:11px; font-weight:900; letter-spacing:1px; color:var(--gold2);
+    font-family:"Noto Serif SC","Songti SC",serif; line-height:1.3;}
+  /* 背包面板：翻牌子选牌收在这里，不铺在首页 */
+  #bagOverlay{z-index:55;}
+  .bagPanel .flipPick{margin-top:4px; padding:9px 9px 6px;}
+  .bagPanel .flipPickTitle{font-size:19px;}
+  .bagPanel .flipPickHint{font-size:11.5px; margin:2px 0 7px;}
+  .bagPanel .flipPickCard{min-height:56px; padding:7px 8px;}
+  .bagPanel .flipPickIcon{flex-basis:30px; font-size:26px;}
+  .bagPanel .flipPickName{font-size:14px;}
+  .bagPanel .flipPickDesc{font-size:11px;}
+  .bagPanel .bigBtn{margin-top:10px;}
 </style>
 </head>
 <body>
@@ -707,16 +878,55 @@
   <div id="banner"><div class="bInner"><div class="bMain" id="bannerMain"></div><div class="bSub" id="bannerSub"></div></div></div>
 
   <div class="overlay" id="startOverlay">
-    <div class="panel">
+    <div class="panel homePanel">
       <h1>后宫风波</h1>
       <div class="tagline">无限模式 · 独自守胖橘，撑到撑不住为止</div>
-      <div class="howto">
-        <b>只靠拖动</b>：把备战区的字拖到空格松手摆放，拖到已有单位的格子即<b>换人</b>，被换下的字回到备战区；场上单位拖动移动、互换，同字同级拖到一起<b>合成</b>升级，把<b>册封圣旨卷轴</b>拖到深色格松手，解锁该格（变白）。点按不能摆放或换位，轻点场上单位只查看信息与攻击范围。人物登场后也可<b>单独拖动名字里的一个字</b>换位置：拖走一字人物暂时解除，等级保留在字牌上，在新位置重新凑齐名字即重新登场。<br>
-        花赏银<b>请人</b>刷新备战区，未摆放的字会被整组替换。<b>翻牌子</b>：请人右侧的「妃」牌开局即可点、之后每 60 秒一次，三张绿头牌任选一张翻开，好坏听天由命（赏银、人物单字、圣旨、胖橘加血，或小怪生命翻倍、胖橘扣血、封掉一格），选牌时战斗暂停；胖橘血量可叠加、无上限。兵种：<b>刀 · 骑 · 枪 · 弓</b>，<b>最高 5 级</b>；人物全名横排或竖排相邻即登场，再凑齐整套持续升级，<b>人物升级不限</b>，等级是牌面右上角的小数字。<br>
-        小怪「<b>卒</b>」沿浅色 <b>W 形路径</b>从左上宫门先下行、再上到中间峰顶、再下行、最后上行到右上胖橘，白色 12 格分散在路线两侧凹口初始可用（每组至少两格，左右上凹口各有横排三格可凑三字人名）、深色格用圣旨卷轴逐格解锁，碰到胖橘扣一血；每五波一位 BOSS「<b>赐死</b>」压阵，突破即结束。兵种打法：<b>刀</b>单体暴击、<b>弓</b>单体远程、<b>枪</b>直线贯穿、<b>骑</b>范围击退。背景音乐循环播放，右上角可开关；<b>甄嬛</b>、<b>华妃</b>、<b>皇后</b>登场与升级时另有专属音频，背景音乐会自动降低。
+      <div class="palaceScene" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud c1"></div><div class="cloud c2"></div>
+        <div class="tree t1"></div><div class="tree t2"></div>
+        <div class="sideWall l"></div><div class="sideWall r"></div>
+        <div class="ridge"></div>
+        <div class="roofMain"></div>
+        <div class="upperWall">
+          <div class="pillar" style="left:0"></div><div class="pillar" style="right:0"></div>
+          <div class="lattice" style="left:20px"></div><div class="lattice" style="right:20px"></div>
+        </div>
+        <div class="plaque">养心殿</div>
+        <div class="roofLow"></div>
+        <div class="gateWall">
+          <div class="gate">
+            <div class="gateRing" style="left:24px"></div><div class="gateRing" style="right:24px"></div>
+          </div>
+        </div>
+        <div class="lantern l">宫</div><div class="lantern r">宫</div>
+        <div class="steps"></div>
+        <div class="ground"></div>
       </div>
-      <div class="roster" id="roster"></div>
-      <button class="bigBtn" id="startBtn">入 宫 迎 战</button>
+      <div class="homeHint" id="homeHint" role="status"></div>
+      <div class="homeBtns">
+        <button class="bigBtn" id="startBtn">入宫选妃</button>
+        <button id="bagBtn" aria-label="打开背包，选择本局带哪些翻牌子牌子">
+          <span>背包<small id="bagCount">牌子 6/6</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="bagOverlay">
+    <div class="panel bagPanel">
+      <h2>背 包</h2>
+      <div class="tagline">翻牌子 · 选牌 — 本局只翻带上的牌</div>
+      <section class="flipPick" aria-label="翻牌子选牌">
+        <div class="flipPickHead">
+          <span class="flipPickTitle">翻牌子 · 选牌</span>
+          <span class="flipPickCount" id="flipPickCount">已带 6/6</span>
+        </div>
+        <div class="flipPickHint">点按牌子切换带 / 不带，带上的描金边打勾；至少带 3 张才能入宫。好牌暖金、坏牌暗红。妃牌开局先冷却 120 秒，之后每 120 秒可翻一次。</div>
+        <div class="flipPickGrid" id="flipPickGrid"></div>
+        <div class="flipPickWarn" id="flipPickWarn" role="status"></div>
+      </section>
+      <button class="bigBtn" id="bagCloseBtn">关 闭 · 回 首 页</button>
     </div>
   </div>
 
@@ -741,6 +951,7 @@
       </div>
       <div class="personsGot" id="statPersons"></div>
       <button class="bigBtn" id="againBtn">再 守 一 局</button>
+      <button class="ghostBtn" id="endHomeBtn">回首页</button>
     </div>
   </div>
 
@@ -932,7 +1143,7 @@ function makeSide(){
 function newGame(){
   G = {
     state:"ready", time:0, wave:1, sellMode:false,
-    muted:false, flipCd:0, flipOpen:false, enemyHpMult:1, eliteTimer:96,   /* 精英卒第4波起（90秒后）出现，首只约96秒 */ bossCount:0, bannerQueue:[], bannerBusy:false,
+    muted:false, flipCd:FLIP_CD, flipOpen:false, eliteTimer:96,   /* 翻牌子开局直接进 120 秒 CD（FLIP_CD 在翻牌子段定义，newGame 只在脚本末尾/开局时调用） */   /* 精英卒第4波起（90秒后）出现，首只约96秒 */ bossCount:0, bannerQueue:[], bannerBusy:false,
     prevBest:BEST.wave, player:makeSide()
   };
 }
@@ -1960,7 +2171,7 @@ function checkActivation(side, opts){
 
 function spawnEnemy(side, typeName){
   var d=ENEMIES[typeName];
-  var hp = Math.round(enemyHp(typeName)*(G.enemyHpMult||1));   /* 300 × 1.31^(波次-1) × 种类系数，BOSS×36（第十五版）；翻牌子「风波加倍」再乘 enemyHpMult */
+  var hp = enemyHp(typeName);   /* 300 × 1.31^(波次-1) × 种类系数，BOSS×36（第十五版） */
   var el=document.createElement("div");
   var strengthCls = d.cls ? d.cls : (d.coeff>=1.5 ? "strong" : (d.speed>=34 ? "fast" : ""));
   el.className="enemy "+strengthCls;
@@ -2256,7 +2467,24 @@ function loop(ts){
   hudTimer-=dt;
   if(hudTimer<=0 && G.state==="playing"){ hudTimer=0.25; renderHUD(); renderSide(G.player); }
 }
+function goHome(){
+  /* 回游戏首页重新选牌：停掉对局、重置棋盘到待开局状态，选牌保留本次打开期间的选择 */
+  bagClosedAt=Date.now();   /* 防同一次点按的尾随 click 落到首页按钮上误开局/误开背包 */
+  hideInfo(); stopVoiceAudio();
+  flipTimers.forEach(clearTimeout); flipTimers=[];
+  var muted=G?G.muted:false;
+  newGame(); G.muted=muted;
+  buildField(G.player,$("fieldPlayer"));
+  $("endOverlay").classList.add("hidden");
+  $("pauseOverlay").classList.add("hidden");
+  $("flipOverlay").classList.add("hidden");
+  $("bagOverlay").classList.add("hidden");
+  renderFlipPick();
+  renderAll();
+  $("startOverlay").classList.remove("hidden");
+}
 function startGame(){
+  if(flipSelectedCount()<FLIP_MIN){ goHome(); return; }   /* 至少带 3 张牌子才能开局 */
   /* 先关遮罩再建场渲染：任一渲染环节在旧内核出问题，也不会卡在开始界面像没反应 */
   $("startOverlay").classList.add("hidden");
   $("endOverlay").classList.add("hidden");
@@ -2294,39 +2522,128 @@ function endGame(reason){
 }
 
 
-/* ================= 翻牌子（第二十三版特殊机制） =================
-   入口：请人右侧绿头牌「妃」。开局即可用，点开后进入 60 秒冷却
-   （FLIP_CD 可调），牌面右上角显示倒计时秒数、变暗；冷却完恢复
-   高亮呼吸。冷却只在对局进行中走（loop 内扣，选牌/暂停/结算停）。
+/* ================= 翻牌子（第二十三版机制，第二十四版调整） =================
+   入口：请人右侧绿头牌「妃」。开局不可用、进入对局直接进
+   120 秒冷却（FLIP_CD 可调，newGame 里 flipCd=FLIP_CD），
+   120 秒后首次可用；每次翻完再冷却 120 秒。牌面右上角显示
+   倒计时秒数、冷却中变暗，冷却完恢复高亮呼吸。冷却只在对局
+   进行中走（loop 内扣，选牌/暂停/结算/首页停）。
+   首页与背包：正式进入游戏前先到游戏首页（startOverlay，宫廷
+   场景+「入宫选妃」「背包」两入口，无规则说明）；选牌收进背包
+   面板（bagOverlay），把 FLIP_EVENTS 全部牌子列成卡片（好牌暖金、
+   坏牌暗红），点按切换带/不带，带上的描金边+勾选、没带上的
+   变暗；默认全带，至少带 FLIP_MIN=3 张才能开局（不足时入宫选妃
+   禁用，首页小提示「背包里至少带 3 张牌子」），显示「已带 X/总数」。
+   选择保存在内存变量 flipSelected 里，并写入 localStorage 跨次
+   打开记住（初始化时读取、只认 FLIP_EVENTS 里现有的事件 id，
+   以后新增的牌子没记录默认带上）；存储不可用（微信等环境）时
+   读写静默失败、降级为默认全带，本次打开期间仍沿用内存选择。
    流程：点妃牌 → 弹出三张扣着的绿头牌（背面一致）→ 任选一张翻开，
    显示事件名+实际效果并立即生效；约 0.55 秒后另外两张也翻开
    （变暗+「未选」标，只展示不生效）；约 2.6 秒自动关闭，
    翻开 0.6 秒后轻点任意处也可提前关闭。选牌期间 G.flipOpen 使
    loop 停摆：怪物、波次、精英计时、冷却全部暂停。
-   事件池 FLIP_EVENTS 等概率（w 均为 1，改 w 即可调权重），
-   三张牌各独立抽一个、可重复，玩家只能选一张。
-   好事件 4：天降单字（人物单字入备战区，权重沿用请人的人物权重
-   与补齐偏向 genPersonChar）/ 赏银十两（+10）/ 胖橘添寿（血量+1，
-   可叠加无上限，>3 显示 ♥×N）/ 册封圣旨（卷轴入备战区）。
-   备战区满时单字/圣旨不吞字，改为 +10 赏银（FLIP_FULL_SILVER）。
-   坏事件 3：风波加倍（本局后续新刷小怪含精英/BOSS 生命 ×2、
-   可叠加再 ×2，已在场小怪当前与上限同比例 ×2）/ 胖橘受惊
-   （血量-1，不吃护盾，可致死触发结算）/ 封宫一格（随机一个
-   已解锁且为空的格子重新锁定，需圣旨再解锁；有单位/人物字/
-   被人物跨格覆盖的格子不在候选内；无空闲可用格则不生效）。
+   抽取池 = 首页带上的牌子（flipPool），三张各独立按权重 w
+   等概率抽（w 均为 1，改 w 即可调权重）、可重复，玩家只能选一张。
+   事件池共 6 个：好 4（天降单字：人物单字入备战区，权重沿用
+   请人的人物权重与补齐偏向 genPersonChar / 赏银十两 +10 /
+   胖橘添寿 血量+1 可叠加无上限，>3 显示 ♥×N / 册封圣旨 卷轴
+   入备战区；备战区满时单字/圣旨不吞字，改为 +10 赏银
+   FLIP_FULL_SILVER）+ 坏 2（胖橘受惊 血量-1，不吃护盾，可致死
+   触发结算 / 封宫一格：随机一个已解锁且为空的格子重新锁定，
+   需圣旨再解锁，有单位/人物字/被人物跨格覆盖的格子不在候选内，
+   无空闲可用格则不生效）。第二十四版已删除「风波加倍/小怪生命
+   翻倍」事件及倍率逻辑。
    注：BOSS「赐死」突破仍按原规则直接结束（护盾可挡），
-   叠加的血量只挡普通卒与翻牌子扣血。 */
-var FLIP_CD = 60;            /* 冷却秒数 */
+   叠加的血量只挡普通卒与翻牌子扣血。
+   【以后新增牌子】只改两处：① 在下面 FLIP_EVENTS 列表里加一条
+   {id:"唯一英文id", good:true/false, w:1, icon:"牌面大字",
+    name:"事件名", desc:"效果一句话"}——首页选牌区会自动多一张
+   可选卡（默认带上），游戏内抽取池自动包含它；
+   ② 在 applyFlipEvent 里按 ev.id 加一个分支实现效果，
+   return {icon:"翻开后牌面大字", desc:"实际效果文案"}。
+   其余（选牌、计数、至少3张、抽取、翻牌动画）都不用动。 */
+var FLIP_CD = 120;           /* 冷却秒数：开局先进 CD，之后每次翻完再冷却 */
+var FLIP_MIN = 3;            /* 至少带几张牌子才能开局 */
 var FLIP_FULL_SILVER = 10;   /* 备战区满时单字/圣旨改给的赏银 */
 var FLIP_EVENTS = [
   {id:"person",    good:true,  w:1, icon:"字", name:"天降单字", desc:"随机得一个人物单字"},
   {id:"silver",    good:true,  w:1, icon:"银", name:"赏银十两", desc:"赏银 +10"},
   {id:"heart",     good:true,  w:1, icon:"♥", name:"胖橘添寿", desc:"胖橘血量 +1"},
   {id:"scroll",    good:true,  w:1, icon:"旨", name:"册封圣旨", desc:"得一个圣旨卷轴"},
-  {id:"double",    good:false, w:1, icon:"卒", name:"风波加倍", desc:"小怪生命翻倍"},
   {id:"heartLoss", good:false, w:1, icon:"伤", name:"胖橘受惊", desc:"胖橘血量 -1"},
   {id:"lock",      good:false, w:1, icon:"封", name:"封宫一格", desc:"随机一格可用地被封"}
 ];
+/* 首页选牌状态：id -> 是否带上；没记录过的牌子（包括以后新增的）默认带上 */
+var flipSelected = {};
+function flipIsSelected(ev){ return flipSelected[ev.id]!==false; }
+function flipPool(){ return FLIP_EVENTS.filter(flipIsSelected); }
+function flipSelectedCount(){ return flipPool().length; }
+/* 选牌选择跨次打开记住：切换时写入 localStorage，初始化时读取。
+   读写都 try/catch 包裹——存储不可用（微信等环境访问 localStorage
+   本身就可能抛错）时静默降级为默认全带，绝不报错、不挡开局。 */
+var FLIP_STORAGE_KEY = "hougong-fengbo:flip-selected:v1";
+function loadFlipSelected(){
+  try{
+    var raw = window.localStorage.getItem(FLIP_STORAGE_KEY);
+    if(!raw) return;
+    var saved = JSON.parse(raw);
+    if(!saved || typeof saved!=="object" || Array.isArray(saved)) return;
+    /* 只认 FLIP_EVENTS 里现有的事件 id 且值为布尔的记录，
+       已删除/改名的旧 id 忽略，新增牌子无记录默认带上 */
+    FLIP_EVENTS.forEach(function(ev){
+      if(typeof saved[ev.id]==="boolean") flipSelected[ev.id]=saved[ev.id];
+    });
+  }catch(e){ /* 存储不可用：保持 flipSelected 为空，即默认全带 */ }
+}
+function saveFlipSelected(){
+  try{
+    var saved = {};
+    FLIP_EVENTS.forEach(function(ev){ saved[ev.id]=flipIsSelected(ev); });
+    window.localStorage.setItem(FLIP_STORAGE_KEY, JSON.stringify(saved));
+  }catch(e){ /* 写不进去不报错，本次打开期间仍沿用内存选择 */ }
+}
+loadFlipSelected();
+function renderFlipPick(){
+  var grid=$("flipPickGrid"); if(!grid) return;
+  if(grid.children.length===FLIP_EVENTS.length){
+    /* 原地更新不重建：点按的尾随 click 落在同一张卡上会被 bindTap 去重，
+       重建新卡则会被尾随 click 再触发一次、把选择切回去 */
+    FLIP_EVENTS.forEach(function(ev,i){
+      var on=flipIsSelected(ev), card=grid.children[i];
+      card.className="flipPickCard "+(ev.good?"good":"bad")+(on?" selected":"");
+      card.setAttribute("aria-pressed", on?"true":"false");
+      card.setAttribute("aria-label", (on?"已带上":"未带上")+"「"+ev.name+"」："+ev.desc+"，点按"+(on?"不带":"带上"));
+    });
+  } else {
+  grid.innerHTML="";
+  FLIP_EVENTS.forEach(function(ev){
+    var on=flipIsSelected(ev);
+    var card=document.createElement("button");
+    card.type="button";
+    card.className="flipPickCard "+(ev.good?"good":"bad")+(on?" selected":"");
+    card.setAttribute("aria-pressed", on?"true":"false");
+    card.setAttribute("aria-label", (on?"已带上":"未带上")+"「"+ev.name+"」："+ev.desc+"，点按"+(on?"不带":"带上"));
+    card.innerHTML='<span class="flipPickIcon">'+ev.icon+'</span>' +
+      '<span class="flipPickMain"><span class="flipPickName">'+ev.name+'</span>' +
+      '<span class="flipPickDesc">'+ev.desc+'</span></span>' +
+      '<span class="flipPickCheck">✓</span>';
+    bindTap(card, function(){
+      flipSelected[ev.id]=!flipIsSelected(ev);
+      saveFlipSelected();   /* 切换即写入，下次打开沿用 */
+      renderFlipPick();
+    });
+    grid.appendChild(card);
+  });
+  }
+  var n=flipSelectedCount();
+  $("flipPickCount").textContent="已带 "+n+"/"+FLIP_EVENTS.length;
+  $("bagCount").textContent="牌子 "+n+"/"+FLIP_EVENTS.length;
+  var enough=n>=FLIP_MIN;
+  $("flipPickWarn").textContent=enough ? "" : "至少带 "+FLIP_MIN+" 张牌子（还差 "+(FLIP_MIN-n)+" 张）";
+  $("homeHint").textContent=enough ? "" : "背包里至少带 "+FLIP_MIN+" 张牌子";
+  $("startBtn").disabled=!enough;
+}
 var flipChosen=false, flipRevealAt=0, flipResult=null, flipTimers=[];
 function renderFlipBtn(){
   var btn=$("flipBtn"); if(!btn || !G) return;
@@ -2340,9 +2657,11 @@ function renderFlipBtn(){
     : "翻牌子：三张绿头牌任选一张");
 }
 function drawFlipEvent(){
-  var total=FLIP_EVENTS.reduce(function(a,e){return a+e.w;},0), r=Math.random()*total;
-  for(var i=0;i<FLIP_EVENTS.length;i++){ r-=FLIP_EVENTS[i].w; if(r<=0) return FLIP_EVENTS[i]; }
-  return FLIP_EVENTS[0];
+  var pool=flipPool();   /* 本局只从首页带上的牌子里抽 */
+  if(!pool.length) pool=FLIP_EVENTS;   /* 兜底：正常流程至少带 3 张，不会走到这里 */
+  var total=pool.reduce(function(a,e){return a+e.w;},0), r=Math.random()*total;
+  for(var i=0;i<pool.length;i++){ r-=pool[i].w; if(r<=0) return pool[i]; }
+  return pool[0];
 }
 function benchEmptyIdx(side){
   for(var i=0;i<side.bench.length;i++) if(!side.bench[i]) return i;
@@ -2365,11 +2684,6 @@ function applyFlipEvent(ev){
       return {icon:"旨", desc:"得册封圣旨卷轴，已入备战区"}; }
     side.silver+=FLIP_FULL_SILVER;
     return {icon:"旨", desc:"备战区已满，圣旨改赏银 +"+FLIP_FULL_SILVER};
-  }
-  if(ev.id==="double"){
-    G.enemyHpMult=(G.enemyHpMult||1)*2;
-    side.enemies.forEach(function(e){ if(!e.dead){ e.hp*=2; e.maxHp*=2; } });
-    return {icon:"卒", desc:"小怪生命翻倍（现 ×"+G.enemyHpMult+"），在场小怪一并加厚"};
   }
   if(ev.id==="heartLoss"){
     side.hearts--;
@@ -2479,9 +2793,33 @@ function bindTap(el, fn){
   el.addEventListener("touchend", fire);
   el.addEventListener("click", fire);
 }
-function startFromTap(){ startGame(); audioInit(); }
+function startFromTap(){
+  if(Date.now()-bagClosedAt<700) return;   /* 关背包/回首页的尾随 click 不误开局 */
+  startGame(); audioInit();
+}
 bindTap($("startBtn"), startFromTap);
 bindTap($("againBtn"), startFromTap);
+bindTap($("endHomeBtn"), function(){ goHome(); });
+/* 背包只用「关闭·回首页」按钮关面板，不做点遮罩关闭：pointerup 打开
+   面板后，同一次点按的尾随 click 会落到刚盖上来的遮罩上把面板又关掉。
+   关闭同理，尾随 click 可能落到首页「背包」按钮上重新打开，
+   故关闭后 700ms 内的打开触发忽略 */
+var bagClosedAt=0, bagOpenedAt=0;
+function openBag(){
+  if(Date.now()-bagClosedAt<700) return;
+  if($("bagOverlay").classList.contains("hidden")) bagOpenedAt=Date.now();
+  renderFlipPick(); $("bagOverlay").classList.remove("hidden");
+}
+function closeBag(){
+  /* 触摸打开后兼容鼠标事件会落到同位置的关闭按钮上，打开后 700ms 内的关闭忽略 */
+  if(Date.now()-bagOpenedAt<700) return;
+  bagClosedAt=Date.now(); renderFlipPick(); $("bagOverlay").classList.add("hidden");
+}
+bindTap($("bagBtn"), openBag);
+bindTap($("bagCloseBtn"), closeBag);
+/* 开/关都是幂等操作，再加普通 click 兜底（个别 WebView 点按手势被吞时仍能开合） */
+$("bagBtn").addEventListener("click", openBag);
+$("bagCloseBtn").addEventListener("click", closeBag);
 bindTap($("restartBtn"), startFromTap);
 bindTap($("pauseRestartBtn"), startFromTap);
 bindTap($("pauseBtn"), function(){
@@ -2564,16 +2902,14 @@ try{
       duckBGM(false);
     });
   });
-  $("roster").innerHTML = PERSONS.map(function(p){
-    return "<span><b>"+p.name+"</b> "+p.skill+"</span>";
-  }).join("");
   newGame();
   buildField(G.player,$("fieldPlayer"));
+  renderFlipPick();
   renderAll();
   requestAnimationFrame(loop);
   window.__gameReady = true;
   if(window.__bootWatchdog) clearTimeout(window.__bootWatchdog);
-  var sb = $("startBtn"); sb.onclick = null; sb.textContent = "入 宫 迎 战";
+  var sb = $("startBtn"); sb.onclick = null; sb.textContent = "入宫选妃";
 }catch(err){
   var b2 = $("startBtn");
   if(b2){ b2.textContent = "加载出错 · 点此刷新重试";
