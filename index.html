@@ -687,20 +687,25 @@ var LV_MULT = [1, 1.8, 3.24, 5.832, 10.498];   /* 1.8^(等级-1) */
 /* 人物攻击范围：陵容/温实初/苏培盛 2.4（第十二版由2.0补偿）< 皇后2.9 < 华妃3.5 < 甄嬛4.8（最大）。
    人物普攻与技能都只作用于攻击范围内的敌人，不再全屏。 */
 /* 第十五版全局概率下调（用户：圣旨与人物出现减小，尤其甄嬛/皇后/华妃）：
-   人物权重 w 小人物（陵容/温实初/苏培盛）×0.7、三大人物 ×0.4：
-   甄嬛5→2、华妃7→2.8、皇后7→2.8、陵容10→7、温实初6→4.2、苏培盛6→4.2，
+   人物权重 w 小人物（陵容/温实初/苏培盛）×0.7、三大人物 ×0.4，
    权重总和 41→23。doDraw 里人物位出现概率再乘 23/41≈0.561，
    两者叠加后每位人物字牌的绝对概率恰好变为原来的 ×0.7（小人物）/
    ×0.4（三大人物），圣旨位概率 ×0.5（见 doDraw），差额全部回填兵种字。
+   第十八版人物概率回调一些（用户实玩后要求，全局所有波次，相对 v14
+   原基准）：三大人物 ×0.4→×0.6（甄嬛5→3、华妃7→4.2、皇后7→4.2），
+   小人物 ×0.7→×0.85（陵容10→8.5、温实初6→5.1、苏培盛6→5.1），
+   权重总和 23→30.1，doDraw 的 personFactor 随之自动变为
+   30.1/41≈0.734，叠加后绝对概率恰好为原基准的 ×0.6/×0.85；
+   圣旨保持 ×0.5 不变，差额从兵种字扣除。血量/请人费/射程等不动。
    已持有半个名字时的补齐偏向（genPersonChar 的 62%）保持不变：
    三大人物是起手更难，一旦抽到一字、补齐仍有偏向。 */
 var PERSONS = [
-  {name:"甄嬛", skill:"熹妃回宫", desc:"远程高伤；技能清掉范围内的普通/精英卒，对范围内BOSS扣35%当前血", dmg:160, cd:1.0, rangeCells:4.8, aoeCells:0.9, proj:"谋", color:"#9e2b25", w:2,   period:14, periodMode:"clear"},
-  {name:"华妃", skill:"一丈红",   desc:"攻速快；技能对范围内敌人高伤并击退减速", dmg:120, cd:0.8, rangeCells:3.5, proj:"红", color:"#b03a2e", w:2.8, period:10, periodMode:"huafei", periodBase:160},
-  {name:"皇后", skill:"母仪天下", desc:"技能定身范围内敌人，并使全体单位加速",   dmg:90,  cd:1.0, rangeCells:2.9, proj:"凤", color:"#8a6d2f", w:2.8, period:13, periodMode:"queen",  periodBase:60},
-  {name:"陵容", skill:"息肌之毒", desc:"范围内敌人持续中毒并减速",               dmg:60,  cd:1.0, rangeCells:2.4, proj:"毒", color:"#3f6b35", w:7,   dot:18, dotDur:3, aura:true},
-  {name:"温实初", skill:"妙手回春", desc:"技能伤害范围内敌人，并给胖橘护盾",     dmg:60,  cd:1.0, rangeCells:2.4, aoeCells:0.8, proj:"药", color:"#4a7a5b", w:4.2, period:12, periodMode:"doctor", periodBase:60},
-  {name:"苏培盛", skill:"御前总管", desc:"定时产赏银，请人费用微折",             dmg:60,  cd:1.0, rangeCells:2.4, proj:"针", color:"#5b4a8e", w:4.2, silverEvery:6, silverAmt:1, discount:1}
+  {name:"甄嬛", skill:"熹妃回宫", desc:"远程高伤；技能清掉范围内的普通/精英卒，对范围内BOSS扣35%当前血", dmg:160, cd:1.0, rangeCells:4.8, aoeCells:0.9, proj:"谋", color:"#9e2b25", w:3,   period:14, periodMode:"clear"},
+  {name:"华妃", skill:"一丈红",   desc:"攻速快；技能对范围内敌人高伤并击退减速", dmg:120, cd:0.8, rangeCells:3.5, proj:"红", color:"#b03a2e", w:4.2, period:10, periodMode:"huafei", periodBase:160},
+  {name:"皇后", skill:"母仪天下", desc:"技能定身范围内敌人，并使全体单位加速",   dmg:90,  cd:1.0, rangeCells:2.9, proj:"凤", color:"#8a6d2f", w:4.2, period:13, periodMode:"queen",  periodBase:60},
+  {name:"陵容", skill:"息肌之毒", desc:"范围内敌人持续中毒并减速",               dmg:60,  cd:1.0, rangeCells:2.4, proj:"毒", color:"#3f6b35", w:8.5, dot:18, dotDur:3, aura:true},
+  {name:"温实初", skill:"妙手回春", desc:"技能伤害范围内敌人，并给胖橘护盾",     dmg:60,  cd:1.0, rangeCells:2.4, aoeCells:0.8, proj:"药", color:"#4a7a5b", w:5.1, period:12, periodMode:"doctor", periodBase:60},
+  {name:"苏培盛", skill:"御前总管", desc:"定时产赏银，请人费用微折",             dmg:60,  cd:1.0, rangeCells:2.4, proj:"针", color:"#5b4a8e", w:5.1, silverEvery:6, silverAmt:1, discount:1}
 ];
 /* 小怪生命：第 1 波普通小怪仍 100（刀4下/骑5下/枪5下/弓7箭，平均约5下）。
    第十三版只加厚血量（用户实玩 v12「基本随便过关」，射程保持 v12 不变：
@@ -1167,12 +1172,15 @@ function doDraw(side){
      第十五版全局再下调（所有波次，前5波在0.6之上叠加）：
      人物权重总和 41→23（小人物×0.7、三大人物×0.4，见 PERSONS），
      人物位出现概率乘 23/41≈0.561，叠加后小人物字绝对概率×0.7、
-     三大人物字×0.4；人物字期望第1–5波 0.75→约0.42个/次、
-     第6波起 1.25→约0.70个/次。圣旨位由必出改为 50% 出圣旨、
+     三大人物字×0.4。圣旨位由必出改为 50% 出圣旨、
      50% 回填兵种（期望 1→0.5个/次，格子全解锁后仍为兵种）。
-     兵种字权重不变，概率差额全部回填兵种。 */
+     第十八版人物概率回调（相对 v14 原基准）：三大人物×0.6、
+     小人物×0.85，权重总和 23→30.1，personFactor=30.1/41≈0.734，
+     人物字期望第1–5波约0.55个/次、第6波起约0.92个/次
+     （v15 为约0.42/0.70，v14 原基准为 0.75/1.25）；
+     圣旨保持 50% 不变，概率差额从兵种字扣除。 */
   var early = G.wave<=5;
-  var personFactor = PERSONS.reduce(function(a,p){return a+p.w;},0)/41; /* 23/41，41为v14权重总和 */
+  var personFactor = PERSONS.reduce(function(a,p){return a+p.w;},0)/41; /* 30.1/41，41为v14权重总和 */
   var tiles = [Math.random()<(early?0.60:1)*personFactor ? genPersonChar(side) : troopTile(randTroop())];
   tiles.push((unopened>0 && Math.random()<0.5) ? shovelTile() : troopTile(randTroop()));
   tiles.push(troopTile(randTroop()));
