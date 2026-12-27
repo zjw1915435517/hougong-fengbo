@@ -137,10 +137,20 @@
     background:linear-gradient(180deg,#fffaf0,#f5ead0); border:2px solid #5d3a3a;
     box-shadow:0 1px 3px rgba(60,40,15,.25); color:var(--ink);
   }
-  .tile .big{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:clamp(27px,7.6vw,38px); line-height:1;}
+  /* 第十九版：汉字缩小一档（约占牌面55%、不贴边、略向左下让位），
+     等级统一为右上角深红底徽章（奶白粗数字+深色描边），1级也显示，
+     与汉字不重叠；棋盘/备战区/拖动牌面同一套样式。 */
+  .tile .big{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:clamp(20px,5.7vw,30px); line-height:1;
+    transform:translate(-4px,3px);}
   .tile .lvNum{
-    position:absolute; right:3px; top:1px; font-size:12px; font-weight:900; color:#7a4a3a; line-height:1;
-    font-family:"Noto Serif SC",serif;
+    position:absolute; right:2px; top:2px; z-index:3;
+    min-width:18px; height:18px; padding:0 4px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#c85a38,#a8432a); color:#fff8e6;
+    border:1.5px solid #33302a; border-radius:999px;
+    font-size:13px; font-weight:900; line-height:1;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    box-shadow:0 1.5px 4px rgba(90,40,15,.5);
   }
   .tile .sub{
     position:absolute; left:0; right:0; bottom:1px; text-align:center;
@@ -151,7 +161,6 @@
   .tile.lv5{background:linear-gradient(180deg,#fff6cf,#eed488); box-shadow:0 0 12px rgba(231,198,90,.9);}
   .tile.personChar{border-color:var(--gold); border-style:double; border-width:3px; background:linear-gradient(180deg,#fdf6e0,#f3e2b8);}
   .tile.personChar .big{color:#9e2b25;}
-  .tile.personChar .lvNum{color:#b03a2e;}
   .tile.pop{animation:pop .3s;}
   @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
   .tile.attacking{animation:atk .22s;}
@@ -165,16 +174,13 @@
   .slot.personHead.pv .tile{flex-direction:column;}
   .slot.personHead .tile .pchar{
     flex:1; display:flex; align-items:center; justify-content:center;
-    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:clamp(25px,7vw,36px); line-height:1;
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:clamp(20px,5.7vw,30px); line-height:1;
+    transform:translate(-3px,3px);
   }
   .slot.personHead .tile .sub{color:#8a6205; font-size:9px; font-weight:900;}
   .slot.personHead .tile .lvNum{
-    right:2px; top:2px; z-index:2; min-width:17px; height:17px; padding:0 3px;
-    display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(180deg,#b03a2e,#7a1f1c); color:#ffe9b8;
-    border:1.5px solid var(--gold); border-radius:999px;
-    font-size:11.5px; font-weight:900; line-height:1;
-    box-shadow:0 1px 4px rgba(122,31,28,.5);
+    right:3px; top:3px; min-width:21px; height:21px; padding:0 5px;
+    font-size:14px;
   }
   /* enemies */
   .enemy{position:absolute; left:0; top:0; z-index:7; pointer-events:none; will-change:transform;}
@@ -247,7 +253,8 @@
     position:relative; aspect-ratio:1; border-radius:4px; padding:0; min-height:0;
     background:linear-gradient(180deg,#dec4c7,#d3b4b9); border:1.5px solid rgba(93,58,58,.6);
   }
-  .benchSlot .tile .big{font-size:clamp(32px,9vw,44px);}
+  .benchSlot .tile .big{font-size:clamp(29px,8.2vw,42px); transform:translate(-5px,4px);}
+  .benchSlot .tile .lvNum{right:3px; top:3px; min-width:22px; height:22px; font-size:15px;}
   .benchSlot.mergeable{box-shadow:0 0 0 3px rgba(255,138,61,.65); animation:pulse .55s infinite alternate;}
   #palaceDecor{
     margin:7px 10px 0; min-height:0; position:relative; overflow:hidden; border-radius:10px;
@@ -372,6 +379,8 @@
   #dragGhost{position:fixed; left:0; top:0; z-index:200; pointer-events:none;
     filter:drop-shadow(0 10px 16px rgba(60,30,10,.5)); will-change:transform;}
   #dragGhost .tile{inset:0;}
+  #dragGhost .tile .big{font-size:29px;}
+  #dragGhost .tile .lvNum{right:3px; top:3px; min-width:20px; height:20px; font-size:14px;}
   .hudBtn.off{opacity:.45; text-decoration:line-through;}
   /* click-to-inspect: range overlay + info card (only on user tap) */
   #rangeLayer{position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden;}
@@ -1260,8 +1269,8 @@ function tileHTML(t){
       '<span class="lvNum">'+t.level+'</span></div>';
   }
   if(t.kind==="personChar"){
-    /* 拖散人物后的字牌带保留等级徽章（>1级时显示），重新凑齐按此等级登场 */
-    var badge = (t.savedStar>1) ? '<span class="lvNum" aria-label="保留'+t.savedStar+'级">'+t.savedStar+'</span>' : '';
+    /* 人物字牌右上角等级徽章：1级也显示；拖散人物后为保留等级，重新凑齐按此等级登场 */
+    var badge = '<span class="lvNum" aria-label="'+t.name+(t.savedStar||1)+'级">'+(t.savedStar||1)+'</span>';
     return '<div class="tile personChar'+(t.justDrawn?" pop":"")+'">' +
       '<span class="big">'+t.char+'</span>'+badge+'<span class="sub">'+t.name+'</span></div>';
   }
