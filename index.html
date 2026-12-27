@@ -657,7 +657,8 @@ var TROOPS = {
 var LV_MULT = [1, 1.8, 3.24, 5.832, 10.498];   /* 1.8^(等级-1) */
 /* 凑人攻击以普通兵种基准 20/下为 1 倍：普通凑人 3 倍=60，皇后 4.5 倍=90，
    华妃 6 倍=120（攻速更快），甄嬛 8 倍=160（远程）。升星每星 ×1.8。
-   技能伤害 periodBase 随波次成长系数 1.26^(波次-1) 放大，后期不刮痧。 */
+   技能/中毒伤害随 SKILL_GROWTH=1.26^(波次-1) 放大（第十三版起与小怪
+   血量曲线拆开：只加厚小怪血量，玩家伤害与 v12 完全一致）。 */
 /* 人物攻击范围：陵容/温实初/苏培盛 2.4（第十二版由2.0补偿）< 皇后2.9 < 华妃3.5 < 甄嬛4.8（最大）。
    人物普攻与技能都只作用于攻击范围内的敌人，不再全屏。 */
 var PERSONS = [
@@ -668,20 +669,27 @@ var PERSONS = [
   {name:"温实初", skill:"妙手回春", desc:"技能伤害范围内敌人，并给胖橘护盾",     dmg:60,  cd:1.0, rangeCells:2.4, aoeCells:0.8, proj:"药", color:"#4a7a5b", w:6, period:12, periodMode:"doctor", periodBase:60},
   {name:"苏培盛", skill:"御前总管", desc:"定时产赏银，请人费用微折",             dmg:60,  cd:1.0, rangeCells:2.4, proj:"针", color:"#5b4a8e", w:6,  silverEvery:6, silverAmt:1, discount:1}
 ];
-/* 小怪生命：第 1 波普通小怪仍 100（刀4下/骑5下/枪5下/弓7箭，平均约5下），
-   第十版再加难度（用户实玩 v9 偏简单）：随波次复利 ×1.22→×1.26：
-   生命 = 100 × 1.26^(波次-1) × 种类系数（第5波约252、第10波约800、
-   第15波约2540、第20波约8060）。BOSS 倍率 ×30→×36（第5波约9073血）；
-   小怪移速整体 +8%（spawnEnemy 里 ×1.08）；精英卒「滴血验亲」第4波起出现。
-   人物技能伤害同乘 waveGrowth，与小怪生命同一条曲线，后期不刮痧。
-   赏银收紧：击杀掉落约为「一波半刷新一次」反推，无被动收入。
-   第十版模拟校准（真人节奏AI：每0.9秒一操作、次优摆放/合成/出售人物字，
-   120局/场景，人物场景第3波初凑齐指定人物，模拟至第5波BOSS被击杀或突破）：
-   纯兵种前5波小怪死亡位置中位数50.4%（逐波42/50/50/51/55%），
-   第5波BOSS通过率纯兵种2.5%、陵容57.5%、华妃100%、甄嬛100%；
-   同一AI跑v9参数对照：纯兵种死亡中位47.6%、BOSS通过80%，陵容100%。
-   前期人物字期望：第1–5波0.75个/次（抽样2万次/波约0.73–0.75），
-   第6波起1.25个/次（抽样约1.25）。 */
+/* 小怪生命：第 1 波普通小怪仍 100（刀4下/骑5下/枪5下/弓7箭，平均约5下）。
+   第十三版只加厚血量（用户实玩 v12「基本随便过关」，射程保持 v12 不变：
+   刀1.3/骑1.7/枪2.2/弓2.6/小人物2.4/皇后2.9/华妃3.5/甄嬛4.8）：
+   血量成长 ×1.26→×1.31，生命 = 100 × 1.31^(波次-1) × 种类系数
+   （普通：第5波294、第10波1136、第15波4383；精英×4：第5波1178；
+    BOSS倍率保持×36：第5波10602、第10波40902、第15波157798，
+    比 v12 分别 +17%/+42%/+72%，靠成长率本身加厚）。
+   移速/出怪数/概率/玩家伤害全部不变：技能与中毒伤害曲线
+   SKILL_GROWTH 仍为 ×1.26，与血量曲线拆开，不随血量一起涨。
+   模拟校准（与 v10–v12 同口径：真人节奏AI每0.9秒一操作、次优摆放/
+   合成/出售人物字，120局/场景，人物场景第3波初凑齐指定人物，
+   模拟至第5波BOSS被击杀或突破；先复现 v12 纯兵种35.8%/陵容95.0%/
+   华妃·甄嬛100%/死亡中位39.4% 再测新值）：
+   起始试值 成长×1.32/BOSS×44 过冲（纯兵种0%、陵容2.5%），
+   区间下限 ×1.30/BOSS×40 仍过冲（0.8%/36.7%），故 BOSS 倍率不升、
+   只升成长率到 ×1.31。v13 结果：第5波BOSS通过率纯兵种3.3%（v12为
+   35.8%）、陵容59.2%（95.0%）、华妃100%、甄嬛100%；前5波死亡位置
+   中位40.2%（39.4%，逐波38/39/40/41/45%）——中位对成长率不敏感
+   （×1.32时也只有40.5%，第1波100血不变、前期死亡集中在下横段），
+   45%+ 需改第1波基础血量，本版按规则不动。
+   前期人物字期望：第1–5波0.75个/次，第6波起1.25个/次（不变）。 */
 var ENEMIES = {
   "谣言":{coeff:1.0, speed:29, reward:1,  cls:""},
   "陷害":{coeff:1.2, speed:26, reward:2,  cls:""},
@@ -691,8 +699,10 @@ var ENEMIES = {
   "滴血验亲":{coeff:4,  speed:20, reward:6,  cls:"elite"},
   "赐死":{coeff:36, speed:9, reward:20, cls:"boss"}
 };
-function waveGrowth(){ return Math.pow(1.26, G.wave-1); }
-function enemyHp(typeName){ return Math.round(100*waveGrowth()*ENEMIES[typeName].coeff); }
+var HP_GROWTH = 1.31;    /* 第十三版小怪血量成长（v12 为 1.26） */
+var SKILL_GROWTH = 1.26; /* 技能/中毒伤害成长，保持 v12 不变 */
+function waveGrowth(){ return Math.pow(SKILL_GROWTH, G.wave-1); } /* 仅技能/中毒伤害用 */
+function enemyHp(typeName){ return Math.round(100*Math.pow(HP_GROWTH, G.wave-1)*ENEMIES[typeName].coeff); }
 /* 第十一版地图严格按用户参考图（8列×5行=40格，行列 r1..r5/c1..c8）：
    白色初始可用6格永远固定中央3×2（r2c3-5、r3c3-5）；
    浅灰绿路径16格（左列下行→第4行横穿→下探第5行→右列上行）；
@@ -1725,7 +1735,7 @@ function checkActivation(side, opts){
 
 function spawnEnemy(side, typeName){
   var d=ENEMIES[typeName];
-  var hp = enemyHp(typeName);   /* 100 × 1.26^(波次-1) × 种类系数，BOSS×36 */
+  var hp = enemyHp(typeName);   /* 100 × 1.31^(波次-1) × 种类系数，BOSS×36（第十三版） */
   var el=document.createElement("div");
   var strengthCls = d.cls ? d.cls : (d.coeff>=1.5 ? "strong" : (d.speed>=34 ? "fast" : ""));
   el.className="enemy "+strengthCls;
@@ -1802,7 +1812,7 @@ function updateSide(side, dt){
   if(side.spawnTimer<=0){
     spawnEnemy(side, pickEnemyType());
     /* 出怪间隔：第一波约 2.15 秒一只，随波次略密。第十版难度校准见 ENEMIES 处注释
-       （血量×1.26/波、BOSS×36=第5波约9073血、移速+8%、精英第4波起）。 */
+       （第十三版血量×1.31/波、BOSS×36=第5波10602血、移速+8%、精英第4波起）。 */
     var base=Math.max(1.1, 2.15 - (G.wave-1)*0.08);
     side.spawnTimer=base*(0.85+Math.random()*0.35);
   }
@@ -1858,7 +1868,7 @@ function updateSide(side, dt){
     }
     if(u.kind==="person"){
       var p=personDef(u.name), sm=starMult(u.star);
-      /* 技能伤害随波次成长系数放大，与小怪生命同一条 1.26^(波次-1) 曲线 */
+      /* 技能伤害随 SKILL_GROWTH=1.26^(波次-1) 放大（v12 原样，不随血量曲线涨） */
       var skillDmg = (p.periodBase||0)*sm*waveGrowth();
       if(p.period){
         u.periodTimer-=dt;
