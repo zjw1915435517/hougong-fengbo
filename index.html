@@ -128,7 +128,7 @@
   }
   .slot.wild .lockChar{font-family:"Ma Shan Zheng","STKaiti",serif; font-size:20px; line-height:1.05;}
   .slot.wild .lockSub{font-size:8.5px; letter-spacing:1px; opacity:.8;}
-  .slot.hasUnit{z-index:5;} /* 等级徽章探出牌面右下角，压在相邻格之上不被盖住 */
+  .slot.hasUnit{z-index:5;} /* 牌面压在相邻格之上，等级上标不被盖住 */
   .slot.valid{box-shadow:inset 0 0 0 3px var(--gold), inset 0 0 14px rgba(231,198,90,.85); animation:pulse .8s infinite alternate;}
   .slot.mergeable{box-shadow:inset 0 0 0 3px #ff8a3d, inset 0 0 16px rgba(255,138,61,.9); animation:pulse .55s infinite alternate;}
   @keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.16)}}
@@ -138,27 +138,29 @@
     background:linear-gradient(180deg,#fffaf0,#f5ead0); border:2px solid #5d3a3a;
     box-shadow:0 1px 3px rgba(60,40,15,.25); color:var(--ink);
   }
-  /* 第二十一版字与等级重新协调（用户：等级徽章挡字、看不清字）：
-     汉字占牌面约60%、居中偏左上（390px宽格子约35.7px、牌面约31.7px，
-     汉字约19.5px）；等级徽章缩小为14px深红圆徽章，骑在牌面右下角
-     外侧（right/bottom各探出6px），与汉字笔画零重叠，奶白粗数字
-     10.5px仍清晰，1级也显示。备战区/棋盘/拖动牌面同一套逻辑，
-     人物名/技能小字改贴左下角，与徽章分居两角互不遮挡。 */
-  .tile .big{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:clamp(18.5px,5vw,26px); line-height:1;
-    transform:translate(-4px,-4px);}
+  /* 第二十二版按《赵云与阿斗》截图参考文字大小与等级摆放：
+     汉字放大到占牌面约70%高、居中（390px宽格子约35.7px、牌面约31.7px，
+     汉字约22px；备战区牌面约62px、汉字约43px）；等级去掉徽章底色，
+     改为小号深色粗上标数字贴牌面右上角、汉字右上外侧（如 刀²、枪¹），
+     不压汉字笔画，1级也显示。字号用牌面容器单位 cqh 按牌面高度等比缩放，
+     棋盘/备战区/登场人物/拖动牌面同一套逻辑；cqh 不支持时回退 vw 字号。
+     人物名/技能小字贴左下角，与等级上标分居两角。 */
+  .tile{container-type:size;}
+  .tile .big{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; line-height:1;
+    font-size:clamp(21px,5.7vw,30px); font-size:70cqh;
+    transform:translate(-4%,2%);}
   .tile .lvNum{
-    position:absolute; right:-6px; bottom:-6px; z-index:3;
-    min-width:14px; height:14px; padding:0 2px;
-    display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(180deg,#c85a38,#a8432a); color:#fff8e6;
-    border:1.2px solid #33302a; border-radius:999px;
-    font-size:10.5px; font-weight:900; line-height:1;
+    position:absolute; right:2.5px; top:1.5px; z-index:3;
+    color:#2e332c; background:none; border:none; box-shadow:none;
+    font-size:clamp(9.5px,2.6vw,13px); font-size:clamp(9.5px,30cqh,16px);
+    font-weight:900; line-height:1;
     font-family:"PingFang SC","Microsoft YaHei",sans-serif;
-    box-shadow:0 1.5px 4px rgba(90,40,15,.5);
+    text-shadow:0 0 2.5px rgba(255,253,246,.95), 0 0 2.5px rgba(255,253,246,.95);
   }
   .tile .sub{
     position:absolute; left:2.5px; right:auto; bottom:1.5px; text-align:left;
-    font-size:7px; letter-spacing:0; line-height:1.15; opacity:.85; white-space:nowrap;
+    font-size:7px; letter-spacing:0; line-height:1.15; opacity:.9; white-space:nowrap;
+    background:rgba(255,253,246,.72); padding:0 2px; border-radius:2px;
   }
   .tile.lv3{background:linear-gradient(180deg,#fff6e4,#f7e3bc);}
   .tile.lv4{background:linear-gradient(180deg,#fff0d6,#f3d29a);}
@@ -178,15 +180,14 @@
   .slot.personHead.pv .tile{flex-direction:column;}
   .slot.personHead .tile .pchar{
     flex:1; display:flex; align-items:center; justify-content:center;
-    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:clamp(18.5px,5vw,26px); line-height:1;
-    transform:translate(-3px,-4px);
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; line-height:1;
+    font-size:clamp(21px,5.7vw,30px); font-size:70cqh; /* 横排牌面高=一格，汉字占70% */
+    transform:translate(-4%,2%);
   }
+  .slot.personHead.pv .tile .pchar{font-size:70cqw;} /* 竖排牌面宽=一格，按宽等比 */
   .slot.personHead .tile .sub{color:#8a6205; font-size:8.5px; font-weight:900; left:4px; bottom:2px;}
   .slot.personHead.pv .tile .sub{display:none;} /* 竖排人物牌面窄，技能名靠点按信息卡看 */
-  .slot.personHead .tile .lvNum{
-    right:-6px; bottom:-6px; min-width:16px; height:16px; padding:0 3px;
-    font-size:11.5px;
-  }
+  /* 登场人物等级同样是右上角小上标（沿用 .tile .lvNum），多位数向左展开 */
   /* enemies */
   .enemy{position:absolute; left:0; top:0; z-index:7; pointer-events:none; will-change:transform;}
   .enemy .body{
@@ -221,7 +222,7 @@
   .dmgNum.gold{color:#9a7405; font-size:12px;}
   .dmgNum.skill{color:#b03a2e; font-family:"Ma Shan Zheng","STKaiti",serif; font-size:19px; letter-spacing:2px;}
   .dmgNum.skillBig{color:#8e2320; font-family:"Ma Shan Zheng","STKaiti",serif; font-size:32px; letter-spacing:5px; text-shadow:0 2px 0 #ffe9b8, 0 0 18px rgba(231,198,90,.95);}
-  .tile .cdbar{position:absolute; left:5px; right:14px; bottom:3px; height:4px; background:rgba(255,233,184,.3); border-radius:2px; overflow:hidden;}
+  .tile .cdbar{position:absolute; left:5px; right:5px; bottom:3px; height:4px; background:rgba(255,233,184,.3); border-radius:2px; overflow:hidden;}
   .tile .cdbar i{display:block; height:100%; background:var(--gold2); border-radius:2px;}
   .scrollFx{
     position:absolute; z-index:11; pointer-events:none; transform:translate(-50%,-50%);
@@ -258,8 +259,8 @@
     position:relative; aspect-ratio:1; border-radius:4px; padding:0; min-height:0;
     background:linear-gradient(180deg,#dec4c7,#d3b4b9); border:1.5px solid rgba(93,58,58,.6);
   }
-  .benchSlot .tile .big{font-size:clamp(34px,9.2vw,48px); transform:translate(-6px,-6px);}
-  .benchSlot .tile .lvNum{right:-6px; bottom:-6px; min-width:20px; height:20px; font-size:13.5px; border-width:1.5px;}
+  .benchSlot .tile .big{font-size:clamp(40px,11vw,54px); font-size:70cqh;}
+  /* 备战区等级沿用右上角小上标（.tile .lvNum 按牌面高等比，封顶16px） */
   .benchSlot .tile .sub{font-size:9.5px; left:4px; bottom:2.5px;}
   .benchSlot.mergeable{box-shadow:0 0 0 3px rgba(255,138,61,.65); animation:pulse .55s infinite alternate;}
   #palaceDecor{
@@ -385,8 +386,7 @@
   #dragGhost{position:fixed; left:0; top:0; z-index:200; pointer-events:none;
     filter:drop-shadow(0 10px 16px rgba(60,30,10,.5)); will-change:transform;}
   #dragGhost .tile{inset:0;}
-  #dragGhost .tile .big{font-size:34px; transform:translate(-5px,-5px);}
-  #dragGhost .tile .lvNum{right:-5px; bottom:-5px; min-width:18px; height:18px; font-size:12px;}
+  /* 拖动牌面沿用同一套：汉字70%牌面高居中、等级右上角小上标（cqh随拖动牌面缩放） */
   #dragGhost .tile .sub{font-size:9px; left:4px; bottom:2.5px;}
   .hudBtn.off{opacity:.45; text-decoration:line-through;}
   /* click-to-inspect: range overlay + info card (only on user tap) */
@@ -624,7 +624,7 @@
       <div class="tagline">无限模式 · 独自守胖橘，撑到撑不住为止</div>
       <div class="howto">
         <b>只靠拖动</b>：把备战区的字拖到空格松手摆放，拖到已有单位的格子即<b>换人</b>，被换下的字回到备战区；场上单位拖动移动、互换，同字同级拖到一起<b>合成</b>升级，把<b>册封圣旨卷轴</b>拖到深色格松手，解锁该格（变白）。点按不能摆放或换位，轻点场上单位只查看信息与攻击范围。人物登场后也可<b>单独拖动名字里的一个字</b>换位置：拖走一字人物暂时解除，等级保留在字牌上，在新位置重新凑齐名字即重新登场。<br>
-        花赏银<b>请人</b>刷新备战区，未摆放的字会被整组替换。兵种：<b>刀 · 骑 · 枪 · 弓</b>，<b>最高 5 级</b>；人物全名横排或竖排相邻即登场，再凑齐整套持续升级，<b>人物升级不限</b>，等级显示在牌面右下角。<br>
+        花赏银<b>请人</b>刷新备战区，未摆放的字会被整组替换。兵种：<b>刀 · 骑 · 枪 · 弓</b>，<b>最高 5 级</b>；人物全名横排或竖排相邻即登场，再凑齐整套持续升级，<b>人物升级不限</b>，等级是牌面右上角的小数字。<br>
         小怪「<b>卒</b>」沿浅色 <b>W 形路径</b>从左上宫门先下行、再上到中间峰顶、再下行、最后上行到右上胖橘，白色 12 格分散在路线两侧凹口初始可用（每组至少两格，左右上凹口各有横排三格可凑三字人名）、深色格用圣旨卷轴逐格解锁，碰到胖橘扣一血；每五波一位 BOSS「<b>赐死</b>」压阵，突破即结束。兵种打法：<b>刀</b>单体暴击、<b>弓</b>单体远程、<b>枪</b>直线贯穿、<b>骑</b>范围击退。背景音乐循环播放，右上角可开关；<b>甄嬛</b>、<b>华妃</b>、<b>皇后</b>登场与升级时另有专属音频，背景音乐会自动降低。
       </div>
       <div class="roster" id="roster"></div>
@@ -1293,7 +1293,7 @@ function tileHTML(t){
       '<span class="lvNum">'+t.level+'</span></div>';
   }
   if(t.kind==="personChar"){
-    /* 人物字牌右下角等级徽章：1级也显示；拖散人物后为保留等级，重新凑齐按此等级登场 */
+    /* 人物字牌右上角等级上标：1级也显示；拖散人物后为保留等级，重新凑齐按此等级登场 */
     var badge = '<span class="lvNum" aria-label="'+t.name+(t.savedStar||1)+'级">'+(t.savedStar||1)+'</span>';
     return '<div class="tile personChar'+(t.justDrawn?" pop":"")+'">' +
       '<span class="big">'+t.char+'</span>'+badge+'<span class="sub">'+t.name+'</span></div>';
