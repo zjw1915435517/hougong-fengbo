@@ -86,7 +86,7 @@
     border:1px solid var(--gold); border-radius:5px; overflow:hidden;
   }
   #bossBar .bFill{height:100%; width:100%; background:linear-gradient(90deg,#b03a2e,#e0524a,#f08a4b); transition:width .15s;}
-  #grid{position:absolute; inset:0; z-index:2;}
+  .grid{position:absolute; inset:0; z-index:2;}
   .fxLayer{position:absolute; inset:0; pointer-events:none; z-index:9;}
   .target{
     position:absolute; width:44px; transform:translate(-50%,-50%); z-index:5;
@@ -404,7 +404,7 @@
   #dragGhost .tile .sub{font-size:9px; left:4px; bottom:2.5px;}
   .hudBtn.off{opacity:.45; text-decoration:line-through;}
   /* click-to-inspect: range overlay + info card (only on user tap) */
-  #rangeLayer{position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden;}
+  .rangeLayer{position:absolute; inset:0; z-index:6; pointer-events:none; overflow:hidden;}
   .rangeCell{position:absolute; background:rgba(176,58,46,.20); box-shadow:inset 0 0 0 1px rgba(176,58,46,.35);}
   .rangeCircle{position:absolute; border:2.5px dashed rgba(142,35,32,.9); border-radius:50%;
     background:radial-gradient(circle, rgba(231,198,90,.20), rgba(231,198,90,.08) 70%, transparent);
@@ -559,7 +559,7 @@
   #hud{border:2.5px solid #33302a; border-radius:12px; padding:9px 12px 8px;}
   .field{aspect-ratio:auto; padding-top:30px; padding-bottom:7px; border:2.5px solid #33302a; border-radius:8px;
     background:linear-gradient(180deg,#aebba9,#c3cec0 30px);}
-  #grid{position:relative; inset:auto; aspect-ratio:10/7;}
+  .grid{position:relative; inset:auto; aspect-ratio:10/7;}
   #heartsBox{top:-27px; right:10px; font-size:17px; line-height:1.25; letter-spacing:2px;
     background:rgba(251,247,236,.92); border:1.8px solid #33302a; border-radius:999px;
     padding:0 9px; box-shadow:0 2px 0 rgba(51,48,42,.45);}
@@ -834,6 +834,117 @@
   .bagPanel .flipPickName{font-size:14px;}
   .bagPanel .flipPickDesc{font-size:11px;}
   .bagPanel .bigBtn{margin-top:10px;}
+
+  /* ===== 第二十六版：底部请人区缩小 + 地图放大 + 提示上移顶栏 + BOSS缩小 =====
+     用户：请人和请出来的5个人地方小一点；地图布局优化、别挡字；
+     第几波/BOSS出现提示放到屏幕上面不遮挡处；BOSS「赐死」字太大挡操作。
+     ① 左右边距14→6px，棋盘在390px宽下357→373px（格子35.7→37.3px），
+        --gridW 同步改为减17px（左右边距6×2+边框2.5×2），小怪/BOSS按新格宽定尺寸。
+     ② 备战区5格由正方形改为宽高比1/0.72（390px宽下约68×49px，高-28%，
+        拖动热区仍>44px，汉字按牌面高70%约32px、等级上标照常可读），
+        备战区标题压扁；请人按钮字号24→19、内边距减半，整行高约66→50px；
+        出售/妃牌跟随同高对齐。底部合计约159→113px（-29%）。
+     ③ 波次/BOSS等横幅从屏幕中央大牌改为屏幕最上方半透明小条，
+        不覆盖地图；顶部 HUD 压扁（波次27px），胖橘红心仍在地图上方
+        预留条内右对齐，与赏银/波次分行不重叠、不压地图字。
+     ④ BOSS「赐死」由约64px宽药丸缩到格子宽90%（约34px）、高62%格，
+        血条同宽贴头顶；仍比精英卒（70%格）大一圈、金边红底醒目。 */
+  :root{--gridW:calc(min(100vw,500px) - 17px);}
+  @media (min-width:501px) and (max-height:780px){ :root{--gridW:419px;} }
+  #app{gap:8px; padding:calc(env(safe-area-inset-top,0px) + 8px) 6px calc(var(--bottom-pad) + 8px);}
+  .grid{aspect-ratio:10/7.3;} /* 省出的高度给地图：格子略增高，字更大、不挡字 */
+  #hud{padding:5px 10px 4px; border-radius:10px;}
+  #silverLine{font-size:12px;} #silverLine b{font-size:18px;}
+  #waveBig{font-size:27px; letter-spacing:3px;}
+  .hudBtn{min-height:26px; font-size:11px; padding:2px 6px;}
+  .field{padding-top:25px; padding-bottom:4px;}
+  #heartsBox{top:-22px; right:8px; font-size:14px; padding:0 8px;}
+  #midStrip{height:22px;}
+  #personStrip{gap:3px;}
+  .pChip{font-size:10.5px; padding:0 7px; line-height:1.55;}
+  #benchTitle{font-size:10.5px; margin-bottom:2px; letter-spacing:1.5px;}
+  #bench{gap:6px;}
+  .benchSlot{aspect-ratio:1/0.72;}
+  .benchSlot .tile .sub{font-size:8.5px;}
+  #controls{padding:0; height:50px;}
+  #drawBtn{width:58%; font-size:19px; letter-spacing:5px; padding:4px 4px 5px; line-height:1.15;}
+  #drawBtn small{font-size:10.5px;}
+  #sellBtn{top:0; bottom:0; font-size:13px;}
+  #sellBtn small{font-size:9.5px;}
+  #flipBtn{top:0; bottom:0;}
+  #flipBtn .flipChar{font-size:23px; line-height:1;}
+  #flipBtn .flipLabel{font-size:10px; letter-spacing:2px; text-indent:2px;}
+  #flipBtn .flipCd{font-size:12px; min-width:24px;}
+  #infoCard{left:6px; right:6px; bottom:calc(var(--bottom-pad) + 58px);}
+  /* 提示小条：屏幕最上方、半透明、自动消失（时长不变），不挡地图 */
+  #banner{top:calc(env(safe-area-inset-top,0px) + 6px); width:min(97%,470px);
+    transform:translate(-50%,0) scale(.96);}
+  #banner.show{transform:translate(-50%,0) scale(1);}
+  #banner .bInner{display:flex; align-items:baseline; justify-content:center; gap:2px 9px;
+    flex-wrap:wrap; width:fit-content; max-width:100%; margin:0 auto;
+    padding:5px 16px 6px; border-radius:18px;
+    background:linear-gradient(180deg, rgba(200,90,56,.9), rgba(168,67,42,.9));
+    box-shadow:0 4px 14px rgba(60,30,15,.4), inset 0 0 0 2px rgba(255,248,230,.2);}
+  #banner.teal .bInner{background:linear-gradient(180deg, rgba(76,90,78,.9), rgba(57,66,58,.9));}
+  #banner .bMain{font-size:17px; letter-spacing:2.5px; line-height:1.25; white-space:nowrap;}
+  #banner .bSub{font-size:11px; letter-spacing:1px; margin-top:0; line-height:1.35; min-width:0; text-align:center;}
+  #flipBtn .flipCd{right:-2px;}
+  .benchSlot .tile.scrollTile svg{max-height:62%;}
+  /* BOSS「赐死」：约占格子90%宽，不溢出到相邻格挡操作 */
+  .enemy.boss .body{width:calc(var(--gridW)*.09); height:calc(var(--gridW)*.062);
+    padding:0; font-size:calc(var(--gridW)*.037); letter-spacing:1px; text-indent:1px;
+    border-radius:calc(var(--gridW)*.02);}
+  .enemy.boss .hpbar{width:calc(var(--gridW)*.09); height:5px; top:calc(var(--gridW)*-.031 - 7px);}
+  @media (max-height:620px){
+    #app{gap:4px;}
+    #waveBig{font-size:24px;}
+    .field{padding-top:23px;} #heartsBox{top:-20px; font-size:13px;}
+    #controls{height:46px;} #drawBtn{font-size:17px;}
+    #flipBtn .flipChar{font-size:20px;}
+  }
+
+  /* ===== 第二十七版：双模式（无尽 / 对战人机） =====
+     首页两个模式按钮；对战时上方 AI 地图等比缩小只看不可操作，
+     中间 VS 条显示双方血量与波次，下方玩家地图保持全宽可拖动。
+     AI 地图宽度按视口高度封顶，保证 390px 一屏固定不滚动、玩家区优先。 */
+  .modeBtns{display:flex; gap:10px; margin-top:2px;}
+  .modeBtns .bigBtn{flex:1; width:auto; padding:12px 4px; font-size:20px; letter-spacing:3px;}
+  #versusBtn{background:linear-gradient(180deg,#3d6b74,#23424a 60%,#1a343c);}
+  #bagBtn{width:100%; margin-top:10px; padding:9px 6px;}
+  #aiWrap{display:none;}
+  #vsStrip{display:none;}
+  #app.versus{gap:5px; padding-top:calc(env(safe-area-inset-top,0px) + 6px);}
+  #app.versus #aiWrap{display:block;}
+  #aiHead{display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:0 4px 3px; font-size:12.5px; font-weight:900; letter-spacing:2px; color:#39423a;}
+  #aiHead .aiName{font-family:"Ma Shan Zheng","STKaiti",serif; font-size:16px; letter-spacing:3px; color:#23424a;}
+  #aiInfo{letter-spacing:1px; color:#4c5a4e; white-space:nowrap;}
+  #aiInfo .aiHearts{color:#d92b20; letter-spacing:2px;}
+  #fieldAI{width:min(90%,348px,calc((100dvh - 575px)*1.37)); min-width:190px; margin:0 auto;
+    padding-top:4px; pointer-events:none;
+    --gridW:min(348px,calc((min(100vw,500px) - 12px)*0.9),calc((100dvh - 575px)*1.37));}
+  #fieldAI .target svg{width:20px; height:18px;}
+  #fieldAI .target .tName{font-size:9px; padding:0 5px; letter-spacing:2px;}
+  #fieldAI .pathArrow{font-size:14px;}
+  #fieldAI .cellTag{font-size:8px;}
+  #fieldAI .slot{cursor:default;}
+  #app.versus #vsStrip{display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:3px 12px; border:2.5px solid #33302a; border-radius:999px;
+    background:linear-gradient(180deg,#4c5a4e,#39423a); color:#f4f2e4;
+    font-size:13px; font-weight:900; letter-spacing:1.5px; line-height:1.5;}
+  #vsStrip .vsHearts{color:#ff9a7a; letter-spacing:2px;}
+  #vsStrip .vsMid{font-family:"Ma Shan Zheng","STKaiti",serif; font-size:16px; letter-spacing:3px; color:var(--gold2); white-space:nowrap;}
+  #app.versus #personStrip{display:none;}
+  #app.versus #benchTitle{display:none;}
+  #app.versus #midStrip{height:20px;}
+  #app.versus #hud{padding:4px 10px 3px;}
+  #app.versus #waveBig{font-size:23px;}
+  @media (min-width:501px){ #app.versus{max-width:440px;} }
+  @media (max-height:700px){
+    #app.versus #hud{padding:3px 10px 2px;}
+    #app.versus #waveBig{font-size:20px;}
+    #app.versus #controls{height:46px;}
+  }
 </style>
 </head>
 <body>
@@ -851,6 +962,12 @@
     </div>
     <div id="hudStats"></div>
   </div>
+
+  <div id="aiWrap">
+    <div id="aiHead"><span class="aiName">对手 · AI 人机</span><span id="aiInfo"></span></div>
+    <div class="field" id="fieldAI" aria-label="对手的地图"></div>
+  </div>
+  <div id="vsStrip" aria-label="对战双方血量"></div>
 
   <div class="field" id="fieldPlayer"></div>
 
@@ -894,7 +1011,7 @@
   <div class="overlay" id="startOverlay">
     <div class="panel homePanel">
       <h1>后宫风波</h1>
-      <div class="tagline">无限模式 · 独自守胖橘，撑到撑不住为止</div>
+      <div class="tagline">入宫选妃 · 无尽守胖橘，或与人机一较高下</div>
       <div class="palaceScene" aria-hidden="true">
         <div class="sun"></div>
         <div class="cloud c1"></div><div class="cloud c2"></div>
@@ -918,12 +1035,13 @@
         <div class="ground"></div>
       </div>
       <div class="homeHint" id="homeHint" role="status"></div>
-      <div class="homeBtns">
-        <button class="bigBtn" id="startBtn">入宫选妃</button>
-        <button id="bagBtn" aria-label="打开背包，选择本局带哪些翻牌子牌子">
-          <span>背包<small id="bagCount">牌子 6/6</small></span>
-        </button>
+      <div class="modeBtns">
+        <button class="bigBtn" id="startBtn">无尽模式</button>
+        <button class="bigBtn" id="versusBtn">对战人机</button>
       </div>
+      <button id="bagBtn" aria-label="打开背包，选择本局带哪些翻牌子牌子">
+        <span>背包<small id="bagCount">牌子 6/6</small></span>
+      </button>
     </div>
   </div>
 
@@ -958,10 +1076,10 @@
       <h2 id="endTitle">胖橘被抢走了</h2>
       <div class="tagline" id="endTag"></div>
       <div class="stats">
-        <div><div class="v" id="statWave">第 1 波</div><div class="k">存 活 波 次</div></div>
+        <div><div class="v" id="statWave">第 1 波</div><div class="k" id="kWave">存 活 波 次</div></div>
         <div><div class="v" id="statTime">0:00</div><div class="k">存 活 用 时</div></div>
-        <div><div class="v" id="statKills">0</div><div class="k">击 退 风 波</div></div>
-        <div><div class="v" id="statBest">—</div><div class="k">最 佳 纪 录</div></div>
+        <div><div class="v" id="statKills">0</div><div class="k" id="kKills">击 退 风 波</div></div>
+        <div><div class="v" id="statBest">—</div><div class="k" id="kBest">最 佳 纪 录</div></div>
       </div>
       <div class="personsGot" id="statPersons"></div>
       <button class="bigBtn" id="againBtn">再 守 一 局</button>
@@ -1039,7 +1157,13 @@ var LV_MULT = [1, 1.8, 3.24, 5.832, 10.498];   /* 1.8^(等级-1) */
    已持有半个名字时的补齐偏向（genPersonChar 的 62%）保持不变：
    三大人物是起手更难，一旦抽到一字、补齐仍有偏向。 */
 var PERSONS = [
-  {name:"甄嬛", skill:"熹妃回宫", desc:"远程高伤；技能清掉范围内的普通/精英卒，对范围内BOSS扣35%当前血", dmg:160, cd:1.0, rangeCells:4.8, aoeCells:0.9, proj:"谋", color:"#9e2b25", w:3,   period:14, periodMode:"clear"},
+  /* 第二十六版甄嬛削弱（用户：太强了，不能直接把小怪清掉；可以伤害高一点）：
+     取消秒杀普通/精英卒、取消对 BOSS 扣 35% 当前血。改为范围内高额固定伤害：
+     periodBase=960=单次伤害160×6，技能伤害=960×1.8^(等级-1)×1.26^(波次-1)
+     （与其它人物技能同一公式 skillDmg=periodBase×sm×waveGrowth）。
+     1级第5波≈2420：普通卒（883）打得死、精英（3534）打不死、
+     BOSS（31806）只掉一截——高伤但不无条件清场。冷却14秒/范围4.8格不变。 */
+  {name:"甄嬛", skill:"熹妃回宫", desc:"远程高伤；技能对范围内所有敌人造成高额伤害（单次伤害×6，随等级与波次成长）", dmg:160, cd:1.0, rangeCells:4.8, aoeCells:0.9, proj:"谋", color:"#9e2b25", w:3,   period:14, periodMode:"zhenhuan", periodBase:960},
   {name:"华妃", skill:"一丈红",   desc:"攻速快；技能对范围内敌人高伤并击退减速", dmg:120, cd:0.8, rangeCells:3.5, proj:"红", color:"#b03a2e", w:4.2, period:10, periodMode:"huafei", periodBase:160},
   {name:"皇后", skill:"母仪天下", desc:"技能定身范围内敌人，并使全体单位加速",   dmg:90,  cd:1.0, rangeCells:2.9, proj:"凤", color:"#8a6d2f", w:4.2, period:13, periodMode:"queen",  periodBase:60},
   {name:"陵容", skill:"息肌之毒", desc:"范围内敌人持续中毒并减速",               dmg:60,  cd:1.0, rangeCells:2.4, proj:"毒", color:"#3f6b35", w:8.5, dot:18, dotDur:3, aura:true},
@@ -1141,12 +1265,12 @@ var BEST = {wave:0, time:0, kills:0};    /* 本次打开页面内的最佳纪录
 
 /* ================= state ================= */
 var G = null;
-function makeSide(){
+function makeSide(id, isAI){
   var slots = [];
   for (var i=0;i<COLS*ROWS;i++)
     slots.push({path:!!PATH_SET[i], open: OPEN_INIT.indexOf(i)>=0, unit:null, coveredBy:null});
   return {
-    id:"player", label:"胖橘",
+    id:id||"player", isAI:!!isAI, label:"胖橘", flipCd:FLIP_CD,
     hearts:3, shield:0, silver:38, drawCount:0, kills:0,
     bench:new Array(BENCH_N).fill(null), slots:slots,
     enemies:[], projs:[], spawnTimer:1.8, buffUntil:0,
@@ -1154,13 +1278,20 @@ function makeSide(){
     targetEl:null, bossBarEl:null, bossFillEl:null, bossNameEl:null
   };
 }
-function newGame(){
+function newGame(mode){
+  /* 第二十七版双模式：endless 无尽（v26 原样）/ versus 对战人机。
+     对战时 G.ai 为对手一方，与玩家同开局赏银/请人费/抽牌概率/击杀收入，
+     双方同步波次同步出怪，各自守自己的胖橘，先没血的一方输。 */
   G = {
+    mode:(mode==="versus" ? "versus" : "endless"),
     state:"ready", time:0, wave:1, sellMode:false,
     muted:false, flipCd:FLIP_CD, flipOpen:false, eliteTimer:96,   /* 翻牌子开局直接进 120 秒 CD（FLIP_CD 在翻牌子段定义，newGame 只在脚本末尾/开局时调用） */   /* 精英卒第4波起（90秒后）出现，首只约96秒 */ bossCount:0, bannerQueue:[], bannerBusy:false,
-    prevBest:BEST.wave, player:makeSide()
+    spawnTimer:1.8, aiTimer:0.6,
+    prevBest:BEST.wave, player:makeSide("player",false),
+    ai:(mode==="versus" ? makeSide("ai",true) : null)
   };
 }
+function isVersus(){ return !!(G && G.mode==="versus" && G.ai); }
 function personUnit(side,name){
   for(var i=0;i<side.slots.length;i++){
     var u=side.slots[i].unit;
@@ -1543,7 +1674,7 @@ function doDraw(side){
   tiles.push(Math.random()<(early?0.15:0.25)*personFactor ? genPersonChar(side) : troopTile(randTroop()));
   for(var i=tiles.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), tmp=tiles[i]; tiles[i]=tiles[j]; tiles[j]=tmp; }
   tiles.forEach(function(t,k){ t.justDrawn=true; side.bench[k]=t; });
-  sfx("draw");
+  if(!side.isAI) sfx("draw");
   var pc = tiles.filter(function(t){return t.kind==="personChar";})
     .map(function(t){return "「"+t.char+"」("+t.name+")";}).join(" ");
   setHint((pc? "人物字 <b>"+pc+"</b> 入备战区" : "本组无人字") +
@@ -1562,11 +1693,11 @@ function sellValue(t){
 /* ================= DOM build ================= */
 var $ = function(id){ return document.getElementById(id); };
 function buildField(side, el){
-  var heartsEl = document.getElementById("heartsBox");
+  var heartsEl = side.isAI ? null : document.getElementById("heartsBox");
   if(heartsEl && heartsEl.parentNode) heartsEl.parentNode.removeChild(heartsEl); /* 重建战场前先摘下红心，免得被 innerHTML 清掉 */
   side.fieldEl = el; el.innerHTML=""; side.slotEls=[];
-  el.innerHTML = '<div id="grid"></div>';
-  side.gridEl = el.querySelector("#grid");
+  el.innerHTML = '<div class="grid"></div>';
+  side.gridEl = el.querySelector(".grid");
   side.gridEl.innerHTML =
     '<div class="target" style="left:'+((COLS-0.5)/COLS*100)+'%;top:'+(0.5/ROWS*100)+'%">' +
     '<svg viewBox="0 0 60 54" aria-label="胖橘">' +
@@ -1586,21 +1717,26 @@ function buildField(side, el){
     '</svg><span class="tName">胖橘</span></div>';
   side.targetEl = el.querySelector(".target");
   if(heartsEl) side.gridEl.appendChild(heartsEl);   /* 红心在右上胖橘上方（按参考图） */
-  side.bossBarEl = $("bossBar");
-  side.bossFillEl = side.bossBarEl.querySelector(".bFill");
-  side.bossNameEl = side.bossBarEl.querySelector(".bName");
+  if(side.isAI){ side.bossBarEl = null; side.bossFillEl = null; side.bossNameEl = null; }
+  else{
+    side.bossBarEl = $("bossBar");
+    side.bossFillEl = side.bossBarEl.querySelector(".bFill");
+    side.bossNameEl = side.bossBarEl.querySelector(".bName");
+  }
   for(var i=0;i<COLS*ROWS;i++){
     var b = document.createElement("button");
     b.className="slot"; b.dataset.idx=i;
     b.setAttribute("aria-label", PATH_SET[i] ? "宫道" : "摆放格"+(i+1));
     b.style.left = (i%COLS)*(100/COLS)+"%"; b.style.top = Math.floor(i/COLS)*(100/ROWS)+"%";
     b.style.width = (100/COLS)+"%"; b.style.height = (100/ROWS)+"%";
-    b.addEventListener("click", onSlotClick);
-    b.addEventListener("pointerdown", onDragPointerDown);
+    if(!side.isAI){   /* 对手地图只看不可操作 */
+      b.addEventListener("click", onSlotClick);
+      b.addEventListener("pointerdown", onDragPointerDown);
+    } else b.setAttribute("aria-hidden","true");
     side.gridEl.appendChild(b); side.slotEls.push(b);
   }
   side.rangeLayer = document.createElement("div");
-  side.rangeLayer.id = "rangeLayer";
+  side.rangeLayer.className = "rangeLayer";
   side.gridEl.appendChild(side.rangeLayer);
   side.fxLayer = document.createElement("div");
   side.fxLayer.className = "fxLayer";
@@ -1823,7 +1959,20 @@ function renderPersonStrip(){
   }).join("");
 }
 
-function renderAll(){ renderSide(G.player); renderBench(); renderHUD(); renderPersonStrip(); }
+function renderVersusInfo(){
+  if(!isVersus()) return;
+  $("aiInfo").innerHTML = '<span class="aiHearts">'+heartsHTML(G.ai)+'</span>' +
+    ' 赏银 '+Math.floor(G.ai.silver)+' · 请人 '+drawCost(G.ai);
+  $("vsStrip").innerHTML =
+    '<span>你 <span class="vsHearts">'+heartsHTML(G.player)+'</span></span>' +
+    '<span class="vsMid">VS · 第 '+G.wave+' 波</span>' +
+    '<span>对手 <span class="vsHearts">'+heartsHTML(G.ai)+'</span></span>';
+}
+function renderAll(){
+  renderSide(G.player);
+  if(isVersus()) renderSide(G.ai);
+  renderBench(); renderHUD(); renderPersonStrip(); renderVersusInfo();
+}
 function setHint(html){ /* 战斗中不显示提示备注 */ }
 function banner(main, sub, teal, dur){
   G.bannerQueue.push({main:main, sub:sub||"", teal:!!teal, dur:dur||1600});
@@ -1848,6 +1997,7 @@ function fieldFlash(side, cls){
 }
 function floatText(side, x, y, text, cls){ /* 不显示伤害/数值浮字 */ }
 function updateBossBar(side){
+  if(!side.bossBarEl) return;   /* 对手 BOSS 血条看其地图上的血条 */
   var boss=null;
   side.enemies.forEach(function(e){ if(e.type==="赐死" && !e.dead) boss=e; });
   if(boss){
@@ -2137,11 +2287,13 @@ function checkActivation(side, opts){
             existing.star++;
             if(!silent){
               fieldFlash(side,"gold");
-              banner(p.name+" 升至 "+existing.star+" 级","「"+p.skill+"」威力大增",false,1700);
-              personActivateSfx(p.name, existing.star, true);
-              if(p.name==="甄嬛") playZhenhuanAudio();
-              else if(p.name==="华妃") playHuafeiAudio();
-              else if(p.name==="皇后") playHuanghouAudio();
+              banner((side.isAI?"对手的":"")+p.name+" 升至 "+existing.star+" 级","「"+p.skill+"」威力大增",false,1700);
+              if(!side.isAI){   /* AI 人物不播语音/登场音，避免与玩家音频重叠 */
+                personActivateSfx(p.name, existing.star, true);
+                if(p.name==="甄嬛") playZhenhuanAudio();
+                else if(p.name==="华妃") playHuafeiAudio();
+                else if(p.name==="皇后") playHuanghouAudio();
+              }
             }
             setHint("<b>"+p.name+"</b> 升至 "+existing.star+" 级，伤害与技能增强");
             return true;
@@ -2167,12 +2319,14 @@ function checkActivation(side, opts){
             var pos=slotPos(side, idxs[0]);
             fieldFlash(side,"gold");
             floatText(side,pos.x+30,pos.y-24,"「"+p.skill+"」","skill");
-            if(star>1) banner(p.name+" 重新登场","保留 "+star+" 级 · 「"+p.skill+"」",false,1900);
-            else banner(p.name+" 登场","「"+p.skill+"」 · "+p.desc,false,1900);
-            personActivateSfx(p.name, star, false);
-            if(p.name==="甄嬛") playZhenhuanAudio();
-            else if(p.name==="华妃") playHuafeiAudio();
-            else if(p.name==="皇后") playHuanghouAudio();
+            if(star>1) banner((side.isAI?"对手的":"")+p.name+" 重新登场","保留 "+star+" 级 · 「"+p.skill+"」",false,1900);
+            else banner((side.isAI?"对手的":"")+p.name+" 登场","「"+p.skill+"」 · "+p.desc,false,1900);
+            if(!side.isAI){
+              personActivateSfx(p.name, star, false);
+              if(p.name==="甄嬛") playZhenhuanAudio();
+              else if(p.name==="华妃") playHuafeiAudio();
+              else if(p.name==="皇后") playHuanghouAudio();
+            }
           }
           setHint("<b>"+p.name+"</b> 登场！「"+p.skill+"」"+p.desc);
           return true;
@@ -2183,7 +2337,7 @@ function checkActivation(side, opts){
   return false;
 }
 
-function spawnEnemy(side, typeName){
+function spawnEnemy(side, typeName, speedMul){
   var d=ENEMIES[typeName];
   var hp = enemyHp(typeName);   /* 300 × 1.31^(波次-1) × 种类系数，BOSS×36（第十五版） */
   var el=document.createElement("div");
@@ -2194,7 +2348,7 @@ function spawnEnemy(side, typeName){
   var e={
     /* 移速微调：第2波起每波+3%、上限+15%，把死亡位置拉回路线中段 */
     type:typeName, cls:d.cls, hp:hp, maxHp:hp,
-    speed:d.speed*1.08*(0.94+Math.random()*0.12)*(1+0.03*Math.min(Math.max(G.wave-1,0),5)), /* v10 移速整体+8% */
+    speed:d.speed*1.08*(speedMul||(0.94+Math.random()*0.12))*(1+0.03*Math.min(Math.max(G.wave-1,0),5)), /* v10 移速整体+8%；对战时双方共用同一速度系数 */
     reward:Math.round(d.reward*(1+Math.max(0,G.wave-10)*0.02)*10)/10, dist:0, x:0, y:0, el:el, fill:el.querySelector(".hpfill"),
     dotDps:0, dotUntil:0, slowF:1, slowUntil:0, stunUntil:0, dead:false
   };
@@ -2227,11 +2381,12 @@ function damageEnemy(side, e, dmg, opts){
     e.dead=true; side.kills++;
     side.silver += e.reward;
     floatText(side,e.x,e.y-6,"+"+(Math.round(e.reward*10)/10)+"银","gold");
-    sfx("kill");
+    if(!side.isAI) sfx("kill");
     e.el.remove();
     if(e.type==="赐死"){
-      banner("赐死被击退！","BOSS 倒下 · 胖橘稳坐养心殿",false,1900);
-      fieldFlash(side,"gold"); sfx("activate");
+      banner(side.isAI ? "对手击退了赐死" : "赐死被击退！",
+             side.isAI ? "对手的胖橘稳住了" : "BOSS 倒下 · 胖橘稳坐养心殿",false,1900);
+      fieldFlash(side,"gold"); if(!side.isAI) sfx("activate");
     }
   }
 }
@@ -2258,14 +2413,7 @@ function unitSpec(u){
 }
 function updateSide(side, dt){
   var info=pathInfo(side);
-  side.spawnTimer-=dt;
-  if(side.spawnTimer<=0){
-    spawnEnemy(side, pickEnemyType());
-    /* 出怪间隔：第一波约 2.15 秒一只，随波次略密。第十版难度校准见 ENEMIES 处注释
-       （第十五版基础血量300、×1.31/波、BOSS×36=第5波31806血、移速+8%、精英第4波起）。 */
-    var base=Math.max(1.1, 2.15 - (G.wave-1)*0.08);
-    side.spawnTimer=base*(0.85+Math.random()*0.35);
-  }
+  /* 出怪由 loop 的共享计时统一调度（对战双方同波次同数量同种类同步出怪） */
   for(var i=side.enemies.length-1;i>=0;i--){
     var e=side.enemies[i];
     if(e.dead){ side.enemies.splice(i,1); continue; }
@@ -2313,7 +2461,7 @@ function updateSide(side, dt){
         u.cd=spec.cd;
         var tileEl=side.slotEls[idx].querySelector(".tile");
         if(tileEl){ tileEl.classList.remove("attacking"); void tileEl.offsetWidth; tileEl.classList.add("attacking"); }
-        attackSfx(u);
+        if(!side.isAI) attackSfx(u);
       } else u.cd=0.08;
     }
     if(u.kind==="person"){
@@ -2340,11 +2488,11 @@ function updateSide(side, dt){
           side.fxLayer.appendChild(skillRing);
           requestAnimationFrame(function(){ skillRing.style.opacity="0"; });
           setTimeout(function(){ skillRing.remove(); },600);
-          if(p.periodMode==="clear"){
-            /* 熹妃回宫：范围内普通/精英直接清掉，范围内 BOSS 打掉当前生命的 35% */
+          if(p.periodMode==="zhenhuan"){
+            /* 熹妃回宫（v26削弱）：范围内所有敌人（含BOSS）统一吃高额固定伤害
+               skillDmg=960×1.8^(等级-1)×1.26^(波次-1)，不再秒杀、不再按百分比扣血 */
             skillTargets.slice().forEach(function(e2){
-              if(e2.type==="赐死") damageEnemy(side,e2,e2.hp*0.35,{});
-              else damageEnemy(side,e2,e2.hp,{});
+              damageEnemy(side,e2,skillDmg,{});
             });
           } else if(p.periodMode==="huafei"){
             /* 一丈红：范围内 160×成长系数（8 倍基准）并击退减速 */
@@ -2364,13 +2512,13 @@ function updateSide(side, dt){
             if(side.shield<1){ side.shield=1; renderSide(side); renderHUD();
               floatText(side,from.x,from.y-22,"胖橘护盾","skill"); }
           }
-          skillSfx(u.name);
+          if(!side.isAI) skillSfx(u.name);
         }
       }
       if(p.silverEvery){
         u.silverTimer-=dt;
         if(u.silverTimer<=0){ u.silverTimer=p.silverEvery;
-          var amt=Math.round(p.silverAmt*sm); side.silver+=amt; skillSfx(u.name);
+          var amt=Math.round(p.silverAmt*sm); side.silver+=amt; if(!side.isAI) skillSfx(u.name);
           floatText(side,from.x,from.y-20,"+"+amt+"银","gold"); }
       }
       if(p.aura){
@@ -2425,34 +2573,44 @@ function leak(side, e){
   side.targetEl.classList.remove("hurt"); void side.targetEl.offsetWidth;
   side.targetEl.classList.add("hurt");
   fieldFlash(side,"red");
+  var who = side.isAI ? "对手" : "你";
   if(side.shield>0){
     side.shield=0;
-    banner("护盾挡下了","虚惊一场，胖橘安然无恙",true,1400);
-    sfx("skill");
-  } else if(e.type==="赐死"){
-    side.hearts=0;
+    banner(who+"的护盾挡下了","虚惊一场，胖橘安然无恙",true,1400);
+    if(!side.isAI) sfx("skill");
+  } else if(e.type==="赐死" && !isVersus()){
+    side.hearts=0;   /* 无尽模式原规则：BOSS 突破直接结束（护盾可挡） */
     banner("赐死得逞！","BOSS 突破养心殿，胖橘被抢走了",false,2000);
+    sfx("leak");
+  } else if(e.type==="赐死"){
+    side.hearts-=3;  /* 对战模式：BOSS 突破扣 3 血，不直接判负 */
+    banner("赐死突破"+who+"的养心殿！",who+"的胖橘 -3 血（剩 "+Math.max(0,side.hearts)+"）",false,2000);
     sfx("leak");
   } else {
     side.hearts--;
-    banner("胖橘受伤！","卒得逞了",false,1500);
+    banner(who+"的胖橘受伤！","卒得逞了 · 剩 "+Math.max(0,side.hearts)+" 血",false,1500);
     sfx("leak");
   }
-  renderSide(side); renderHUD(); updateBossBar(side);
-  if(side.hearts<=0) endGame(e.type);
+  renderSide(side); renderHUD(); renderVersusInfo(); updateBossBar(side);
+  /* 对战胜负由 loop 在双方都更新完后统一判定（同时没血判平局） */
+  if(!isVersus() && side.hearts<=0) endGame(e.type);
 }
 
 /* ================= game flow ================= */
 var lastTs=0, hudTimer=0;
 function spawnBoss(){
   G.bossCount++;
-  var boss=spawnEnemy(G.player,"赐死");
-  boss.dist=-10;
-  [ "巫蛊","陷害","陷害" ].forEach(function(t,i){
-    var e=spawnEnemy(G.player,t); e.dist=-75-i*55;
+  var sides = isVersus() ? [G.player,G.ai] : [G.player];
+  var bossMul = 0.94+Math.random()*0.12;
+  sides.forEach(function(side){
+    var boss=spawnEnemy(side,"赐死",bossMul);
+    boss.dist=-10;
+    [ "巫蛊","陷害","陷害" ].forEach(function(t,i){
+      var e=spawnEnemy(side,t,bossMul); e.dist=-75-i*55;
+    });
   });
   banner("BOSS · 赐 死","第 "+G.wave+" 波 · 第 "+G.bossCount+" 位 BOSS 压阵",false,2100);
-  fieldFlash(G.player,"red");
+  fieldFlash(G.player,"red"); if(isVersus()) fieldFlash(G.ai,"red");
   sfx("boss");
 }
 function loop(ts){
@@ -2471,15 +2629,40 @@ function loop(ts){
     if(G.wave%5===0) spawnBoss();
     else banner("第 "+G.wave+" 波","风波又起 · 愈演愈烈",false,1300);
   }
+  /* 共享出怪计时：无尽只出玩家一方；对战双方同时出同种类、同血量、同速度系数 */
+  G.spawnTimer-=dt;
+  if(G.spawnTimer<=0){
+    var type=pickEnemyType(), mul=0.94+Math.random()*0.12;
+    spawnEnemy(G.player,type,mul);
+    if(isVersus()) spawnEnemy(G.ai,type,mul);
+    /* 出怪间隔：第一波约 2.15 秒一只，随波次略密（第十五版血量规格不变） */
+    var base=Math.max(1.1, 2.15 - (G.wave-1)*0.08);
+    G.spawnTimer=base*(0.85+Math.random()*0.35);
+  }
   G.eliteTimer-=dt;
   if(G.eliteTimer<=0){
     G.eliteTimer=Math.max(34, 58-G.wave*1.2);
-    spawnEnemy(G.player,"滴血验亲");
+    var emul=0.94+Math.random()*0.12;
+    spawnEnemy(G.player,"滴血验亲",emul);
+    if(isVersus()) spawnEnemy(G.ai,"滴血验亲",emul);
     banner("精英卒","来势汹汹",true,1500); sfx("skill");
   }
   updateSide(G.player,dt);
+  if(isVersus() && G.state==="playing"){
+    updateSide(G.ai,dt);
+    G.aiTimer-=dt;
+    if(G.aiTimer<=0){ G.aiTimer=0.9; aiThink(G.ai); }
+    if(G.ai.flipCd>0){
+      G.ai.flipCd-=dt;
+      if(G.ai.flipCd<=0) aiFlip(G.ai);
+    }
+    checkVersusEnd();
+  }
   hudTimer-=dt;
-  if(hudTimer<=0 && G.state==="playing"){ hudTimer=0.25; renderHUD(); renderSide(G.player); }
+  if(hudTimer<=0 && G.state==="playing"){
+    hudTimer=0.25; renderHUD(); renderSide(G.player);
+    if(isVersus()){ renderSide(G.ai); renderVersusInfo(); }
+  }
 }
 function goHome(){
   /* 回游戏首页重新选牌：停掉对局、重置棋盘到待开局状态，选牌保留本次打开期间的选择 */
@@ -2487,7 +2670,8 @@ function goHome(){
   hideInfo(); stopVoiceAudio();
   flipTimers.forEach(clearTimeout); flipTimers=[];
   var muted=G?G.muted:false;
-  newGame(); G.muted=muted;
+  newGame("endless"); G.muted=muted;
+  $("app").classList.remove("versus");
   buildField(G.player,$("fieldPlayer"));
   $("endOverlay").classList.add("hidden");
   $("pauseOverlay").classList.add("hidden");
@@ -2497,8 +2681,9 @@ function goHome(){
   renderAll();
   $("startOverlay").classList.remove("hidden");
 }
-function startGame(){
+function startGame(mode){
   if(flipSelectedCount()<FLIP_MIN){ goHome(); return; }   /* 至少带 3 张牌子才能开局 */
+  mode = (mode==="versus" || (!mode && G && G.mode==="versus")) ? "versus" : "endless";
   /* 先关遮罩再建场渲染：任一渲染环节在旧内核出问题，也不会卡在开始界面像没反应 */
   $("startOverlay").classList.add("hidden");
   $("endOverlay").classList.add("hidden");
@@ -2506,11 +2691,16 @@ function startGame(){
   hideInfo();
   stopVoiceAudio();
   var muted=G?G.muted:false;
-  newGame(); G.muted=muted; G.state="playing";
+  newGame(mode); G.muted=muted; G.state="playing";
+  $("app").classList.toggle("versus", mode==="versus");
+  if(mode==="versus") buildField(G.ai,$("fieldAI"));
   buildField(G.player,$("fieldPlayer"));
   setHint("开局 38 银够刷新两次：摆好 5 字再刷新，未摆放会被替换");
   renderAll();
-  banner("无限模式","守住胖橘 · 每 5 波 BOSS「赐死」来袭",false,1700);
+  if(mode==="versus")
+    banner("对战人机","双方同步出怪 · 谁的胖橘先没了谁输（BOSS 突破扣 3 血）",false,2100);
+  else
+    banner("无尽模式","守住胖橘 · 每 5 波 BOSS「赐死」来袭",false,1700);
 }
 function endGame(reason){
   if(G.state!=="playing") return;
@@ -2525,6 +2715,10 @@ function endGame(reason){
   $("statTime").textContent = fmtTime(G.time);
   $("statKills").textContent = G.player.kills;
   $("statBest").textContent = "第 "+BEST.wave+" 波";
+  $("kWave").textContent = "存 活 波 次";
+  $("kKills").textContent = "击 退 风 波";
+  $("kBest").textContent = "最 佳 纪 录";
+  $("againBtn").textContent = "再 守 一 局";
   $("statPersons").innerHTML = G.player.persons.length
     ? "凑出人物：<b>"+G.player.persons.map(function(n){
         var s=personStar(G.player,n); return n+" "+s+"级";
@@ -2533,6 +2727,38 @@ function endGame(reason){
   setTimeout(function(){ $("endOverlay").classList.remove("hidden"); }, 750);
   sfx("lose");
   renderHUD();
+}
+/* 对战胜负：任一方血量≤0 对方胜；同一帧同时≤0 平局（loop 双方更新完后判定） */
+function checkVersusEnd(){
+  if(!isVersus() || G.state!=="playing") return;
+  var pDead = G.player.hearts<=0, aDead = G.ai.hearts<=0;
+  if(pDead && aDead) endVersus("draw");
+  else if(aDead) endVersus("win");
+  else if(pDead) endVersus("lose");
+}
+function endVersus(result){
+  if(G.state!=="playing") return;
+  G.state="ended";
+  hideInfo();
+  $("endTitle").textContent = result==="win" ? "人机败退，胖橘归你！"
+    : result==="draw" ? "同归于尽，平局" : "对手守住了胖橘";
+  $("endTag").textContent = "撑到第 "+G.wave+" 波 · "+fmtTime(G.time) +
+    " · 你 ♥"+Math.max(0,G.player.hearts)+" / 对手 ♥"+Math.max(0,G.ai.hearts);
+  $("statWave").textContent = "第 "+G.wave+" 波";
+  $("statTime").textContent = fmtTime(G.time);
+  $("statKills").textContent = G.player.kills;
+  $("statBest").textContent = G.ai.kills;
+  $("kWave").textContent = "撑 到 波 次";
+  $("kKills").textContent = "你 击 退";
+  $("kBest").textContent = "对 手 击 退";
+  var mine = G.player.persons.map(function(n){ return n+" "+personStar(G.player,n)+"级"; }).join("、");
+  var theirs = G.ai.persons.map(function(n){ return n+" "+personStar(G.ai,n)+"级"; }).join("、");
+  $("statPersons").innerHTML =
+    "你凑出：<b>"+(mine||"无")+"</b><br>对手凑出：<b>"+(theirs||"无")+"</b>";
+  $("againBtn").textContent = "再 战 一 局";
+  setTimeout(function(){ $("endOverlay").classList.remove("hidden"); }, 750);
+  sfx(result==="lose" ? "lose" : "activate");
+  renderHUD(); renderVersusInfo();
 }
 
 
@@ -2657,6 +2883,7 @@ function renderFlipPick(){
   $("flipPickWarn").textContent=enough ? "" : "至少带 "+FLIP_MIN+" 张牌子（还差 "+(FLIP_MIN-n)+" 张）";
   $("homeHint").textContent=enough ? "" : "背包里至少带 "+FLIP_MIN+" 张牌子";
   $("startBtn").disabled=!enough;
+  var vb=$("versusBtn"); if(vb) vb.disabled=!enough;
 }
 var flipChosen=false, flipRevealAt=0, flipResult=null, flipTimers=[];
 function renderFlipBtn(){
@@ -2681,8 +2908,8 @@ function benchEmptyIdx(side){
   for(var i=0;i<side.bench.length;i++) if(!side.bench[i]) return i;
   return -1;
 }
-function applyFlipEvent(ev){
-  var side=G.player;
+function applyFlipEvent(ev, side){
+  side = side || G.player;
   if(ev.id==="person"){
     var tile=genPersonChar(side), bi=benchEmptyIdx(side);
     if(bi>=0){ tile.justDrawn=true; side.bench[bi]=tile;
@@ -2751,7 +2978,7 @@ function openFlip(){
 function chooseFlip(card, ev, wrap){
   if(!G.flipOpen || flipChosen) return;
   flipChosen=true; flipRevealAt=Date.now();
-  var res=applyFlipEvent(ev);
+  var res=applyFlipEvent(ev, G.player);
   flipResult={name:ev.name, desc:res.desc, good:ev.good};
   card.querySelector(".flipIcon").textContent=res.icon;
   card.querySelector(".flipDesc").textContent=res.desc;
@@ -2773,8 +3000,246 @@ function closeFlip(){
   G.flipOpen=false;
   $("flipOverlay").classList.add("hidden");
   renderAll();
-  if(G.player.hearts<=0){ endGame("翻牌子"); return; }
+  if(G.player.hearts<=0){
+    if(isVersus()) checkVersusEnd(); else endGame("翻牌子");
+    return;
+  }
   if(flipResult) bannerNow(flipResult.name, flipResult.desc, flipResult.good, 1500);
+}
+
+
+/* ================= AI 人机（第二十七版对战模式） =================
+   与玩家同开局赏银 38、同请人费曲线、同抽牌概率、同击杀收入，无隐藏加成。
+   每约 0.9 秒行动一次（loop 计时）：凑齐人物优先 → 合成 → 圣旨解锁 →
+   摆人物字（按整名横/竖排规划落位）→ 摆兵种（按路径覆盖边际收益选格）→
+   备战区空且有钱就请人；无处可摆时先板内合成、再请人整组替换/出售杂字。
+   AI 也翻牌子：每 120 秒自动从全牌池随机翻一张，效果作用于 AI 自己。 */
+function aiCellCenter(idx){ return {x:(idx%COLS)+0.5, y:Math.floor(idx/COLS)+0.5}; }
+function aiUnitCenter(side, idx, u){
+  var c=aiCellCenter(idx);
+  if(u && u.kind==="person"){
+    if(u.orientation==="v") c.y += (u.span.length-1)/2;
+    else c.x += (u.span.length-1)/2;
+  }
+  return c;
+}
+/* 某中心+射程对路径的边际覆盖：覆盖到的路径格计分（越靠后权重略高），
+   已被现有单位覆盖的路径格只算 35%，鼓励分散补盲区 */
+function aiCoverage(side, center, rangeCells){
+  var covered=[];
+  side.slots.forEach(function(slot,idx){
+    var u=slot.unit;
+    if(u && (u.kind==="troop" || u.kind==="person"))
+      covered.push({c:aiUnitCenter(side,idx,u), r:unitRangeCells(u)});
+  });
+  var score=0;
+  PATH_CELLS.forEach(function(pc,k){
+    var px=pc[0]+0.5, py=pc[1]+0.5;
+    if(Math.hypot(px-center.x,py-center.y) > rangeCells) return;
+    var w = 1 + (k/(PATH_CELLS.length-1))*0.6;
+    for(var i=0;i<covered.length;i++){
+      if(Math.hypot(px-covered[i].c.x,py-covered[i].c.y) <= covered[i].r){ w*=0.35; break; }
+    }
+    score+=w;
+  });
+  return score;
+}
+function aiEmptyOpen(side){
+  var out=[];
+  side.slots.forEach(function(slot,i){
+    if(!slot.path && slot.open && !slot.unit && !slot.coveredBy) out.push(i);
+  });
+  return out;
+}
+/* 为一张人物字找最佳落位：枚举它在名字中的位置对应的横/竖整名排法，
+   排中每格须已解锁，且为空、或是同名正确字、或是可换下的兵种（换位代价） */
+function aiPersonPlan(side, tile){
+  var def=personDef(tile.name), len=tile.name.length, pos=tile.name.indexOf(tile.char);
+  var best=null;
+  [{dc:1,dr:0},{dc:0,dr:1}].forEach(function(dir){
+    for(var startOff=0; startOff<len; startOff++){
+      /* tile.char 在名字中可能重复出现，逐个位置试 */
+      if(tile.name[startOff]!==tile.char) continue;
+      for(var row=0;row<ROWS;row++) for(var col=0;col<COLS;col++){
+        var sc=col-dir.dc*startOff, sr=row-dir.dr*startOff;
+        if(sc<0 || sr<0 || sc+dir.dc*(len-1)>=COLS || sr+dir.dr*(len-1)>=ROWS) continue;
+        var span=[], ok=true, have=0, blockers=0;
+        for(var k=0;k<len;k++){
+          var idx=(sr+dir.dr*k)*COLS+(sc+dir.dc*k), slot=side.slots[idx];
+          span.push(idx);
+          if(slot.path || !slot.open || slot.coveredBy){ ok=false; break; }
+          var u=slot.unit;
+          if(!u) continue;
+          if(u.kind==="personChar" && u.name===tile.name && u.char===tile.name[k]) have++;
+          else if(u.kind==="troop") blockers++;
+          else { ok=false; break; }
+        }
+        if(!ok) continue;
+        var cellIdx=span[startOff];
+        if(side.slots[cellIdx].unit && side.slots[cellIdx].unit.kind!=="troop") continue;
+        var center={x:sc+dir.dc*(len-1)/2+0.5, y:sr+dir.dr*(len-1)/2+0.5};
+        var score=aiCoverage(side,center,def.rangeCells) + have*7 - blockers*4
+          + (personUnit(side,tile.name)?5:0);
+        if(!best || score>best.score)
+          best={score:score, span:span, cell:cellIdx, have:have,
+                completes:(have===len-1)};
+      }
+    }
+  });
+  return best;
+}
+/* 已上场人物字的整名排位预留格：摆兵种时避开，免得堵死凑名 */
+function aiReservedCells(side){
+  var reserved={};
+  side.slots.forEach(function(slot,i){
+    var u=slot.unit;
+    if(!u || u.kind!=="personChar") return;
+    var plan=aiPersonPlan(side,u);
+    if(plan) plan.span.forEach(function(idx){
+      if(!side.slots[idx].unit) reserved[idx]=true;
+    });
+  });
+  return reserved;
+}
+function aiAfterPlace(side){
+  for(var guard=0; guard<4 && checkActivation(side); guard++){}
+  renderSide(side); renderVersusInfo();
+}
+function aiThink(side){
+  if(!side || G.state!=="playing") return;
+  var bench=side.bench;
+  var benchTiles=[];
+  bench.forEach(function(t,i){ if(t) benchTiles.push({t:t,i:i}); });
+
+  /* 1) 能凑齐人物（或给已登场人物升星）的字优先落位 */
+  var plans=[];
+  benchTiles.forEach(function(bt){
+    if(bt.t.kind!=="personChar") return;
+    var plan=aiPersonPlan(side,bt.t);
+    if(plan) plans.push({bt:bt, plan:plan});
+  });
+  plans.sort(function(a,b){ return b.plan.score-a.plan.score; });
+  function placePersonChar(entry){
+    var bt=entry.bt, cell=entry.plan.cell, slot=side.slots[cell];
+    var blocker=slot.unit;               /* 兵种挡位则换回备战区 */
+    slot.unit=bt.t; bt.t.justDrawn=true;
+    bench[bt.i]=blocker||null;
+    if(blocker) blocker.justDrawn=true;
+    aiAfterPlace(side);
+  }
+  if(plans.length && plans[0].plan.completes){ placePersonChar(plans[0]); return; }
+
+  /* 2) 备战区兵种与场上同字同级合成 */
+  for(var a=0;a<benchTiles.length;a++){
+    var bt2=benchTiles[a];
+    if(bt2.t.kind!=="troop" || bt2.t.level>=5) continue;
+    for(var i2=0;i2<side.slots.length;i2++){
+      var u2=side.slots[i2].unit;
+      if(u2 && u2.kind==="troop" && u2.char===bt2.t.char && u2.level===bt2.t.level){
+        u2.level++; u2.justDrawn=true; bench[bt2.i]=null;
+        aiAfterPlace(side); return;
+      }
+    }
+  }
+
+  var empty=aiEmptyOpen(side);
+  var locked=[];
+  side.slots.forEach(function(slot,i){ if(!slot.path && !slot.open) locked.push(i); });
+  var scrollBt=null;
+  benchTiles.forEach(function(bt){ if(bt.t.kind==="shovel") scrollBt=bt; });
+
+  /* 3) 空格不多时先用圣旨解锁覆盖最好的深色格 */
+  if(scrollBt && locked.length && empty.length<=6){
+    var bestLock=null, bestLockScore=-1;
+    locked.forEach(function(idx){
+      var sc2=aiCoverage(side,aiCellCenter(idx),2.4);
+      side.slots.forEach(function(slot,j){
+        if(slot.open && Math.abs((j%COLS)-(idx%COLS))+Math.abs(Math.floor(j/COLS)-Math.floor(idx/COLS))===1) sc2+=0.4;
+      });
+      if(sc2>bestLockScore){ bestLockScore=sc2; bestLock=idx; }
+    });
+    side.slots[bestLock].open=true; bench[scrollBt.i]=null;
+    fieldFlash(side,"gold");
+    aiAfterPlace(side); return;
+  }
+
+  /* 4) 摆人物字（按整名规划，避免乱摆凑不齐） */
+  if(plans.length){ placePersonChar(plans[0]); return; }
+
+  /* 5) 摆兵种：所有（字×空格）组合里挑覆盖边际收益最高的，避开凑名预留格 */
+  var reserved=aiReservedCells(side);
+  var bestPlace=null;
+  benchTiles.forEach(function(bt){
+    if(bt.t.kind!=="troop") return;
+    var range=TROOPS[bt.t.char].rangeCells;
+    empty.forEach(function(idx){
+      var sc3=aiCoverage(side,aiCellCenter(idx),range)
+        + (bt.t.level-1)*2 - (reserved[idx]?6:0);
+      if(!bestPlace || sc3>bestPlace.score) bestPlace={score:sc3, bt:bt, cell:idx};
+    });
+  });
+  if(bestPlace){
+    side.slots[bestPlace.cell].unit=bestPlace.bt.t;
+    bestPlace.bt.t.justDrawn=true;
+    bench[bestPlace.bt.i]=null;
+    aiAfterPlace(side); return;
+  }
+
+  /* 6) 还有圣旨就解锁（空格多时排在摆兵种之后） */
+  if(scrollBt && locked.length){
+    var bl=null, bls=-1;
+    locked.forEach(function(idx){
+      var sc4=aiCoverage(side,aiCellCenter(idx),2.4);
+      if(sc4>bls){ bls=sc4; bl=idx; }
+    });
+    side.slots[bl].open=true; bench[scrollBt.i]=null;
+    fieldFlash(side,"gold");
+    aiAfterPlace(side); return;
+  }
+
+  /* 7) 备战区内同字同级合成（空格紧张时） */
+  if(empty.length<=4){
+    for(var x=0;x<benchTiles.length;x++) for(var y=x+1;y<benchTiles.length;y++){
+      var tx=benchTiles[x].t, ty=benchTiles[y].t;
+      if(tx.kind==="troop" && ty.kind==="troop" && tx.char===ty.char &&
+         tx.level===ty.level && tx.level<5){
+        tx.level++; tx.justDrawn=true; bench[benchTiles[y].i]=null;
+        aiAfterPlace(side); return;
+      }
+    }
+  }
+
+  /* 8) 请人：备战区空且有钱；备战区有字但无处可摆时先板内合成腾格，
+        实在不行有钱整组替换、没钱出售最不值钱的字攒赏银 */
+  if(!benchTiles.length){
+    if(side.silver>=drawCost(side)){ doDraw(side); renderVersusInfo(); }
+    return;
+  }
+  for(var m=0;m<side.slots.length;m++){
+    var um=side.slots[m].unit;
+    if(!um || um.kind!=="troop" || um.level>=5) continue;
+    for(var n2=m+1;n2<side.slots.length;n2++){
+      var un=side.slots[n2].unit;
+      if(un && un.kind==="troop" && un.char===um.char && un.level===um.level){
+        um.level++; um.justDrawn=true; side.slots[n2].unit=null;
+        aiAfterPlace(side); return;
+      }
+    }
+  }
+  if(side.silver>=drawCost(side)){ doDraw(side); renderVersusInfo(); return; }
+  var junk=benchTiles.slice().sort(function(p1,p2){
+    return sellValue(p1.t)-sellValue(p2.t);
+  })[0];
+  if(junk){ side.silver+=sellValue(junk.t); bench[junk.i]=null; renderVersusInfo(); }
+}
+function aiFlip(side){
+  side.flipCd=FLIP_CD;
+  var ev=FLIP_EVENTS[Math.floor(Math.random()*FLIP_EVENTS.length)];   /* 全牌池随机一张 */
+  var res=applyFlipEvent(ev, side);
+  banner("对手翻到了「"+ev.name+"」", res.desc, !ev.good, 1800);
+  fieldFlash(side, ev.good?"gold":"red");
+  renderSide(side); renderVersusInfo();
+  checkVersusEnd();
 }
 
 /* ================= wire up ================= */
@@ -2807,12 +3272,13 @@ function bindTap(el, fn){
   el.addEventListener("touchend", fire);
   el.addEventListener("click", fire);
 }
-function startFromTap(){
+function startFromTap(mode){
   if(Date.now()-bagClosedAt<700) return;   /* 关背包/回首页的尾随 click 不误开局 */
-  startGame(); audioInit();
+  startGame(mode); audioInit();
 }
-bindTap($("startBtn"), startFromTap);
-bindTap($("againBtn"), startFromTap);
+bindTap($("startBtn"), function(){ startFromTap("endless"); });
+bindTap($("versusBtn"), function(){ startFromTap("versus"); });
+bindTap($("againBtn"), function(){ startFromTap(); });   /* 再来一局保持当前模式 */
 bindTap($("endHomeBtn"), function(){ goHome(); });
 /* 背包只用「关闭·回首页」按钮关面板，不做点遮罩关闭：pointerup 打开
    面板后，同一次点按的尾随 click 会落到刚盖上来的遮罩上把面板又关掉。
@@ -2834,8 +3300,8 @@ bindTap($("bagCloseBtn"), closeBag);
 /* 开/关都是幂等操作，再加普通 click 兜底（个别 WebView 点按手势被吞时仍能开合） */
 $("bagBtn").addEventListener("click", openBag);
 $("bagCloseBtn").addEventListener("click", closeBag);
-bindTap($("restartBtn"), startFromTap);
-bindTap($("pauseRestartBtn"), startFromTap);
+bindTap($("restartBtn"), function(){ startFromTap(); });
+bindTap($("pauseRestartBtn"), function(){ startFromTap(); });
 bindTap($("pauseBtn"), function(){
   if(G && G.state==="playing"){ G.state="paused"; $("pauseOverlay").classList.remove("hidden");
     var el=VOICE.current;
@@ -2916,14 +3382,14 @@ try{
       duckBGM(false);
     });
   });
-  newGame();
+  newGame("endless");
   buildField(G.player,$("fieldPlayer"));
   renderFlipPick();
   renderAll();
   requestAnimationFrame(loop);
   window.__gameReady = true;
   if(window.__bootWatchdog) clearTimeout(window.__bootWatchdog);
-  var sb = $("startBtn"); sb.onclick = null; sb.textContent = "入宫选妃";
+  var sb = $("startBtn"); sb.onclick = null; sb.textContent = "无尽模式";
 }catch(err){
   var b2 = $("startBtn");
   if(b2){ b2.textContent = "加载出错 · 点此刷新重试";
