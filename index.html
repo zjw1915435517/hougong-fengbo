@@ -395,6 +395,123 @@
     border:1.5px solid rgba(93,58,58,.6); border-radius:50%; background:rgba(255,251,240,.85);
     color:#7a1f1c; font-size:15px; font-weight:900; line-height:1;
   }
+
+  /* ===== 第十一版：按参考图低饱和灰绿手绘风 ===== */
+  :root{--ink:#2e332c; --red:#b84a2e; --gold:#c9a227;}
+  body{background:repeating-linear-gradient(63deg, rgba(46,51,44,.14) 0 1px, transparent 1px 9px),#5c6a60;}
+  #app{background:
+    repeating-linear-gradient(63deg, rgba(70,84,72,.13) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-38deg, rgba(255,255,250,.10) 0 1px, transparent 1px 17px),
+    linear-gradient(180deg,#b7c2b2,#a9b8a6 55%,#9fb09c);
+    box-shadow:0 0 0 2px #33302a, 0 18px 60px rgba(30,40,34,.55);}
+  #hud{color:#2e332c;
+    background:
+      repeating-linear-gradient(90deg, rgba(46,51,44,.35) 0 2px, transparent 2px 14px) top/100% 7px no-repeat,
+      linear-gradient(180deg,#c2cdbd,#aebba9);
+    border-bottom:2.5px solid #33302a;}
+  #silverLine{letter-spacing:1px;}
+  #silverLine b{color:#b3541e;}
+  #waveBig{color:#2e332c; text-shadow:0 1.5px 0 rgba(251,247,236,.8);}
+  .hudBtn{background:#eef0e2; color:#2e332c; border:1.8px solid #33302a; border-radius:8px;
+    box-shadow:0 2px 0 rgba(51,48,42,.55); font-weight:900;}
+  .hudBtn:active{background:#dde3d2;}
+  #heartsBox{position:absolute; right:5px; top:1px; z-index:12; pointer-events:none;
+    color:#d92b20; font-size:17px; letter-spacing:2px; line-height:1;
+    text-shadow:0 1px 0 #fff8e6, 1px 0 0 rgba(51,48,42,.65), -1px 0 0 rgba(51,48,42,.65), 0 -1px 0 rgba(51,48,42,.65);}
+  #heartsBox .lost{color:rgba(46,51,44,.32); text-shadow:none;}
+  #heartsBox .shield{color:#1d6f8e; background:rgba(251,247,236,.85); border:1.2px solid #33302a;
+    border-radius:999px; padding:0 5px; font-size:11px;}
+  .field{border-top:2.5px solid #33302a; border-bottom:2.5px solid #33302a; background:#c3cec0;}
+  /* 格子：白=米白纸纹 / 深=深灰绿草纹待解锁 / 浅=浅灰绿路径，格线深棕黑手绘粗线 */
+  .slot{background:
+      repeating-linear-gradient(24deg, rgba(160,140,100,.07) 0 1px, transparent 1px 13px),
+      radial-gradient(60% 50% at 50% 42%, #fdfaf1, #f4eedd 78%, #ece2cb);
+    border:1.6px solid #3d3830; color:rgba(61,56,48,.5);}
+  .slot.path{background:
+      repeating-linear-gradient(58deg, rgba(90,108,92,.14) 0 1px, transparent 1px 10px),
+      linear-gradient(180deg,#c9d4c5,#bcc9b9);
+    border:1.6px solid #45423a;}
+  .pathArrow{color:rgba(84,102,86,.5);}
+  .cellTag{background:#b85c38; color:#fff8e6; border:1.4px solid #33302a;}
+  .slot.wild{background:
+      repeating-linear-gradient(64deg, rgba(38,46,40,.35) 0 1.2px, transparent 1.2px 7px),
+      repeating-linear-gradient(-52deg, rgba(210,222,205,.13) 0 1px, transparent 1px 11px),
+      linear-gradient(180deg,#75827a,#67746b);
+    border:1.6px solid #33302a; box-shadow:inset 0 0 12px rgba(38,46,40,.35);}
+  .slot.wild.dragOk{box-shadow:inset 0 0 0 3.5px #e7c65a, inset 0 0 20px rgba(231,198,90,.95) !important; filter:brightness(1.22);}
+  .tile{background:linear-gradient(180deg,#fffdf6,#f6efdb); border:2px solid #3d3830;
+    box-shadow:0 1.5px 3px rgba(46,51,44,.3);}
+  .tile.personChar{background:linear-gradient(180deg,#fdf6e0,#f3e2b8);}
+  .target .tName{background:linear-gradient(180deg,#c85a38,#a8432a); color:#fff8e6; border:1.8px solid #33302a;}
+  #bossBar{background:rgba(122,40,26,.95); border:2px solid #33302a;}
+  .pChip{border:1.5px solid rgba(51,48,42,.6); background:rgba(238,240,226,.75); color:rgba(46,51,44,.8);}
+  .pChip.partial{border-color:#a8842c; background:rgba(253,243,208,.92); color:#7a4a05;}
+  .pChip.on{background:linear-gradient(180deg,#c85a38,#a8432a); color:#fff8e6; border-color:#33302a;}
+  /* 备战区：左侧宫门小图标 + 5个浅色大格（按参考图） */
+  #benchWrap{display:grid; grid-template-columns:52px 1fr; gap:8px; align-items:end;
+    margin:0 8px; background:transparent; border:none; padding:2px 2px 4px;}
+  .gateIcon{display:flex; align-items:flex-end; justify-content:center; padding-bottom:2px;}
+  .gateIcon svg{width:50px; height:58px; filter:drop-shadow(0 2px 2px rgba(46,51,44,.4));}
+  #benchTitle{color:#39423a;}
+  .benchSlot{background:
+      repeating-linear-gradient(58deg, rgba(90,108,92,.10) 0 1px, transparent 1px 10px),
+      linear-gradient(180deg,#e6ebdf,#d9e0d0);
+    border:2px solid #33302a; border-radius:3px; box-shadow:inset 0 0 10px rgba(90,108,92,.18);}
+  /* 圣旨卷轴牌面 */
+  .tile.scrollTile{background:transparent; border:none; box-shadow:none; overflow:visible; inset:1px;}
+  .tile.scrollTile svg{width:94%; height:auto; max-height:70%; filter:drop-shadow(0 2px 3px rgba(90,60,10,.45));}
+  .tile.scrollTile .scrollCap{font-size:9.5px; font-weight:900; letter-spacing:2px; color:#7a4a05;
+    background:rgba(253,243,208,.9); border:1px solid rgba(138,109,47,.7); border-radius:999px;
+    padding:0 6px; line-height:1.45; margin-top:-3px; white-space:nowrap;}
+  #dragGhost .tile.scrollTile svg{max-height:86%;}
+  /* 装饰收敛到外围：灰绿宫墙+橙红牌匾 */
+  #palaceDecor{border:2px solid rgba(51,48,42,.65);
+    background:
+      radial-gradient(90px 46px at 12% 30%, rgba(216,110,70,.28), transparent 70%),
+      radial-gradient(90px 46px at 88% 30%, rgba(216,110,70,.28), transparent 70%),
+      radial-gradient(340px 130px at 50% 115%, rgba(231,198,90,.30), transparent 70%),
+      repeating-linear-gradient(63deg, rgba(70,84,72,.14) 0 1px, transparent 1px 11px),
+      linear-gradient(180deg,#a9b8a6,#97a892 60%,#87987f);}
+  #palaceDecor .roof{background:linear-gradient(180deg,#4c554d,#39423a);}
+  #palaceDecor .plaque{background:linear-gradient(180deg,#c85a38,#a8432a); color:#fff8e6; border:2px solid #33302a;}
+  #palaceDecor .musicTag{color:rgba(255,248,230,.95); text-shadow:0 1px 4px rgba(46,51,44,.65);}
+  #palaceDecor .bigPalace{color:rgba(251,247,236,.16);}
+  /* 底部大按钮：橙红圆角白字（按参考图征兵按钮） */
+  #drawBtn{border:2.5px solid #33302a; border-radius:14px; color:#ffffff;
+    background:linear-gradient(180deg,#e07a52,#cf6238 55%,#c25530);
+    box-shadow:0 4px 0 #33302a, 0 8px 16px rgba(90,50,25,.35);
+    text-shadow:0 1.5px 0 rgba(90,40,15,.55);}
+  #drawBtn small{color:#fff3e2; font-weight:900; text-shadow:0 1px 0 rgba(90,40,15,.5);}
+  #drawBtn:not(:disabled):active{transform:translateY(3px); box-shadow:0 1px 0 #33302a;}
+  #sellBtn{border:2px solid #33302a; border-radius:14px; color:#39423a;
+    background:linear-gradient(180deg,#f2f3e6,#e2e6d4); box-shadow:0 3px 0 rgba(51,48,42,.7);}
+  #sellBtn.on{background:linear-gradient(180deg,#f6d9a0,#e7c65a); color:#5d4305; border-color:#33302a;}
+  /* 面板/信息卡/横幅同步灰绿+橙红 */
+  .overlay{background:rgba(38,46,40,.72);}
+  .panel{border:2.5px solid #33302a; background:linear-gradient(180deg,#f4f2e4,#e9ead6);
+    box-shadow:0 18px 50px rgba(30,40,34,.55), inset 0 0 0 4px rgba(122,140,118,.22);}
+  .panel h1,.panel h2{color:#b84a2e;}
+  .panel .tagline{color:#4c5a4e;}
+  .howto b{color:#b84a2e;}
+  .roster span{border:1.5px solid rgba(51,48,42,.55); background:rgba(255,253,246,.8);}
+  .roster span b{color:#b84a2e;}
+  .bigBtn{border:2.5px solid #33302a; color:#ffffff; text-shadow:0 1.5px 0 rgba(90,40,15,.55);
+    background:linear-gradient(180deg,#e07a52,#cf6238 55%,#c25530); box-shadow:0 4px 0 #33302a;}
+  .ghostBtn{border:2px solid #4c5a4e; color:#39423a; background:rgba(255,253,246,.8);}
+  .stats div{border:1.5px solid rgba(51,48,42,.45); background:rgba(255,253,246,.75);}
+  .stats .v{color:#b84a2e;} .stats .k{color:#4c5a4e;}
+  .personsGot b{color:#b84a2e;}
+  #banner .bInner{border:2.5px solid #33302a; color:#fff8e6;
+    background:linear-gradient(180deg, rgba(200,90,56,.96), rgba(168,67,42,.96));
+    box-shadow:0 10px 34px rgba(60,30,15,.5), inset 0 0 0 4px rgba(255,248,230,.22);}
+  #banner .bSub{color:#ffe3c2;}
+  #banner.teal .bInner{background:linear-gradient(180deg, rgba(76,90,78,.96), rgba(57,66,58,.96));}
+  #infoCard{border:2.5px solid #33302a;
+    background:linear-gradient(180deg, rgba(244,242,228,.98), rgba(233,234,214,.98));
+    box-shadow:0 10px 28px rgba(46,51,44,.45);}
+  #infoChar{border:2px solid #33302a; color:#a8432a; background:linear-gradient(180deg,#fffdf6,#f6efdb);}
+  #infoName{color:#b84a2e;} #infoStats{color:#4c5a4e;} #infoStats b{color:#b84a2e;}
+  #infoClose{border:1.8px solid #33302a; color:#a8432a;}
 </style>
 </head>
 <body>
@@ -416,22 +533,34 @@
   <div class="field" id="fieldPlayer"></div>
 
   <div id="midStrip">
-    <div id="hint">8×5 棋盘：24 格错落布防，蛇形宫道 16 格多弯，初始可用 6 格</div>
+    <div id="hint">中央白色 6 格初始可用，深色格待圣旨卷轴解锁，浅色为小怪路径</div>
     <div id="bossBar"><span class="bName">BOSS · 赐死</span><div class="bTrack"><div class="bFill"></div></div></div>
   </div>
 
   <div id="personStrip"></div>
 
   <div id="benchWrap">
-    <div id="benchTitle"><span>备战区</span><span id="benchCount"></span></div>
-    <div id="bench"></div>
+    <div class="gateIcon" aria-hidden="true">
+      <svg viewBox="0 0 56 64">
+        <polygon points="4,24 28,4 52,24 46,24 46,28 10,28 10,24" fill="#b85c38" stroke="#3d2c1c" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 20 L28 9 L42 20" fill="none" stroke="#8a4023" stroke-width="1.6"/>
+        <rect x="12" y="28" width="32" height="30" fill="#4c554d" stroke="#2e332c" stroke-width="2"/>
+        <rect x="21" y="36" width="14" height="22" fill="#2e332c"/>
+        <circle cx="31.5" cy="47" r="1.8" fill="#e7c65a"/>
+        <text x="28" y="35" text-anchor="middle" font-size="11" fill="#fdf3d0" font-family="Ma Shan Zheng,STKaiti,serif">宫</text>
+      </svg>
+    </div>
+    <div id="benchMain">
+      <div id="benchTitle"><span>备战区</span><span id="benchCount"></span></div>
+      <div id="bench"></div>
+    </div>
   </div>
 
   <div id="palaceDecor" aria-hidden="true"><div class="roof"></div><span class="lantern" style="left:10%"></span><span class="lantern" style="right:10%"></span><div class="plaque">养心殿</div><div class="bigPalace">宫</div><div class="musicTag">♪ 背景音乐</div></div>
 
   <div id="controls">
     <button id="sellBtn">出 售<small>点字换赏银</small></button>
-    <button id="drawBtn">请 人<small id="drawCost">耗 16 赏银 · 刷新 5 字</small></button>
+    <button id="drawBtn">请 人<small id="drawCost">◉ 16 赏银 · 刷新 5 字</small></button>
   </div>
 
   <div id="infoCard" role="dialog" aria-label="单位信息">
@@ -451,9 +580,9 @@
       <h1>后宫风波</h1>
       <div class="tagline">无限模式 · 独自守胖橘，撑到撑不住为止</div>
       <div class="howto">
-        <b>只靠拖动</b>：把备战区的字拖到空格松手摆放，拖到已有单位的格子即<b>换人</b>，被换下的字回到备战区；场上单位拖动移动、互换，同字同级拖到一起<b>合成</b>升级，<b>册封圣旨</b>拖到「封」格解锁新位置。点按不能摆放或换位，轻点场上单位只查看信息与攻击范围。人物登场后也可<b>单独拖动名字里的一个字</b>换位置：拖走一字人物暂时解除，等级保留在字牌上，在新位置重新凑齐名字即重新登场。<br>
+        <b>只靠拖动</b>：把备战区的字拖到空格松手摆放，拖到已有单位的格子即<b>换人</b>，被换下的字回到备战区；场上单位拖动移动、互换，同字同级拖到一起<b>合成</b>升级，把<b>册封圣旨卷轴</b>拖到深色格松手，解锁该格（变白）。点按不能摆放或换位，轻点场上单位只查看信息与攻击范围。人物登场后也可<b>单独拖动名字里的一个字</b>换位置：拖走一字人物暂时解除，等级保留在字牌上，在新位置重新凑齐名字即重新登场。<br>
         花赏银<b>请人</b>刷新备战区，未摆放的字会被整组替换。兵种：<b>刀 · 骑 · 枪 · 弓</b>，<b>最高 5 级</b>；人物全名横排或竖排相邻即登场，再凑齐整套持续升级，<b>人物升级不限</b>，等级显示在人物牌右上角。<br>
-        小怪「<b>卒</b>」沿蛇形宫道绕弯而来，摆放格错落在宫道两侧与边角，碰到胖橘扣一血；每五波一位 BOSS「<b>赐死</b>」压阵，突破即结束。兵种打法：<b>刀</b>单体暴击、<b>弓</b>单体远程、<b>枪</b>直线贯穿、<b>骑</b>范围击退。背景音乐循环播放，右上角可开关；<b>甄嬛</b>、<b>华妃</b>登场与升级时另有专属音频，背景音乐会自动降低。
+        小怪「<b>卒</b>」沿浅色路径从左上宫门绕行到右上胖橘，中央白色 6 格初始可用、深色格用圣旨卷轴逐格解锁，碰到胖橘扣一血；每五波一位 BOSS「<b>赐死</b>」压阵，突破即结束。兵种打法：<b>刀</b>单体暴击、<b>弓</b>单体远程、<b>枪</b>直线贯穿、<b>骑</b>范围击退。背景音乐循环播放，右上角可开关；<b>甄嬛</b>、<b>华妃</b>登场与升级时另有专属音频，背景音乐会自动降低。
       </div>
       <div class="roster" id="roster"></div>
       <button class="bigBtn" id="startBtn">入 宫 迎 战</button>
@@ -541,17 +670,19 @@ var ENEMIES = {
 };
 function waveGrowth(){ return Math.pow(1.26, G.wave-1); }
 function enemyHp(typeName){ return Math.round(100*waveGrowth()*ENEMIES[typeName].coeff); }
-/* 40 格 = 8 列 × 5 行大方格：蛇形宫道 16 格多弯穿过地图（左上宫门进、右上胖橘），
-   其余 24 格为摆放格，被宫道分隔成错落的几簇，边角亦有分布（每簇保留相邻格凑人）。
-   路线：(0,0)→(1,0)→(1,1)→(2,1)→(2,2)→(3,2)→(3,3)→(4,3)→(4,4)→(5,4)
-        →(5,3)→(6,3)→(6,2)→(7,2)→(7,1)→(7,0)，共约 10 个弯 */
+/* 第十一版地图严格按用户参考图（8列×5行=40格，行列 r1..r5/c1..c8）：
+   白色初始可用6格永远固定中央3×2（r2c3-5、r3c3-5）；
+   浅灰绿路径16格（左列下行→第4行横穿→下探第5行→右列上行）；
+   其余18格深灰绿=待解锁摆放格（拖圣旨卷轴解锁后变白）。
+   路线：r1c1宫门→r2c1→r3c1→r4c1→r4c2→r4c3→r4c4→r5c4→r5c5→r5c6
+        →r4c6→r4c7→r4c8→r3c8→r2c8→r1c8胖橘，共16格与此前一致。 */
 var COLS = 8, ROWS = 5;
-var PATH_CELLS = [[0,0],[1,0],[1,1],[2,1],[2,2],[3,2],[3,3],[4,3],
-                  [4,4],[5,4],[5,3],[6,3],[6,2],[7,2],[7,1],[7,0]];
+var PATH_CELLS = [[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,3],[3,4],
+                  [4,4],[5,4],[5,3],[6,3],[7,3],[7,2],[7,1],[7,0]];
 var PATH_SET = {};
 var PATH_ORDER = {};
 PATH_CELLS.forEach(function(c,k){ PATH_SET[c[1]*COLS+c[0]] = true; PATH_ORDER[c[1]*COLS+c[0]] = k; });
-var OPEN_INIT = [6,14,16,20,25,31];   /* 初始可用 6 / 24：右上边角/右上/左中/中央/左下/右缘错落分布，6-14 竖排相邻可凑人，覆盖路线前中后段 */
+var OPEN_INIT = [10,11,12,18,19,20];   /* 初始可用6格永远固定中央白色3×2：r2c3,r2c4,r2c5,r3c3,r3c4,r3c5 */
 var BENCH_N = 5;
 var WAVE_LEN = 30;
 var uid = 1;
@@ -881,7 +1012,7 @@ function posAt(info, dist){
 /* ================= tiles ================= */
 function troopTile(ch){ return {id:uid++, kind:"troop", char:ch, level:1, cd:0}; }
 function personCharTile(name, ch){ return {id:uid++, kind:"personChar", char:ch, name:name, cd:0}; }
-function shovelTile(){ return {id:uid++, kind:"shovel", char:"旨", cd:0}; }
+function shovelTile(){ return {id:uid++, kind:"shovel", char:"圣旨卷轴", cd:0}; }
 function personDef(name){ for(var i=0;i<PERSONS.length;i++) if(PERSONS[i].name===name) return PERSONS[i]; return null; }
 function ownedChars(side){
   var out=[];
@@ -956,6 +1087,8 @@ function sellValue(t){
 /* ================= DOM build ================= */
 var $ = function(id){ return document.getElementById(id); };
 function buildField(side, el){
+  var heartsEl = document.getElementById("heartsBox");
+  if(heartsEl && heartsEl.parentNode) heartsEl.parentNode.removeChild(heartsEl); /* 重建战场前先摘下红心，免得被 innerHTML 清掉 */
   side.fieldEl = el; el.innerHTML=""; side.slotEls=[];
   el.innerHTML = '<div id="grid"></div>';
   side.gridEl = el.querySelector("#grid");
@@ -977,6 +1110,7 @@ function buildField(side, el){
     '<circle cx="30" cy="9" r="2.4" fill="#b03a2e"/></g>' +
     '</svg><span class="tName">胖橘</span></div>';
   side.targetEl = el.querySelector(".target");
+  if(heartsEl) side.gridEl.appendChild(heartsEl);   /* 红心在右上胖橘上方（按参考图） */
   side.bossBarEl = $("bossBar");
   side.bossFillEl = side.bossBarEl.querySelector(".bFill");
   side.bossNameEl = side.bossBarEl.querySelector(".bName");
@@ -1012,8 +1146,23 @@ function tileHTML(t){
       '<span class="big">'+t.char+'</span>'+badge+'<span class="sub">'+t.name+'</span></div>';
   }
   if(t.kind==="shovel"){
-    return '<div class="tile'+(t.justDrawn?" pop":"")+'" style="background:linear-gradient(180deg,#fdf3d0,#eed488);border-color:#a8842c">' +
-      '<span class="big" style="color:#7a1f1c">旨</span><span class="sub">册封圣旨</span></div>';
+    /* 册封圣旨=横向展开的卷轴图形（绢面+左右木轴+红印），不是字牌 */
+    return '<div class="tile scrollTile'+(t.justDrawn?" pop":"")+'" role="img" aria-label="册封圣旨卷轴">' +
+      '<svg viewBox="0 0 104 68" aria-hidden="true">' +
+      '<rect x="17" y="11" width="70" height="46" rx="2" fill="#f6dd9a" stroke="#8a6d2f" stroke-width="1.6"/>' +
+      '<rect x="21" y="15" width="62" height="38" fill="none" stroke="#c9a227" stroke-width="1" stroke-dasharray="3 2.4"/>' +
+      '<path d="M25 22 q6 2 12 0 M25 46 q6-2 12 0 M67 22 q6 2 12 0" stroke="#d9b45c" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+      '<text x="48" y="43" text-anchor="middle" font-size="19" letter-spacing="3" fill="#7a1f1c" font-family="Ma Shan Zheng,STKaiti,KaiTi,serif">圣旨</text>' +
+      '<rect x="66" y="38" width="13" height="13" rx="1.5" fill="#b03a2e"/>' +
+      '<text x="72.5" y="48.5" text-anchor="middle" font-size="9.5" fill="#fdf3d0" font-family="Noto Serif SC,serif" font-weight="900">印</text>' +
+      '<rect x="9" y="7" width="9" height="54" rx="4" fill="#8a5a2b" stroke="#4a2f14" stroke-width="1.6"/>' +
+      '<rect x="86" y="7" width="9" height="54" rx="4" fill="#8a5a2b" stroke="#4a2f14" stroke-width="1.6"/>' +
+      '<circle cx="13.5" cy="6" r="4.6" fill="#6e4420" stroke="#4a2f14" stroke-width="1.4"/>' +
+      '<circle cx="13.5" cy="62" r="4.6" fill="#6e4420" stroke="#4a2f14" stroke-width="1.4"/>' +
+      '<circle cx="90.5" cy="6" r="4.6" fill="#6e4420" stroke="#4a2f14" stroke-width="1.4"/>' +
+      '<circle cx="90.5" cy="62" r="4.6" fill="#6e4420" stroke="#4a2f14" stroke-width="1.4"/>' +
+      '<path d="M90.5 66 q1 1.5 0 2 M13.5 66 q-1 1.5 0 2" stroke="#b03a2e" stroke-width="1.6" fill="none"/>' +
+      '</svg><span class="scrollCap">册封圣旨</span></div>';
   }
   if(t.kind==="person"){
     var p=personDef(t.name), frac=null;
@@ -1112,6 +1261,7 @@ function renderSide(side){
     if(slot.coveredBy){ el.style.display="none"; return; }
     if(slot.path){
       el.classList.add("path");
+      el.setAttribute("aria-label", i===0 ? "宫门入口" : i===7 ? "胖橘所在格" : "小怪路径");
       var k = PATH_ORDER[i], html = "";
       if(i===0) html += '<span class="cellTag">宫门</span>';
       if(k < PATH_CELLS.length-1){
@@ -1124,8 +1274,10 @@ function renderSide(side){
     }
     if(!slot.open){
       el.classList.add("wild");
-      el.innerHTML = '<span class="lockChar">封</span><span class="lockSub">未册封</span>';
+      el.setAttribute("aria-label","未册封的深色格，拖圣旨卷轴到此解锁");
+      el.innerHTML = "";   /* 图里深色格是纯深色，不放「封」字 */
     } else if(slot.unit){
+      el.setAttribute("aria-label","摆放格");
       el.innerHTML = tileHTML(slot.unit);
       if(slot.unit.kind==="person"){
         el.classList.add("personHead");
@@ -1135,6 +1287,7 @@ function renderSide(side){
         else el.style.width = (span*12.5)+"%";
       }
     } else {
+      el.setAttribute("aria-label","白色可用格");
       el.innerHTML = "";
     }
   });
@@ -1148,7 +1301,7 @@ function renderBench(){
   G.player.bench.forEach(function(tile,i){
     var b=document.createElement("button");
     b.className="benchSlot"; b.dataset.idx=i;
-    b.setAttribute("aria-label", tile? tile.char : "空位");
+    b.setAttribute("aria-label", tile? (tile.kind==="shovel" ? "册封圣旨卷轴，拖到深色格解锁" : tile.char) : "空位");
     if(tile) b.innerHTML = tileHTML(tile);
     b.addEventListener("click", onBenchClick);
     b.addEventListener("pointerdown", onDragPointerDown);
@@ -1168,7 +1321,7 @@ function renderHUD(){
   $("heartsBox").innerHTML = heartsHTML(G.player);
   $("hudStats").innerHTML="";
   $("silverAmt").textContent = Math.floor(G.player.silver);
-  $("drawCost").textContent = "耗 "+cost+" 赏银 · 刷新 5 字";
+  $("drawCost").textContent = "◉ "+cost+" 赏银 · 刷新 5 字";
   $("drawBtn").disabled = G.state!=="playing" || G.player.silver<cost;
   $("sellBtn").classList.toggle("on", G.sellMode);
 }
