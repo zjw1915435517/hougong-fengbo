@@ -188,26 +188,40 @@
   .slot.personHead .tile .sub{color:#8a6205; font-size:8.5px; font-weight:900; left:4px; bottom:2px;}
   .slot.personHead.pv .tile .sub{display:none;} /* 竖排人物牌面窄，技能名靠点按信息卡看 */
   /* 登场人物等级同样是右上角小上标（沿用 .tile .lvNum），多位数向左展开 */
-  /* enemies */
+  /* enemies：小怪按格子比例定尺寸（棋盘宽=10格，--gridW 为棋盘实际宽度：
+     app 上限500、左右内边距各14、棋盘边框各2.5，故减33）。
+     兵种牌面约占格子88%高、汉字约62%；普通卒整体（含底衬/描边）缩到格子58%高、
+     汉字41%，略小于兵种；强卒62%；精英卒70%大一号、金边保留；BOSS赐死不变。
+     390px宽时格子约35.7px：普通卒约20.7px/字14.6px，精英约25px/字17.5px。 */
+  :root{--gridW:calc(min(100vw,500px) - 33px);}
+  @media (min-width:501px) and (max-height:780px){ :root{--gridW:403px;} } /* 与 #app 上限436px 对应 */
   .enemy{position:absolute; left:0; top:0; z-index:7; pointer-events:none; will-change:transform;}
   .enemy .body{
-    transform:translate(-50%,-50%); white-space:nowrap; width:30px; height:30px; border-radius:7px;
+    transform:translate(-50%,-50%); white-space:nowrap;
+    width:calc(var(--gridW)*.058); height:calc(var(--gridW)*.058); border-radius:calc(var(--gridW)*.0135);
     display:flex; align-items:center; justify-content:center;
     background:linear-gradient(180deg,#3d4a52,#23424a); color:#f3ead2; border:1.5px solid rgba(231,198,90,.75);
-    font-size:21px; font-weight:900; line-height:1; box-shadow:0 2px 6px rgba(20,35,40,.45);
+    font-size:calc(var(--gridW)*.041); font-weight:900; line-height:1; box-shadow:0 2px 6px rgba(20,35,40,.45);
     font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif;
   }
-  .enemy.strong .body{background:linear-gradient(180deg,#5d2f3a,#3d1f28); width:34px; height:34px; font-size:24px; border-color:#c98a5a;}
+  .enemy.strong .body{background:linear-gradient(180deg,#5d2f3a,#3d1f28);
+    width:calc(var(--gridW)*.062); height:calc(var(--gridW)*.062); font-size:calc(var(--gridW)*.044); border-color:#c98a5a;}
   .enemy.fast .body{background:linear-gradient(180deg,#2e5a52,#1d3d38); color:#d8f0e2;}
-  .enemy.elite .body{background:linear-gradient(180deg,#6e3a8e,#4a2566); width:40px; height:40px; font-size:28px; border:2.5px solid var(--gold2); box-shadow:0 3px 10px rgba(74,37,102,.6), 0 0 12px rgba(231,198,90,.7);}
+  .enemy.elite .body{background:linear-gradient(180deg,#6e3a8e,#4a2566);
+    width:calc(var(--gridW)*.070); height:calc(var(--gridW)*.070); font-size:calc(var(--gridW)*.049);
+    border:2px solid var(--gold2); box-shadow:0 3px 10px rgba(74,37,102,.6), 0 0 12px rgba(231,198,90,.7);}
   .enemy.boss{z-index:8;}
   .enemy.boss .body{background:linear-gradient(180deg,#a02c24,#5d100d); font-size:21px; width:auto; height:auto; padding:5px 14px; border-radius:999px; border:2px solid var(--gold2); box-shadow:0 4px 14px rgba(93,16,13,.6), 0 0 18px rgba(224,82,74,.55);}
   .enemy.poisoned .body{filter:hue-rotate(55deg) brightness(1.1);}
   .enemy.slowed .body{box-shadow:0 0 0 2px rgba(120,200,235,.8), 0 2px 6px rgba(20,35,40,.45);}
+  /* 血条宽度与卒身同宽、贴在头顶上方，不溢出 */
   .enemy .hpbar{
-    position:absolute; left:50%; top:-13px; transform:translateX(-50%); width:34px; height:5px;
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:calc(var(--gridW)*.058); height:4px; top:calc(var(--gridW)*-.029 - 6px);
     background:rgba(43,33,24,.55); border-radius:3px; overflow:hidden;
   }
+  .enemy.strong .hpbar{width:calc(var(--gridW)*.062); top:calc(var(--gridW)*-.031 - 6px);}
+  .enemy.elite .hpbar{width:calc(var(--gridW)*.070); top:calc(var(--gridW)*-.035 - 6px);}
   .enemy.boss .hpbar{width:64px; height:7px; top:-17px;}
   .enemy .hpfill{height:100%; background:linear-gradient(90deg,#e0524a,#f08a4b); border-radius:3px;}
   .proj{
