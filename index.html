@@ -566,6 +566,89 @@
     .field{padding-top:26px;} #heartsBox{top:-24px; font-size:15px;}
     #drawBtn{padding:8px 4px 9px;}
   }
+
+  /* ===== 第二十三版：翻牌子（绿头牌「妃」+ 三选一随机事件） ===== */
+  #flipBtn{
+    position:absolute; right:0; top:2px; bottom:0; width:18%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    padding:4px 2px; border:2.5px solid #33302a; border-radius:10px; color:#fff8e6;
+    background:
+      repeating-linear-gradient(63deg, rgba(255,248,230,.06) 0 1px, transparent 1px 9px),
+      linear-gradient(180deg,#2e6b4f,#1d4a36 60%,#173d2c);
+    box-shadow:0 4px 0 #33302a, inset 0 0 0 2px rgba(231,198,90,.8), inset 0 0 14px rgba(0,0,0,.35);
+  }
+  #flipBtn .flipChar{
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:34px; line-height:1.05;
+    color:#fff8e6; text-shadow:0 2px 0 rgba(0,0,0,.4), 0 0 10px rgba(231,198,90,.55);
+  }
+  #flipBtn .flipLabel{font-size:11px; font-weight:900; letter-spacing:3px; text-indent:3px; color:var(--gold2); line-height:1.3;}
+  #flipBtn .flipCd{
+    position:absolute; top:-8px; right:-6px; display:none; min-width:27px; padding:0 5px;
+    background:#b84a2e; color:#fff; border:2px solid #33302a; border-radius:999px;
+    font-size:14px; font-weight:900; line-height:1.55; text-align:center;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  #flipBtn.ready{animation:flipGlow 1.5s ease-in-out infinite alternate;}
+  #flipBtn.ready:active{transform:translateY(3px); box-shadow:0 1px 0 #33302a, inset 0 0 0 2px rgba(231,198,90,.9);}
+  #flipBtn.cooling{filter:saturate(.35) brightness(.74);}
+  #flipBtn.cooling .flipCd{display:block;}
+  @keyframes flipGlow{
+    from{box-shadow:0 4px 0 #33302a, inset 0 0 0 2px rgba(231,198,90,.8), 0 0 4px rgba(231,198,90,.35);}
+    to{box-shadow:0 4px 0 #33302a, inset 0 0 0 2px rgba(255,233,184,.95), 0 0 16px rgba(231,198,90,.95);}
+  }
+  #flipOverlay{z-index:60;}
+  .flipPanel h2{color:#1d4a36;}
+  .flipCards{display:flex; gap:10px; justify-content:center; margin:13px 0 4px;}
+  .flipCard{
+    flex:1; max-width:106px; aspect-ratio:5/8; perspective:720px;
+    background:none; border:none; padding:0; min-height:0; position:relative;
+  }
+  .flipInner{display:block; position:relative; width:100%; height:100%; transition:transform .55s ease; transform-style:preserve-3d;}
+  .flipCard.flipped .flipInner{transform:rotateY(180deg);}
+  .flipFace{
+    position:absolute; inset:0; border-radius:10px; border:2.5px solid #33302a;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    padding:9px 6px; text-align:center;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  }
+  .flipBack{
+    background:
+      repeating-linear-gradient(63deg, rgba(255,248,230,.07) 0 1px, transparent 1px 9px),
+      linear-gradient(180deg,#2e6b4f,#1d4a36 60%,#173d2c);
+    box-shadow:inset 0 0 0 2.5px rgba(231,198,90,.85), inset 0 0 18px rgba(0,0,0,.4), 0 6px 14px rgba(30,40,34,.4);
+  }
+  .flipBack .fbChar{
+    font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:54px; line-height:1.05;
+    color:#fff8e6; text-shadow:0 2px 0 rgba(0,0,0,.4), 0 0 12px rgba(231,198,90,.6);
+  }
+  .flipBack .fbSub{font-size:11px; font-weight:900; letter-spacing:5px; text-indent:5px; color:var(--gold2);}
+  .flipFront{transform:rotateY(180deg); background:linear-gradient(180deg,#fffdf6,#f6efdb); color:var(--ink);}
+  .flipFront.good{
+    background:linear-gradient(180deg,#fff6d8,#f3d98b);
+    box-shadow:inset 0 0 0 2.5px rgba(201,162,39,.8), 0 6px 14px rgba(90,60,10,.35);
+  }
+  .flipFront.bad{
+    background:linear-gradient(180deg,#4a3436,#33262b); color:#f3d9d0;
+    box-shadow:inset 0 0 0 2.5px rgba(176,58,46,.85), 0 6px 14px rgba(40,15,15,.45);
+  }
+  .flipIcon{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:42px; line-height:1.05;}
+  .flipFront.good .flipIcon{color:#b84a2e;}
+  .flipFront.bad .flipIcon{color:#ff9a7a;}
+  .flipName{font-size:16.5px; font-weight:900; letter-spacing:2px; line-height:1.25;}
+  .flipDesc{font-size:11.5px; line-height:1.5; font-weight:600;}
+  .flipMissTag{
+    display:none; position:absolute; top:6px; right:6px; z-index:2;
+    background:rgba(51,48,42,.85); color:#f4f2e4; border-radius:999px;
+    font-size:10.5px; font-weight:900; letter-spacing:1px; padding:1px 7px; line-height:1.5;
+  }
+  .flipCard.missed{opacity:.58; filter:saturate(.45);}
+  .flipCard.missed .flipMissTag{display:block;}
+  .flipCard.chosen .flipFront{box-shadow:0 0 0 3px var(--gold2), 0 12px 26px rgba(60,40,10,.5);}
+  #flipHint{font-size:12.5px; letter-spacing:2px; color:#4c5a4e; font-weight:600; min-height:19px; margin-top:7px;}
+  @media (prefers-reduced-motion: reduce){
+    #flipBtn.ready{animation:none;}
+    .flipInner{transition:none;}
+  }
 </style>
 </head>
 <body>
@@ -604,6 +687,11 @@
   <div id="controls">
     <button id="sellBtn">出 售<small>点字换赏银</small></button>
     <button id="drawBtn">请 人<small id="drawCost">◉ 11 赏银 · 刷新 5 字</small></button>
+    <button id="flipBtn" aria-label="翻牌子：三张绿头牌任选一张">
+      <span class="flipChar">妃</span>
+      <span class="flipLabel" id="flipLabel">翻牌子</span>
+      <span class="flipCd" id="flipCd"></span>
+    </button>
   </div>
 
   <div id="infoCard" role="dialog" aria-label="单位信息">
@@ -624,7 +712,7 @@
       <div class="tagline">无限模式 · 独自守胖橘，撑到撑不住为止</div>
       <div class="howto">
         <b>只靠拖动</b>：把备战区的字拖到空格松手摆放，拖到已有单位的格子即<b>换人</b>，被换下的字回到备战区；场上单位拖动移动、互换，同字同级拖到一起<b>合成</b>升级，把<b>册封圣旨卷轴</b>拖到深色格松手，解锁该格（变白）。点按不能摆放或换位，轻点场上单位只查看信息与攻击范围。人物登场后也可<b>单独拖动名字里的一个字</b>换位置：拖走一字人物暂时解除，等级保留在字牌上，在新位置重新凑齐名字即重新登场。<br>
-        花赏银<b>请人</b>刷新备战区，未摆放的字会被整组替换。兵种：<b>刀 · 骑 · 枪 · 弓</b>，<b>最高 5 级</b>；人物全名横排或竖排相邻即登场，再凑齐整套持续升级，<b>人物升级不限</b>，等级是牌面右上角的小数字。<br>
+        花赏银<b>请人</b>刷新备战区，未摆放的字会被整组替换。<b>翻牌子</b>：请人右侧的「妃」牌开局即可点、之后每 60 秒一次，三张绿头牌任选一张翻开，好坏听天由命（赏银、人物单字、圣旨、胖橘加血，或小怪生命翻倍、胖橘扣血、封掉一格），选牌时战斗暂停；胖橘血量可叠加、无上限。兵种：<b>刀 · 骑 · 枪 · 弓</b>，<b>最高 5 级</b>；人物全名横排或竖排相邻即登场，再凑齐整套持续升级，<b>人物升级不限</b>，等级是牌面右上角的小数字。<br>
         小怪「<b>卒</b>」沿浅色 <b>W 形路径</b>从左上宫门先下行、再上到中间峰顶、再下行、最后上行到右上胖橘，白色 12 格分散在路线两侧凹口初始可用（每组至少两格，左右上凹口各有横排三格可凑三字人名）、深色格用圣旨卷轴逐格解锁，碰到胖橘扣一血；每五波一位 BOSS「<b>赐死</b>」压阵，突破即结束。兵种打法：<b>刀</b>单体暴击、<b>弓</b>单体远程、<b>枪</b>直线贯穿、<b>骑</b>范围击退。背景音乐循环播放，右上角可开关；<b>甄嬛</b>、<b>华妃</b>、<b>皇后</b>登场与升级时另有专属音频，背景音乐会自动降低。
       </div>
       <div class="roster" id="roster"></div>
@@ -653,6 +741,15 @@
       </div>
       <div class="personsGot" id="statPersons"></div>
       <button class="bigBtn" id="againBtn">再 守 一 局</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="flipOverlay">
+    <div class="panel flipPanel">
+      <h2>翻 牌 子</h2>
+      <div class="tagline">三张绿头牌，任选一张 · 好坏听天由命</div>
+      <div class="flipCards" id="flipCards"></div>
+      <div id="flipHint">点一张牌翻开</div>
     </div>
   </div>
 </div>
@@ -835,7 +932,7 @@ function makeSide(){
 function newGame(){
   G = {
     state:"ready", time:0, wave:1, sellMode:false,
-    muted:false, eliteTimer:96,   /* 精英卒第4波起（90秒后）出现，首只约96秒 */ bossCount:0, bannerQueue:[], bannerBusy:false,
+    muted:false, flipCd:0, flipOpen:false, enemyHpMult:1, eliteTimer:96,   /* 精英卒第4波起（90秒后）出现，首只约96秒 */ bossCount:0, bannerQueue:[], bannerBusy:false,
     prevBest:BEST.wave, player:makeSide()
   };
 }
@@ -1328,8 +1425,11 @@ function tileHTML(t){
   return "";
 }
 function heartsHTML(side){
+  /* 第二十三版：胖橘血量可叠加、无上限（翻牌子可加血）。
+     3 血以内画一排爱心（含已丢的灰心）；超过 3 改「♥×N」数字显示。 */
   var s="";
-  for(var i=0;i<3;i++) s += i<side.hearts ? "♥" : '<span class="lost">♥</span>';
+  if(side.hearts>3) s = "♥×"+side.hearts;
+  else for(var i=0;i<3;i++) s += i<side.hearts ? "♥" : '<span class="lost">♥</span>';
   if(side.shield>0) s += ' <span class="shield">盾</span>';
   return s;
 }
@@ -1479,6 +1579,7 @@ function renderHUD(){
   $("drawBtn").disabled = G.state!=="playing";
   $("drawBtn").classList.toggle("unaffordable", G.player.silver<cost);
   $("sellBtn").classList.toggle("on", G.sellMode);
+  renderFlipBtn();
 }
 function renderPersonStrip(){
   var owned = ownedChars(G.player);
@@ -1859,7 +1960,7 @@ function checkActivation(side, opts){
 
 function spawnEnemy(side, typeName){
   var d=ENEMIES[typeName];
-  var hp = enemyHp(typeName);   /* 300 × 1.31^(波次-1) × 种类系数，BOSS×36（第十五版） */
+  var hp = Math.round(enemyHp(typeName)*(G.enemyHpMult||1));   /* 300 × 1.31^(波次-1) × 种类系数，BOSS×36（第十五版）；翻牌子「风波加倍」再乘 enemyHpMult */
   var el=document.createElement("div");
   var strengthCls = d.cls ? d.cls : (d.coeff>=1.5 ? "strong" : (d.speed>=34 ? "fast" : ""));
   el.className="enemy "+strengthCls;
@@ -2131,9 +2232,14 @@ function spawnBoss(){
 }
 function loop(ts){
   requestAnimationFrame(loop);
-  if(!G || G.state!=="playing"){ lastTs=ts; return; }
+  if(!G || G.state!=="playing" || G.flipOpen){ lastTs=ts; return; }   /* 选牌期间怪物/波次/冷却全停 */
   var dt=Math.min(0.05,(ts-lastTs)/1000||0); lastTs=ts;
   G.time+=dt;
+  if(G.flipCd>0){   /* 翻牌子冷却只在对局进行中走 */
+    var cdBefore=Math.ceil(G.flipCd);
+    G.flipCd=Math.max(0,G.flipCd-dt);
+    if(Math.ceil(G.flipCd)!==cdBefore || G.flipCd===0) renderFlipBtn();
+  }
   var newWave=Math.floor(G.time/WAVE_LEN)+1;
   if(newWave!==G.wave){
     G.wave=newWave;
@@ -2170,7 +2276,7 @@ function endGame(reason){
   hideInfo();
   var isRecord = G.wave>BEST.wave || (G.wave===BEST.wave && G.time>BEST.time);
   if(isRecord) BEST={wave:G.wave, time:G.time, kills:G.player.kills};
-  $("endTitle").textContent = reason==="赐死" ? "赐死得逞，胖橘被抢走了" : "胖橘被抢走了";
+  $("endTitle").textContent = reason==="赐死" ? "赐死得逞，胖橘被抢走了" : reason==="翻牌子" ? "翻牌子翻出祸事，胖橘没了" : "胖橘被抢走了";
   $("endTag").textContent = (isRecord && G.prevBest>0 ? "新纪录！" : "") +
     "撑到第 "+G.wave+" 波 · "+fmtTime(G.time)+"，后宫暂归平静";
   $("statWave").textContent = "第 "+G.wave+" 波";
@@ -2185,6 +2291,162 @@ function endGame(reason){
   setTimeout(function(){ $("endOverlay").classList.remove("hidden"); }, 750);
   sfx("lose");
   renderHUD();
+}
+
+
+/* ================= 翻牌子（第二十三版特殊机制） =================
+   入口：请人右侧绿头牌「妃」。开局即可用，点开后进入 60 秒冷却
+   （FLIP_CD 可调），牌面右上角显示倒计时秒数、变暗；冷却完恢复
+   高亮呼吸。冷却只在对局进行中走（loop 内扣，选牌/暂停/结算停）。
+   流程：点妃牌 → 弹出三张扣着的绿头牌（背面一致）→ 任选一张翻开，
+   显示事件名+实际效果并立即生效；约 0.55 秒后另外两张也翻开
+   （变暗+「未选」标，只展示不生效）；约 2.6 秒自动关闭，
+   翻开 0.6 秒后轻点任意处也可提前关闭。选牌期间 G.flipOpen 使
+   loop 停摆：怪物、波次、精英计时、冷却全部暂停。
+   事件池 FLIP_EVENTS 等概率（w 均为 1，改 w 即可调权重），
+   三张牌各独立抽一个、可重复，玩家只能选一张。
+   好事件 4：天降单字（人物单字入备战区，权重沿用请人的人物权重
+   与补齐偏向 genPersonChar）/ 赏银十两（+10）/ 胖橘添寿（血量+1，
+   可叠加无上限，>3 显示 ♥×N）/ 册封圣旨（卷轴入备战区）。
+   备战区满时单字/圣旨不吞字，改为 +10 赏银（FLIP_FULL_SILVER）。
+   坏事件 3：风波加倍（本局后续新刷小怪含精英/BOSS 生命 ×2、
+   可叠加再 ×2，已在场小怪当前与上限同比例 ×2）/ 胖橘受惊
+   （血量-1，不吃护盾，可致死触发结算）/ 封宫一格（随机一个
+   已解锁且为空的格子重新锁定，需圣旨再解锁；有单位/人物字/
+   被人物跨格覆盖的格子不在候选内；无空闲可用格则不生效）。
+   注：BOSS「赐死」突破仍按原规则直接结束（护盾可挡），
+   叠加的血量只挡普通卒与翻牌子扣血。 */
+var FLIP_CD = 60;            /* 冷却秒数 */
+var FLIP_FULL_SILVER = 10;   /* 备战区满时单字/圣旨改给的赏银 */
+var FLIP_EVENTS = [
+  {id:"person",    good:true,  w:1, icon:"字", name:"天降单字", desc:"随机得一个人物单字"},
+  {id:"silver",    good:true,  w:1, icon:"银", name:"赏银十两", desc:"赏银 +10"},
+  {id:"heart",     good:true,  w:1, icon:"♥", name:"胖橘添寿", desc:"胖橘血量 +1"},
+  {id:"scroll",    good:true,  w:1, icon:"旨", name:"册封圣旨", desc:"得一个圣旨卷轴"},
+  {id:"double",    good:false, w:1, icon:"卒", name:"风波加倍", desc:"小怪生命翻倍"},
+  {id:"heartLoss", good:false, w:1, icon:"伤", name:"胖橘受惊", desc:"胖橘血量 -1"},
+  {id:"lock",      good:false, w:1, icon:"封", name:"封宫一格", desc:"随机一格可用地被封"}
+];
+var flipChosen=false, flipRevealAt=0, flipResult=null, flipTimers=[];
+function renderFlipBtn(){
+  var btn=$("flipBtn"); if(!btn || !G) return;
+  var cooling = G.flipCd>0;
+  btn.classList.toggle("cooling", cooling);
+  btn.classList.toggle("ready", !cooling && G.state==="playing" && !G.flipOpen);
+  $("flipCd").textContent = cooling ? Math.ceil(G.flipCd) : "";
+  $("flipLabel").textContent = cooling ? "冷却中" : "翻牌子";
+  btn.setAttribute("aria-label", cooling
+    ? "翻牌子冷却中，还需 "+Math.ceil(G.flipCd)+" 秒"
+    : "翻牌子：三张绿头牌任选一张");
+}
+function drawFlipEvent(){
+  var total=FLIP_EVENTS.reduce(function(a,e){return a+e.w;},0), r=Math.random()*total;
+  for(var i=0;i<FLIP_EVENTS.length;i++){ r-=FLIP_EVENTS[i].w; if(r<=0) return FLIP_EVENTS[i]; }
+  return FLIP_EVENTS[0];
+}
+function benchEmptyIdx(side){
+  for(var i=0;i<side.bench.length;i++) if(!side.bench[i]) return i;
+  return -1;
+}
+function applyFlipEvent(ev){
+  var side=G.player;
+  if(ev.id==="person"){
+    var tile=genPersonChar(side), bi=benchEmptyIdx(side);
+    if(bi>=0){ tile.justDrawn=true; side.bench[bi]=tile;
+      return {icon:tile.char, desc:"得人物字「"+tile.char+"」（"+tile.name+"），已入备战区"}; }
+    side.silver+=FLIP_FULL_SILVER;
+    return {icon:tile.char, desc:"备战区已满，「"+tile.char+"」字改赏银 +"+FLIP_FULL_SILVER};
+  }
+  if(ev.id==="silver"){ side.silver+=10; return {icon:"银", desc:"赏银 +10"}; }
+  if(ev.id==="heart"){ side.hearts++; return {icon:"♥", desc:"胖橘血量 +1（现 "+side.hearts+"）"}; }
+  if(ev.id==="scroll"){
+    var si=benchEmptyIdx(side);
+    if(si>=0){ var st=shovelTile(); st.justDrawn=true; side.bench[si]=st;
+      return {icon:"旨", desc:"得册封圣旨卷轴，已入备战区"}; }
+    side.silver+=FLIP_FULL_SILVER;
+    return {icon:"旨", desc:"备战区已满，圣旨改赏银 +"+FLIP_FULL_SILVER};
+  }
+  if(ev.id==="double"){
+    G.enemyHpMult=(G.enemyHpMult||1)*2;
+    side.enemies.forEach(function(e){ if(!e.dead){ e.hp*=2; e.maxHp*=2; } });
+    return {icon:"卒", desc:"小怪生命翻倍（现 ×"+G.enemyHpMult+"），在场小怪一并加厚"};
+  }
+  if(ev.id==="heartLoss"){
+    side.hearts--;
+    side.targetEl.classList.remove("hurt"); void side.targetEl.offsetWidth;
+    side.targetEl.classList.add("hurt");
+    return {icon:"伤", desc:"胖橘血量 -1（现 "+Math.max(0,side.hearts)+"）"};
+  }
+  /* lock：随机封一个已解锁且为空的格子 */
+  var cands=[];
+  side.slots.forEach(function(slot,i){
+    if(!slot.path && slot.open && !slot.unit && !slot.coveredBy) cands.push(i);
+  });
+  if(!cands.length) return {icon:"封", desc:"无空闲可用格，此劫躲过"};
+  var idx=cands[Math.floor(Math.random()*cands.length)];
+  side.slots[idx].open=false;
+  var sp=slotPos(side,idx), ring=document.createElement("div");
+  ring.className="ringFx"; ring.style.left=sp.x+"px"; ring.style.top=sp.y+"px";
+  side.fxLayer.appendChild(ring); setTimeout(function(){ring.remove();},600);
+  return {icon:"封", desc:"一格可用地被封，需圣旨重新解锁"};
+}
+function openFlip(){
+  if(!G || G.state!=="playing" || G.flipOpen) return;
+  if(G.flipCd>0){
+    bannerNow("牌子未备好","翻牌子还需 "+Math.ceil(G.flipCd)+" 秒",true,1300);
+    return;
+  }
+  hideInfo(); G.sellMode=false;
+  G.flipCd=FLIP_CD; G.flipOpen=true;
+  flipChosen=false; flipResult=null; flipTimers=[];
+  var evs=[drawFlipEvent(),drawFlipEvent(),drawFlipEvent()];
+  var wrap=$("flipCards"); wrap.innerHTML="";
+  evs.forEach(function(ev){
+    var card=document.createElement("button");
+    card.className="flipCard";
+    card.setAttribute("aria-label","绿头牌，点开翻牌");
+    card.innerHTML='<span class="flipInner">' +
+      '<span class="flipFace flipBack"><span class="fbChar">妃</span><span class="fbSub">绿头牌</span></span>' +
+      '<span class="flipFace flipFront '+(ev.good?"good":"bad")+'">' +
+        '<span class="flipMissTag">未选</span>' +
+        '<span class="flipIcon">'+ev.icon+'</span>' +
+        '<span class="flipName">'+ev.name+'</span>' +
+        '<span class="flipDesc">'+ev.desc+'</span>' +
+      '</span></span>';
+    bindTap(card, function(){ chooseFlip(card, ev, wrap); });
+    wrap.appendChild(card);
+  });
+  $("flipHint").textContent="点一张牌翻开";
+  $("flipOverlay").classList.remove("hidden");
+  renderAll(); sfx("draw");
+}
+function chooseFlip(card, ev, wrap){
+  if(!G.flipOpen || flipChosen) return;
+  flipChosen=true; flipRevealAt=Date.now();
+  var res=applyFlipEvent(ev);
+  flipResult={name:ev.name, desc:res.desc, good:ev.good};
+  card.querySelector(".flipIcon").textContent=res.icon;
+  card.querySelector(".flipDesc").textContent=res.desc;
+  card.classList.add("flipped","chosen");
+  $("flipHint").textContent="轻点任意处继续";
+  fieldFlash(G.player, ev.good?"gold":"red");
+  sfx(ev.good?"skill":"leak");
+  renderAll();
+  flipTimers.push(setTimeout(function(){
+    Array.prototype.forEach.call(wrap.children, function(c){
+      if(c!==card) c.classList.add("flipped","missed");
+    });
+  }, 550));
+  flipTimers.push(setTimeout(closeFlip, 2600));
+}
+function closeFlip(){
+  if(!G || !G.flipOpen || !flipChosen) return;   /* 必须选一张才能关 */
+  flipTimers.forEach(clearTimeout); flipTimers=[];
+  G.flipOpen=false;
+  $("flipOverlay").classList.add("hidden");
+  renderAll();
+  if(G.player.hearts<=0){ endGame("翻牌子"); return; }
+  if(flipResult) bannerNow(flipResult.name, flipResult.desc, flipResult.good, 1500);
 }
 
 /* ================= wire up ================= */
@@ -2264,6 +2526,11 @@ bindTap($("sellBtn"), function(){
   G.sellMode=!G.sellMode;
   setHint(G.sellMode? "出售模式：点备战区或场上的字换赏银" : "拖动字牌摆放、换人、合成");
   renderAll();
+});
+bindTap($("flipBtn"), function(){ openFlip(); audioInit(); });
+bindTap($("flipOverlay"), function(){
+  /* 翻开 0.6 秒后轻点任意处关闭（防选牌那一下冒泡误关） */
+  if(flipChosen && Date.now()-flipRevealAt>600) closeFlip();
 });
 bindTap($("infoClose"), function(){
   hideInfo(); renderAll();
