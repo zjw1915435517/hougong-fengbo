@@ -577,7 +577,7 @@
 
   <div id="controls">
     <button id="sellBtn">出 售<small>点字换赏银</small></button>
-    <button id="drawBtn">请 人<small id="drawCost">◉ 16 赏银 · 刷新 5 字</small></button>
+    <button id="drawBtn">请 人<small id="drawCost">◉ 13 赏银 · 刷新 5 字</small></button>
   </div>
 
   <div id="infoCard" role="dialog" aria-label="单位信息">
@@ -647,12 +647,16 @@
    纯兵种 0.8%→35.8%、陵容 25.8%→95.0%、华妃/甄嬛 100%；前5波死亡位置
    中位 41.1%→39.4%。补偿幅度偏大、可能抵消部分v10难度，待实玩反馈再调。
    打法：刀单体（20%暴击双倍）/ 弓单体（一次只射一个，攻速略提补偿）/
-         枪直线贯穿（命中直线上范围内所有卒）/ 骑范围（目标周围0.9格内所有卒+击退）。 */
+         枪直线贯穿（命中直线上范围内所有卒）/ 骑范围（目标周围0.9格内所有卒+击退）。
+   第十六版普通兵种射程再各 +0.2（用户：攻击范围再加一点）：
+   刀1.3→1.5、骑1.7→1.9、枪2.2→2.4、弓2.6→2.8，梯度不变；
+   人物射程不变（小人物2.4/皇后2.9/华妃3.5/甄嬛4.8）。
+   信息卡与射程圈读同一 rangeCells，自动同步。 */
 var TROOPS = {
-  "刀":{desc:"单体暴击：一次只打一个卒，20%概率双倍伤害；范围最小、每下最重", dmg:25, cd:1.0, rangeCells:1.3, color:"#3a2a20", proj:"刀", pspeed:520, critChance:0.2, critMult:2},
-  "骑":{desc:"范围击退：命中目标周围0.9格内所有卒并击退",           dmg:20, cd:1.2, rangeCells:1.7, color:"#4a3220", proj:"骑", pspeed:520, aoeCells:0.9, knock:12},
-  "枪":{desc:"直线贯穿：沿出手方向穿透，命中直线上范围内所有卒",     dmg:20, cd:0.9, rangeCells:2.2, color:"#2e3a3a", proj:"枪", pspeed:640, pierce:true},
-  "弓":{desc:"单体远程：一次只射一个卒；范围最远、攻速快",           dmg:15, cd:0.6, rangeCells:2.6, color:"#33402a", proj:"弓", pspeed:620}
+  "刀":{desc:"单体暴击：一次只打一个卒，20%概率双倍伤害；范围最小、每下最重", dmg:25, cd:1.0, rangeCells:1.5, color:"#3a2a20", proj:"刀", pspeed:520, critChance:0.2, critMult:2},
+  "骑":{desc:"范围击退：命中目标周围0.9格内所有卒并击退",           dmg:20, cd:1.2, rangeCells:1.9, color:"#4a3220", proj:"骑", pspeed:520, aoeCells:0.9, knock:12},
+  "枪":{desc:"直线贯穿：沿出手方向穿透，命中直线上范围内所有卒",     dmg:20, cd:0.9, rangeCells:2.4, color:"#2e3a3a", proj:"枪", pspeed:640, pierce:true},
+  "弓":{desc:"单体远程：一次只射一个卒；范围最远、攻速快",           dmg:15, cd:0.6, rangeCells:2.8, color:"#33402a", proj:"弓", pspeed:620}
 };
 var LV_MULT = [1, 1.8, 3.24, 5.832, 10.498];   /* 1.8^(等级-1) */
 /* 凑人攻击以普通兵种基准 20/下为 1 倍：普通凑人 3 倍=60，皇后 4.5 倍=90，
@@ -788,10 +792,14 @@ function personUnit(side,name){
 function personStar(side,name){ var u=personUnit(side,name); return u? u.star : 0; }
 function hasPerson(side,name){ return side.persons.indexOf(name)>=0; }
 function drawCost(side){
-  /* 刷新费随次数递增，与击杀收入同步涨，保持约一波半刷一次 */
-  var c = 16 + side.drawCount*5;
+  /* 刷新费随次数递增，与击杀收入同步涨，保持约一波半刷一次。
+     第十六版整体约降20%（用户：每次请人的赏银降低一点）：
+     起始价16→13、每次涨幅5→4、下限10→8，无封顶不变；
+     前10次 16/21/26/31/36/41/46/51/56/61 → 13/17/21/25/29/33/37/41/45/49。
+     开局赏银38、击杀收入、苏培盛-1折扣均不变。 */
+  var c = 13 + side.drawCount*4;
   if (hasPerson(side,"苏培盛")) c -= 1;
-  return Math.max(10, c);
+  return Math.max(8, c);
 }
 function openCount(side){
   return side.slots.filter(function(s){return !s.path && s.open;}).length;
