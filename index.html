@@ -151,11 +151,11 @@
   .tile.lv5{background:linear-gradient(180deg,#fff6cf,#eed488); box-shadow:0 0 12px rgba(231,198,90,.9);}
   .tile.personChar{border-color:var(--gold); border-style:double; border-width:3px; background:linear-gradient(180deg,#fdf6e0,#f3e2b8);}
   .tile.personChar .big{color:#9e2b25;}
+  .tile.personChar .lvNum{color:#b03a2e;}
   .tile.pop{animation:pop .3s;}
   @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
   .tile.attacking{animation:atk .22s;}
   @keyframes atk{0%{transform:scale(1)}40%{transform:scale(1.16) rotate(-3deg)}100%{transform:scale(1)}}
-  .slot.selected .tile, .benchSlot.selected .tile{outline:3px solid var(--gold2); outline-offset:0; box-shadow:0 0 0 2px #7a1f1c, 0 6px 14px rgba(120,85,0,.45);}
   .slot.personHead{z-index:4; overflow:visible; background:transparent; border-color:transparent;}
   .slot.personHead .tile{
     flex-direction:row; background:linear-gradient(180deg,#fff8e2,#f6e3ae);
@@ -311,24 +311,25 @@
   /* overlays */
   .overlay{
     position:absolute; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-    background:rgba(22,32,36,.72); backdrop-filter:blur(2px); padding:16px;
+    background:rgba(22,32,36,.72); backdrop-filter:blur(2px);
+    padding:14px 16px calc(var(--bottom-pad) + 14px);
   }
   .overlay.hidden{display:none;}
   .panel{
     width:100%; max-width:400px; max-height:96%; overflow:hidden; border:2px solid var(--gold); border-radius:16px;
-    background:linear-gradient(180deg,#f9f1dc,#f1e2c0); padding:20px 20px 16px; text-align:center;
+    background:linear-gradient(180deg,#f9f1dc,#f1e2c0); padding:15px 18px 13px; text-align:center;
     box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 0 0 4px rgba(201,162,39,.2);
   }
-  .panel h1{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:40px; margin:0; letter-spacing:5px; color:var(--red); line-height:1.15;}
+  .panel h1{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:35px; margin:0; letter-spacing:5px; color:var(--red); line-height:1.15;}
   .panel h2{font-family:"Ma Shan Zheng","STKaiti","KaiTi",serif; font-size:30px; margin:0 0 4px; letter-spacing:3px; color:var(--red);}
-  .panel .tagline{font-size:13.5px; color:var(--teal); letter-spacing:2px; margin:4px 0 12px; font-weight:600;}
-  .howto{text-align:left; font-size:13.5px; line-height:1.65; margin:0 auto 10px; max-width:340px;}
+  .panel .tagline{font-size:13px; color:var(--teal); letter-spacing:2px; margin:3px 0 9px; font-weight:600;}
+  .howto{text-align:left; font-size:12.8px; line-height:1.55; margin:0 auto 8px; max-width:340px;}
   .howto b{color:var(--red);}
-  .roster{display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:8px 0 14px;}
+  .roster{display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin:6px 0 11px;}
   .roster span{border:1px solid var(--gold); background:rgba(255,251,240,.7); border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:600;}
   .roster span b{color:var(--red);}
   .bigBtn{
-    width:100%; padding:13px; font-size:20px; font-weight:900; letter-spacing:5px; border-radius:12px;
+    width:100%; padding:11px; font-size:20px; font-weight:900; letter-spacing:5px; border-radius:12px;
     border:2px solid var(--gold); color:#ffe9b8; background:linear-gradient(180deg,#b03a2e,#7a1f1c);
     box-shadow:0 6px 16px rgba(122,31,28,.45);
   }
@@ -450,9 +451,9 @@
       <h1>后宫风波</h1>
       <div class="tagline">无限模式 · 独自守胖橘，撑到撑不住为止</div>
       <div class="howto">
-        <b>拖动上场</b>：把备战区的字拖到空格松手；拖到已有单位的格子即<b>换人</b>，被换下的字回到备战区。场上单位也可拖动移动、互换，同字同级拖到一起<b>合成</b>升级；<b>册封圣旨</b>拖到「封」格解锁新位置。<br>
+        <b>只靠拖动</b>：把备战区的字拖到空格松手摆放，拖到已有单位的格子即<b>换人</b>，被换下的字回到备战区；场上单位拖动移动、互换，同字同级拖到一起<b>合成</b>升级，<b>册封圣旨</b>拖到「封」格解锁新位置。点按不能摆放或换位，轻点场上单位只查看信息与攻击范围。人物登场后也可<b>单独拖动名字里的一个字</b>换位置：拖走一字人物暂时解除，等级保留在字牌上，在新位置重新凑齐名字即重新登场。<br>
         花赏银<b>请人</b>刷新备战区，未摆放的字会被整组替换。兵种：<b>刀 · 骑 · 枪 · 弓</b>，<b>最高 5 级</b>；人物全名横排或竖排相邻即登场，再凑齐整套持续升级，<b>人物升级不限</b>，等级显示在人物牌右上角。<br>
-        小怪「<b>卒</b>」沿蛇形宫道绕弯而来，摆放格错落在宫道两侧与边角，碰到胖橘扣一血；每五波一位 BOSS「<b>赐死</b>」压阵，突破即结束。兵种打法：<b>刀</b>单体暴击、<b>弓</b>单体远程、<b>枪</b>直线贯穿、<b>骑</b>范围击退。轻点场上兵种或人物可查看信息与攻击范围。背景音乐循环播放，右上角可开关；<b>甄嬛</b>、<b>华妃</b>登场与升级时另有专属音频，背景音乐会自动降低。
+        小怪「<b>卒</b>」沿蛇形宫道绕弯而来，摆放格错落在宫道两侧与边角，碰到胖橘扣一血；每五波一位 BOSS「<b>赐死</b>」压阵，突破即结束。兵种打法：<b>刀</b>单体暴击、<b>弓</b>单体远程、<b>枪</b>直线贯穿、<b>骑</b>范围击退。背景音乐循环播放，右上角可开关；<b>甄嬛</b>、<b>华妃</b>登场与升级时另有专属音频，背景音乐会自动降低。
       </div>
       <div class="roster" id="roster"></div>
       <button class="bigBtn" id="startBtn">入 宫 迎 战</button>
@@ -504,7 +505,7 @@ var TROOPS = {
 var LV_MULT = [1, 1.8, 3.24, 5.832, 10.498];   /* 1.8^(等级-1) */
 /* 凑人攻击以普通兵种基准 20/下为 1 倍：普通凑人 3 倍=60，皇后 4.5 倍=90，
    华妃 6 倍=120（攻速更快），甄嬛 8 倍=160（远程）。升星每星 ×1.8。
-   技能伤害 periodBase 随波次成长系数 1.22^(波次-1) 放大，后期不刮痧。 */
+   技能伤害 periodBase 随波次成长系数 1.26^(波次-1) 放大，后期不刮痧。 */
 /* 人物攻击范围：陵容/温实初/苏培盛 2.0（=枪，最小）< 皇后2.9 < 华妃3.5 < 甄嬛4.8（=弓的2倍，最大）。
    人物普攻与技能都只作用于攻击范围内的敌人，不再全屏。 */
 var PERSONS = [
@@ -515,11 +516,20 @@ var PERSONS = [
   {name:"温实初", skill:"妙手回春", desc:"技能伤害范围内敌人，并给胖橘护盾",     dmg:60,  cd:1.0, rangeCells:2.0, aoeCells:0.8, proj:"药", color:"#4a7a5b", w:6, period:12, periodMode:"doctor", periodBase:60},
   {name:"苏培盛", skill:"御前总管", desc:"定时产赏银，请人费用微折",             dmg:60,  cd:1.0, rangeCells:2.0, proj:"针", color:"#5b4a8e", w:6,  silverEvery:6, silverAmt:1, discount:1}
 ];
-/* 小怪生命：第 1 波普通小怪 100（刀4下/骑5下/枪5下/弓7箭，平均约5下），
-   第九版加厚：随波次复利 ×1.22（原×1.16）：生命 = 100 × 1.22^(波次-1) × 种类系数
-   （第5波约221、第10波约602、第15波约1637、第20波约4450）。BOSS 倍率 ×18→×30。
+/* 小怪生命：第 1 波普通小怪仍 100（刀4下/骑5下/枪5下/弓7箭，平均约5下），
+   第十版再加难度（用户实玩 v9 偏简单）：随波次复利 ×1.22→×1.26：
+   生命 = 100 × 1.26^(波次-1) × 种类系数（第5波约252、第10波约800、
+   第15波约2540、第20波约8060）。BOSS 倍率 ×30→×36（第5波约9073血）；
+   小怪移速整体 +8%（spawnEnemy 里 ×1.08）；精英卒「滴血验亲」第4波起出现。
    人物技能伤害同乘 waveGrowth，与小怪生命同一条曲线，后期不刮痧。
-   赏银收紧：击杀掉落约为「一波半刷新一次」反推，无被动收入 */
+   赏银收紧：击杀掉落约为「一波半刷新一次」反推，无被动收入。
+   第十版模拟校准（真人节奏AI：每0.9秒一操作、次优摆放/合成/出售人物字，
+   120局/场景，人物场景第3波初凑齐指定人物，模拟至第5波BOSS被击杀或突破）：
+   纯兵种前5波小怪死亡位置中位数50.4%（逐波42/50/50/51/55%），
+   第5波BOSS通过率纯兵种2.5%、陵容57.5%、华妃100%、甄嬛100%；
+   同一AI跑v9参数对照：纯兵种死亡中位47.6%、BOSS通过80%，陵容100%。
+   前期人物字期望：第1–5波0.75个/次（抽样2万次/波约0.73–0.75），
+   第6波起1.25个/次（抽样约1.25）。 */
 var ENEMIES = {
   "谣言":{coeff:1.0, speed:29, reward:1,  cls:""},
   "陷害":{coeff:1.2, speed:26, reward:2,  cls:""},
@@ -527,9 +537,9 @@ var ENEMIES = {
   "巫蛊":{coeff:1.5, speed:22, reward:3,  cls:""},
   "冷宫":{coeff:2.0, speed:17, reward:4,  cls:""},
   "滴血验亲":{coeff:4,  speed:20, reward:6,  cls:"elite"},
-  "赐死":{coeff:30, speed:9, reward:20, cls:"boss"}
+  "赐死":{coeff:36, speed:9, reward:20, cls:"boss"}
 };
-function waveGrowth(){ return Math.pow(1.22, G.wave-1); }
+function waveGrowth(){ return Math.pow(1.26, G.wave-1); }
 function enemyHp(typeName){ return Math.round(100*waveGrowth()*ENEMIES[typeName].coeff); }
 /* 40 格 = 8 列 × 5 行大方格：蛇形宫道 16 格多弯穿过地图（左上宫门进、右上胖橘），
    其余 24 格为摆放格，被宫道分隔成错落的几簇，边角亦有分布（每簇保留相邻格凑人）。
@@ -564,8 +574,8 @@ function makeSide(){
 }
 function newGame(){
   G = {
-    state:"ready", time:0, wave:1, selected:null, sellMode:false,
-    muted:false, eliteTimer:82, bossCount:0, bannerQueue:[], bannerBusy:false,
+    state:"ready", time:0, wave:1, sellMode:false,
+    muted:false, eliteTimer:96,   /* 精英卒第4波起（90秒后）出现，首只约96秒 */ bossCount:0, bannerQueue:[], bannerBusy:false,
     prevBest:BEST.wave, player:makeSide()
   };
 }
@@ -913,21 +923,24 @@ function doDraw(side){
   var discarded = side.bench.filter(Boolean).length;
   side.silver -= cost; side.drawCount++;
   /* 刷新区严格 5 格：整组替换，未摆放的字被刷掉。
-     构成：1 人物字 + 1 圣旨（摆放格未全解锁时）+ 兵种，偶有第二个人物字 */
+     构成：人物字位 + 1 圣旨（摆放格未全解锁时）+ 兵种，偶有第二个人物字 */
   var unopened = side.slots.filter(function(s){return !s.path && !s.open;}).length;
-  /* 第九版恢复前期人物概率：全程统一正常权重，必出 1 个人物字位 +
-     25% 第二人物字位，期望人物字约 1.25 个/次。 */
-  var tiles = [genPersonChar(side)];
+  /* 第十版前期人物概率降低一点：第1–5波人物字权重为正常的约60%
+     （不是 v8 的40%）——第一人物字位 60% 出人物字（否则兵种）、
+     第二人物字位 15%（正常25%×60%），期望约0.75个/次；
+     第6波起恢复正常：必出1个 + 25%第二个，期望约1.25个/次。 */
+  var early = G.wave<=5;
+  var tiles = [(early && Math.random()>=0.60) ? troopTile(randTroop()) : genPersonChar(side)];
   tiles.push(unopened>0 ? shovelTile() : troopTile(randTroop()));
   tiles.push(troopTile(randTroop()));
   tiles.push(troopTile(randTroop()));
-  tiles.push(Math.random()<0.25 ? genPersonChar(side) : troopTile(randTroop()));
+  tiles.push(Math.random()<(early?0.15:0.25) ? genPersonChar(side) : troopTile(randTroop()));
   for(var i=tiles.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), tmp=tiles[i]; tiles[i]=tiles[j]; tiles[j]=tmp; }
   tiles.forEach(function(t,k){ t.justDrawn=true; side.bench[k]=t; });
   sfx("draw");
   var pc = tiles.filter(function(t){return t.kind==="personChar";})
     .map(function(t){return "「"+t.char+"」("+t.name+")";}).join(" ");
-  setHint("人物字 <b>"+pc+"</b> 入备战区" +
+  setHint((pc? "人物字 <b>"+pc+"</b> 入备战区" : "本组无人字") +
     (discarded? " · 未摆放 "+discarded+" 字已被替换" : ""));
   return true;
 }
@@ -993,8 +1006,10 @@ function tileHTML(t){
       '<span class="lvNum">'+t.level+'</span></div>';
   }
   if(t.kind==="personChar"){
+    /* 拖散人物后的字牌带保留等级徽章（>1级时显示），重新凑齐按此等级登场 */
+    var badge = (t.savedStar>1) ? '<span class="lvNum" aria-label="保留'+t.savedStar+'级">'+t.savedStar+'</span>' : '';
     return '<div class="tile personChar'+(t.justDrawn?" pop":"")+'">' +
-      '<span class="big">'+t.char+'</span><span class="sub">'+t.name+'</span></div>';
+      '<span class="big">'+t.char+'</span>'+badge+'<span class="sub">'+t.name+'</span></div>';
   }
   if(t.kind==="shovel"){
     return '<div class="tile'+(t.justDrawn?" pop":"")+'" style="background:linear-gradient(180deg,#fdf3d0,#eed488);border-color:#a8842c">' +
@@ -1053,9 +1068,11 @@ function showInfo(idx){
     desc = "技能「"+pd.skill+"」："+pd.desc+"。";
   } else { /* personChar 未凑齐 */
     var pd2 = personDef(u.name);
-    bigChar = u.char; name = u.char+"（"+u.name+"）"; lv = "未凑齐";
+    bigChar = u.char; name = u.char+"（"+u.name+"）";
+    lv = u.savedStar>1 ? "未凑齐 · 保留 "+u.savedStar+" 级" : "未凑齐";
     dmg = pd2.dmg; cd = pd2.cd;
-    desc = "凑齐「"+u.name+"」横排或竖排相邻即登场，技能「"+pd2.skill+"」："+pd2.desc+"。";
+    desc = "凑齐「"+u.name+"」横排或竖排相邻即"+(u.savedStar>1? "以 "+u.savedStar+" 级重新登场" : "登场")+
+      "，技能「"+pd2.skill+"」："+pd2.desc+"。";
   }
   var ic = $("infoChar");
   ic.textContent = bigChar;
@@ -1120,44 +1137,19 @@ function renderSide(side){
     } else {
       el.innerHTML = "";
     }
-    if(G.selected && G.selected.source==="slot" && G.selected.index===i)
-      el.classList.add("selected");
-    if(G.selected) markValid(side, el, i);
   });
   side.slots.forEach(function(slot){ if(slot.unit) slot.unit.justDrawn=false; });
   refreshRangeOverlay(side);
   if(typeof drag!=="undefined" && drag && drag.active) applyDragHighlight();
 }
 
-function selectedTile(){
-  if(!G.selected) return null;
-  if(G.selected.source==="bench") return G.player.bench[G.selected.index];
-  var s = G.player.slots[G.selected.index];
-  return s ? s.unit : null;
-}
-function markValid(side, el, i){
-  var t = selectedTile(); if(!t) return;
-  if(G.selected.source==="slot" && G.selected.index===i) return;
-  var slot = side.slots[i];
-  if(t.kind==="shovel" && !slot.path && !slot.open) el.classList.add("valid");
-  else if(t.kind==="troop" && slot.open && slot.unit && slot.unit.kind==="troop" &&
-          slot.unit.char===t.char && slot.unit.level===t.level && t.level<5)
-    el.classList.add("mergeable");
-  else if((t.kind==="troop"||t.kind==="personChar") && slot.open && !slot.unit && !slot.coveredBy)
-    el.classList.add("valid");
-}
 function renderBench(){
   var bench = $("bench"); bench.innerHTML="";
-  var t = selectedTile();
   G.player.bench.forEach(function(tile,i){
     var b=document.createElement("button");
     b.className="benchSlot"; b.dataset.idx=i;
     b.setAttribute("aria-label", tile? tile.char : "空位");
     if(tile) b.innerHTML = tileHTML(tile);
-    if(G.selected && G.selected.source==="bench" && G.selected.index===i) b.classList.add("selected");
-    if(t && tile && !(G.selected.source==="bench"&&G.selected.index===i) &&
-       t.kind==="troop" && tile.kind==="troop" && tile.char===t.char && tile.level===t.level && t.level<5)
-      b.classList.add("mergeable");
     b.addEventListener("click", onBenchClick);
     b.addEventListener("pointerdown", onDragPointerDown);
     bench.appendChild(b);
@@ -1188,14 +1180,17 @@ function renderPersonStrip(){
     var have = {};
     owned.forEach(function(t){ if(t.name===p.name) have[t.char]=true; });
     var n = Object.keys(have).length;
-    if(n) return '<span class="pChip partial">'+p.name+" "+n+"/"+p.name.length+'</span>';
+    if(n){
+      var saved = Math.max.apply(null, owned.filter(function(t){return t.name===p.name;})
+        .map(function(t){return t.savedStar||1;}));
+      return '<span class="pChip partial">'+p.name+" "+n+"/"+p.name.length+(saved>1? " ·"+saved+"级":"")+'</span>';
+    }
     return '<span class="pChip">'+p.name+'</span>';
   }).join("");
 }
 
 function renderAll(){ renderSide(G.player); renderBench(); renderHUD(); renderPersonStrip(); }
 function setHint(html){ /* 战斗中不显示提示备注 */ }
-function describeTile(t){ return ""; }
 function banner(main, sub, teal, dur){
   G.bannerQueue.push({main:main, sub:sub||"", teal:!!teal, dur:dur||1600});
   if(!G.bannerBusy) nextBanner();
@@ -1230,16 +1225,8 @@ function dragTileOf(source,index){
   return source==="bench" ? G.player.bench[index]
        : (G.player.slots[index] ? G.player.slots[index].unit : null);
 }
-function personSpanCells(tile, headIdx){
-  var len=tile.name.length, col=headIdx%COLS, row=Math.floor(headIdx/COLS), cells=[];
-  for(var k=0;k<len;k++){
-    var c=col+(tile.orientation==="h"?k:0), r=row+(tile.orientation==="v"?k:0);
-    if(c>=COLS||r>=ROWS) return null;
-    cells.push(r*COLS+c);
-  }
-  return cells;
-}
-/* returns action string or null: place/move/swap/merge/unlock/personMove/return */
+/* returns action string or null: place/move/swap/merge/unlock/return
+   人物整组不可拖：拖动开始即拆成单字牌（dissolvePerson），按普通字牌落位 */
 function canDrop(d, target){
   if(!target) return null;
   if(target.kind===d.source && target.index===d.index) return "return";
@@ -1257,18 +1244,7 @@ function canDrop(d, target){
   if(slot.path) return null;
   if(tile.kind==="shovel") return (!slot.open && d.source==="bench") ? "unlock" : null;
   if(!slot.open) return null;
-  if(tile.kind==="person"){
-    var cells=personSpanCells(tile,target.index);
-    if(!cells) return null;
-    var own={}; tile.span.forEach(function(x){own[x]=true;});
-    for(var i=0;i<cells.length;i++){
-      var cs=side.slots[cells[i]];
-      if(cs.path||!cs.open) return null;
-      if(cs.unit && !own[cells[i]]) return null;
-      if(cs.coveredBy && !own[cells[i]]) return null;
-    }
-    return "personMove";
-  }
+  if(tile.kind==="person") return null;   /* 拖动激活时已拆成单字，不会走到这里 */
   if(slot.coveredBy) return null;
   if(!slot.unit) return d.source==="bench" ? "place" : "move";
   if(slot.unit.kind==="person") return null;
@@ -1293,15 +1269,6 @@ function executeDrop(d, target, action){
   } else if(action==="merge"){
     var tt = target.kind==="bench" ? side.bench[target.index] : side.slots[target.index].unit;
     tt.level++; consumeSource(); mergeSfx(tt.level);
-  } else if(action==="personMove"){
-    var cells=personSpanCells(tile,target.index);
-    tile.span.forEach(function(idx){ side.slots[idx].unit=null; side.slots[idx].coveredBy=null; });
-    tile.span=cells;
-    cells.forEach(function(idx,j){
-      side.slots[idx].unit = j===0? tile : null;
-      side.slots[idx].coveredBy = j===0? null : tile.id;
-    });
-    sfx("place");
   } else if(action==="swap"){
     if(target.kind==="bench"){
       var bt=side.bench[target.index];
@@ -1320,8 +1287,8 @@ function executeDrop(d, target, action){
     else { side.slots[target.index].unit=tile; tile.justDrawn=true; }
     sfx("place");
   }
-  G.selected=null;
-  checkActivation(side);
+  /* 落位后可能凑齐人物（新位置重组/另一套升级），连查至无新登场 */
+  for(var guard=0; guard<4 && checkActivation(side); guard++){}
   renderAll();
 }
 function dragTargetAt(x,y){
@@ -1343,8 +1310,14 @@ function applyDragHighlight(){
   for(var i=0;i<els.length;i++) els[i].classList.remove("dragOk","dragBad");
   if(drag.sourceEl && document.contains(drag.sourceEl)) drag.sourceEl.classList.add("dragSource");
   if(drag.target){
-    var el = drag.target.kind==="slot" ? G.player.slotEls[drag.target.index]
-                                        : $("bench").children[drag.target.index];
+    var el;
+    if(drag.target.kind==="slot"){
+      var tIdx = drag.target.index, cov = G.player.slots[tIdx] && G.player.slots[tIdx].coveredBy;
+      if(cov){ for(var hi=0;hi<G.player.slots.length;hi++){
+        var hu=G.player.slots[hi].unit;
+        if(hu && hu.id===cov){ tIdx=hi; break; } } }
+      el = G.player.slotEls[tIdx];
+    } else el = $("bench").children[drag.target.index];
     var cappedMerge = false;
     if(drag.tile.kind==="troop" && drag.tile.level>=5){
       var tt = drag.target.kind==="bench" ? G.player.bench[drag.target.index]
@@ -1366,7 +1339,15 @@ function onDragPointerDown(e){
   var tile=dragTileOf(source,index);
   if(!tile) return;
   audioInit();
+  var personCharIdx = 0;
+  if(tile.kind==="person"){
+    var pr = el.getBoundingClientRect(), len = tile.name.length;
+    var frac = tile.orientation==="v" ? (e.clientY-pr.top)/Math.max(1,pr.height)
+                                      : (e.clientX-pr.left)/Math.max(1,pr.width);
+    personCharIdx = Math.max(0, Math.min(len-1, Math.floor(frac*len)));
+  }
   drag={pointerId:e.pointerId, source:source, index:index, tile:tile, sourceEl:el,
+        personCharIdx:personCharIdx, dissolved:false,
         startX:e.clientX, startY:e.clientY, active:false, ghost:null,
         target:null, action:null, gw:56, gh:56};
   try{ el.setPointerCapture(e.pointerId); }catch(err){}
@@ -1377,6 +1358,18 @@ function onDragPointerMove(e){
     if(Math.hypot(e.clientX-drag.startX, e.clientY-drag.startY)<7) return;
     drag.active=true;
     hideInfo();
+    if(drag.tile.kind==="person"){
+      /* 单字拖动：人物立即解除登场，名字拆回单字牌留在原格（等级保留在
+         每张字牌的 savedStar 上），被抓的字按普通字牌规则拖动落位；
+         取消/无效落位时 endDrag 静默重组，状态与等级完整恢复。 */
+      var person = drag.tile, tiles = dissolvePerson(G.player, person);
+      var ci = Math.min(drag.personCharIdx||0, tiles.length-1);
+      drag.dissolved = true;
+      drag.index = person.span[ci];
+      drag.tile = tiles[ci];
+      drag.sourceEl = G.player.slotEls[drag.index];
+      renderAll();
+    }
     var r=drag.sourceEl.getBoundingClientRect();
     drag.gw=Math.max(50,Math.min(72,r.width)); drag.gh=drag.gw;
     drag.srcCX=r.left+r.width/2; drag.srcCY=r.top+r.height/2;
@@ -1403,6 +1396,7 @@ function endDrag(e, cancelled){
     if(d.ghost) d.ghost.remove();
     executeDrop(d, d.target, d.action);
   } else if(d.ghost){
+    if(d.dissolved) checkActivation(G.player, {silent:true});   /* 字未动，人物原样恢复 */
     /* invalid / dragged back: ghost flies home, tile stays put */
     var g=d.ghost;
     g.style.transition="transform .18s ease-out, opacity .18s";
@@ -1410,56 +1404,31 @@ function endDrag(e, cancelled){
     g.style.opacity="0.4";
     setTimeout(function(){ g.remove(); },200);
     renderAll();
-  } else renderAll();
+  } else {
+    if(d.dissolved) checkActivation(G.player, {silent:true});
+    renderAll();
+  }
 }
 window.addEventListener("pointermove", onDragPointerMove, {passive:false});
 window.addEventListener("pointerup", function(e){ endDrag(e,false); });
 window.addEventListener("pointercancel", function(e){ endDrag(e,true); });
 
-/* ================= player interaction ================= */
+/* ================= player interaction =================
+   第十版取消点击换位：摆放/换人/移动/合成/圣旨解锁只能拖动完成。
+   点按只做两件事：出售模式下点字出售；非出售模式轻点场上单位查看
+   信息卡+射程圈（查看而已，不进入任何待摆放/待交换状态）。 */
 function onBenchClick(e){
   if(Date.now()<suppressClickUntil) return;
   if(G.state!=="playing") return;
   audioInit();
-  hideInfo();
   var i = +e.currentTarget.dataset.idx, tile = G.player.bench[i];
   if(G.sellMode){
-    if(tile){ var v=sellValue(tile); G.player.silver += v; G.player.bench[i]=null; G.selected=null;
+    hideInfo();
+    if(tile){ var v=sellValue(tile); G.player.silver += v; G.player.bench[i]=null;
       sfx("sell"); setHint("出售「"+tile.char+"」得 <b>"+v+"</b> 银 · 出售模式中，点出售退出"); renderAll(); }
     return;
   }
-  var sel0 = selectedTile();
-  if(sel0 && G.selected.source==="slot" && sel0.kind!=="person"){
-    if(!tile){
-      G.player.bench[i]=sel0; G.player.slots[G.selected.index].unit=null;
-      G.selected=null; sfx("place"); renderAll(); return;
-    }
-    if(sel0.kind==="troop" && tile.kind==="troop" && sel0.char===tile.char &&
-       sel0.level===tile.level && sel0.level<5){
-      tile.level++; G.player.slots[G.selected.index].unit=null;
-      G.selected=null; mergeSfx(tile.level); renderAll(); return;
-    }
-    if(tile.kind!=="shovel"){
-      G.player.bench[i]=sel0; G.player.slots[G.selected.index].unit=tile;
-      G.selected=null; sfx("place"); checkActivation(G.player); renderAll(); return;
-    }
-  }
-  if(!tile){ G.selected=null; renderAll(); return; }
-  var sel = selectedTile();
-  if(sel && sel!==tile && sel.kind==="troop" && tile.kind==="troop" &&
-     sel.char===tile.char && sel.level===tile.level && sel.level<5){
-    tile.level++; consumeSelected(); G.selected=null; mergeSfx(tile.level);
-    setHint("合成！<b>"+tile.char+"</b> 升至 "+tile.level+" 级");
-    renderAll(); return;
-  }
-  if(G.selected && G.selected.source==="bench" && G.selected.index===i) G.selected=null;
-  else { G.selected={source:"bench",index:i}; setHint(describeTile(tile)); }
-  renderAll();
-}
-function consumeSelected(){
-  if(!G.selected) return;
-  if(G.selected.source==="bench") G.player.bench[G.selected.index]=null;
-  else G.player.slots[G.selected.index].unit=null;
+  hideInfo();   /* 点备战区字不选中、不摆放——拖动上场 */
 }
 function onSlotClick(e){
   if(Date.now()<suppressClickUntil) return;
@@ -1467,63 +1436,19 @@ function onSlotClick(e){
   audioInit();
   var i = +e.currentTarget.dataset.idx, side=G.player, slot=side.slots[i];
   if(slot.coveredBy) return;
-  if(slot.path){ hideInfo(); setHint("浅粉<b>宫道</b>是敌人路线，单位摆在错落的 24 格里"); return; }
   if(G.sellMode){
     hideInfo();
     if(slot.unit){
       var v=sellValue(slot.unit);
       if(slot.unit.kind==="person") freePersonSlots(side, slot.unit);
-      side.silver+=v; slot.unit=null; G.selected=null; sfx("sell");
+      side.silver+=v; slot.unit=null; sfx("sell");
       setHint("出售得 <b>"+v+"</b> 银 · 出售模式中，点出售退出"); renderAll();
     }
     return;
   }
-  var sel = selectedTile();
-  if(!sel){
-    if(slot.unit){ G.selected={source:"slot",index:i}; showInfo(i); renderAll(); }
-    else { hideInfo(); if(!slot.open) setHint("此格未册封（已开 <b>"+openCount(side)+"/24</b>），刷新抽到<b>册封圣旨</b>可解锁"); }
-    return;
-  }
-  hideInfo();
-  if(G.selected.source==="slot" && G.selected.index===i){ G.selected=null; renderAll(); return; }
-  if(sel.kind==="person"){ setHint("<b>"+sel.name+"</b> 已登场，不可移动（出售模式可撤下）"); G.selected=null; renderAll(); return; }
-  if(sel.kind==="shovel"){
-    if(!slot.open){
-      slot.open=true; consumeSelected(); G.selected=null; sfx("activate");
-      var sp=slotPos(side,i);
-      var sc=document.createElement("div"); sc.className="scrollFx"; sc.textContent="册封圣旨";
-      sc.style.left=Math.max(72,Math.min(sp.x,fieldSize(side).w-72))+"px"; sc.style.top=sp.y+"px";
-      side.fxLayer.appendChild(sc); setTimeout(function(){sc.remove();},950);
-      fieldFlash(side,"gold");
-      setHint("圣旨到——格子<b>册封</b>开启（"+openCount(side)+"/24）");
-    }
-    else setHint("册封圣旨要对着「封」格用");
-    renderAll(); return;
-  }
-  if(!slot.open){ setHint("此格未册封，抽到<b>册封圣旨</b>才能解锁"); return; }
-  if(slot.unit && sel.kind==="troop" && slot.unit.kind==="troop" &&
-     slot.unit.char===sel.char && slot.unit.level===sel.level && sel.level<5){
-    slot.unit.level++; consumeSelected(); G.selected=null; mergeSfx(slot.unit.level);
-    var p=slotPos(side,i); floatText(side,p.x,p.y-16,slot.unit.char+" "+slot.unit.level+"级","skill");
-    setHint("合成！<b>"+slot.unit.char+"</b> 升至 "+slot.unit.level+" 级");
-    renderAll(); return;
-  }
-  if(!slot.unit){
-    consumeSelected(); slot.unit=sel; sel.justDrawn=true; G.selected=null; sfx("place");
-    checkActivation(side);
-    renderAll(); return;
-  }
-  if(G.selected.source==="slot" && slot.unit.kind!=="person"){
-    var from = side.slots[G.selected.index];
-    var tmp = from.unit; from.unit = slot.unit; slot.unit = tmp;
-    G.selected=null; sfx("place"); checkActivation(side); renderAll(); return;
-  }
-  if(G.selected.source==="bench" && slot.unit && slot.unit.kind!=="person"){
-    var oldUnit=slot.unit;
-    side.bench[G.selected.index]=oldUnit; slot.unit=sel; sel.justDrawn=true;
-    G.selected=null; sfx("place"); checkActivation(side); renderAll(); return;
-  }
-  G.selected={source:"slot",index:i}; renderAll();
+  if(slot.path || !slot.unit){ hideInfo(); return; }
+  showInfo(i);   /* 轻点查看信息+射程，不选中、不换位 */
+  renderAll();
 }
 function freePersonSlots(side, person){
   person.span.forEach(function(idx){ side.slots[idx].coveredBy=null; });
@@ -1532,8 +1457,25 @@ function freePersonSlots(side, person){
 }
 
 /* ================= person activation / star-up ================= */
-
-function checkActivation(side){
+/* 单字拖动拆分：已登场人物解除登场，名字拆回单字牌留在原格；
+   等级（star）与技能计时保存在每张字牌上，重新凑齐时原样恢复，不丢等级。
+   拆分后人物停止攻击/技能，直到名字在某处重新横排/竖排相邻凑齐。 */
+function dissolvePerson(side, person){
+  var tiles = person.span.map(function(idx,k){
+    var t = personCharTile(person.name, person.name[k]);
+    t.savedStar = person.star||1;
+    t.savedPeriodTimer = person.periodTimer;
+    t.savedSilverTimer = person.silverTimer;
+    side.slots[idx].unit = t;
+    side.slots[idx].coveredBy = null;
+    return t;
+  });
+  var k = side.persons.indexOf(person.name);
+  if(k>=0) side.persons.splice(k,1);
+  return tiles;
+}
+function checkActivation(side, opts){
+  var silent = !!(opts && opts.silent);   /* 拖动取消时静默恢复，不播横幅/音效 */
   var dirs=[{dc:1,dr:0,o:"h"},{dc:0,dr:1,o:"v"}];
   for(var di=0;di<dirs.length;di++){
     var dir=dirs[di];
@@ -1554,29 +1496,43 @@ function checkActivation(side){
             /* 人物升级不限：再凑齐整套持续升级，每级伤害 ×1.8 */
             idxs.forEach(function(id2){ side.slots[id2].unit=null; });
             existing.star++;
-            fieldFlash(side,"gold");
-            banner(p.name+" 升至 "+existing.star+" 级","「"+p.skill+"」威力大增",false,1700);
-            personActivateSfx(p.name, existing.star, true);
-            if(p.name==="甄嬛") playZhenhuanAudio();
-            else if(p.name==="华妃") playHuafeiAudio();
+            if(!silent){
+              fieldFlash(side,"gold");
+              banner(p.name+" 升至 "+existing.star+" 级","「"+p.skill+"」威力大增",false,1700);
+              personActivateSfx(p.name, existing.star, true);
+              if(p.name==="甄嬛") playZhenhuanAudio();
+              else if(p.name==="华妃") playHuafeiAudio();
+            }
             setHint("<b>"+p.name+"</b> 升至 "+existing.star+" 级，伤害与技能增强");
             return true;
           }
-          var person={id:uid++, kind:"person", name:p.name, char:p.name, star:1, cd:0.3,
-                      periodTimer:p.period||0, silverTimer:p.silverEvery||0,
+          /* 拆分后重组：等级取字牌保留的最高 savedStar，技能计时一并恢复 */
+          var star=1, savedPeriod=null, savedSilver=null;
+          idxs.forEach(function(id2){
+            var tu=side.slots[id2].unit;
+            if(tu.savedStar>star) star=tu.savedStar;
+            if(savedPeriod===null && tu.savedPeriodTimer!=null) savedPeriod=tu.savedPeriodTimer;
+            if(savedSilver===null && tu.savedSilverTimer!=null) savedSilver=tu.savedSilverTimer;
+          });
+          var person={id:uid++, kind:"person", name:p.name, char:p.name, star:star, cd:0.3,
+                      periodTimer:(p.period&&savedPeriod!==null)?savedPeriod:(p.period||0),
+                      silverTimer:(p.silverEvery&&savedSilver!==null)?savedSilver:(p.silverEvery||0),
                       auraTimer:0, span:idxs, orientation:dir.o};
           idxs.forEach(function(id2,j){
             side.slots[id2].unit = j===0? person : null;
             side.slots[id2].coveredBy = j===0? null : person.id;
           });
           side.persons.push(p.name);
-          var pos=slotPos(side, idxs[0]);
-          fieldFlash(side,"gold");
-          floatText(side,pos.x+30,pos.y-24,"「"+p.skill+"」","skill");
-          banner(p.name+" 登场","「"+p.skill+"」 · "+p.desc,false,1900);
-          personActivateSfx(p.name, 1, false);
-          if(p.name==="甄嬛") playZhenhuanAudio();
-          else if(p.name==="华妃") playHuafeiAudio();
+          if(!silent){
+            var pos=slotPos(side, idxs[0]);
+            fieldFlash(side,"gold");
+            floatText(side,pos.x+30,pos.y-24,"「"+p.skill+"」","skill");
+            if(star>1) banner(p.name+" 重新登场","保留 "+star+" 级 · 「"+p.skill+"」",false,1900);
+            else banner(p.name+" 登场","「"+p.skill+"」 · "+p.desc,false,1900);
+            personActivateSfx(p.name, star, false);
+            if(p.name==="甄嬛") playZhenhuanAudio();
+            else if(p.name==="华妃") playHuafeiAudio();
+          }
           setHint("<b>"+p.name+"</b> 登场！「"+p.skill+"」"+p.desc);
           return true;
         }
@@ -1588,7 +1544,7 @@ function checkActivation(side){
 
 function spawnEnemy(side, typeName){
   var d=ENEMIES[typeName];
-  var hp = enemyHp(typeName);   /* 100 × 1.22^(波次-1) × 种类系数，BOSS×30 */
+  var hp = enemyHp(typeName);   /* 100 × 1.26^(波次-1) × 种类系数，BOSS×36 */
   var el=document.createElement("div");
   var strengthCls = d.cls ? d.cls : (d.coeff>=1.5 ? "strong" : (d.speed>=34 ? "fast" : ""));
   el.className="enemy "+strengthCls;
@@ -1597,7 +1553,7 @@ function spawnEnemy(side, typeName){
   var e={
     /* 移速微调：第2波起每波+3%、上限+15%，把死亡位置拉回路线中段 */
     type:typeName, cls:d.cls, hp:hp, maxHp:hp,
-    speed:d.speed*(0.94+Math.random()*0.12)*(1+0.03*Math.min(Math.max(G.wave-1,0),5)),
+    speed:d.speed*1.08*(0.94+Math.random()*0.12)*(1+0.03*Math.min(Math.max(G.wave-1,0),5)), /* v10 移速整体+8% */
     reward:Math.round(d.reward*(1+Math.max(0,G.wave-10)*0.02)*10)/10, dist:0, x:0, y:0, el:el, fill:el.querySelector(".hpfill"),
     dotDps:0, dotUntil:0, slowF:1, slowUntil:0, stunUntil:0, dead:false
   };
@@ -1664,10 +1620,8 @@ function updateSide(side, dt){
   side.spawnTimer-=dt;
   if(side.spawnTimer<=0){
     spawnEnemy(side, pickEnemyType());
-    /* 出怪间隔：第一波约 2.15 秒一只，随波次略密。第九版模拟校准（真人节奏AI：
-       每0.9秒一操作、次优摆放，120局/场景，血量×1.22/波、BOSS×30=第5波6646血）：
-       纯兵种死亡位置中位数41%/46%/45%/40%/52%（合并46.5%），第5波BOSS通过率约29%；
-       凑到普通人物（陵容89%/温实初63%）约76%，华妃/甄嬛100%。故BOSS倍率与出怪间隔维持不变 */
+    /* 出怪间隔：第一波约 2.15 秒一只，随波次略密。第十版难度校准见 ENEMIES 处注释
+       （血量×1.26/波、BOSS×36=第5波约9073血、移速+8%、精英第4波起）。 */
     var base=Math.max(1.1, 2.15 - (G.wave-1)*0.08);
     side.spawnTimer=base*(0.85+Math.random()*0.35);
   }
@@ -1723,7 +1677,7 @@ function updateSide(side, dt){
     }
     if(u.kind==="person"){
       var p=personDef(u.name), sm=starMult(u.star);
-      /* 技能伤害随波次成长系数放大，与小怪生命同一条 1.22^(波次-1) 曲线 */
+      /* 技能伤害随波次成长系数放大，与小怪生命同一条 1.26^(波次-1) 曲线 */
       var skillDmg = (p.periodBase||0)*sm*waveGrowth();
       if(p.period){
         u.periodTimer-=dt;
@@ -1960,16 +1914,16 @@ $("drawBtn").addEventListener("click",function(){
 });
 $("sellBtn").addEventListener("click",function(){
   hideInfo();
-  G.sellMode=!G.sellMode; G.selected=null;
-  setHint(G.sellMode? "出售模式：点备战区或场上的字换赏银" : "点选字再点空位摆放");
+  G.sellMode=!G.sellMode;
+  setHint(G.sellMode? "出售模式：点备战区或场上的字换赏银" : "拖动字牌摆放、换人、合成");
   renderAll();
 });
 $("infoClose").addEventListener("click",function(){
-  hideInfo(); G.selected=null; renderAll();
+  hideInfo(); renderAll();
 });
 ["palaceDecor","personStrip","midStrip"].forEach(function(id){
   $(id).addEventListener("click",function(){
-    if(INFO){ hideInfo(); G.selected=null; renderAll(); }
+    if(INFO){ hideInfo(); renderAll(); }
   });
 });
 window.addEventListener("resize",function(){ if(G) renderAll(); });
