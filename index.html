@@ -689,7 +689,25 @@ var PERSONS = [
    中位40.2%（39.4%，逐波38/39/40/41/45%）——中位对成长率不敏感
    （×1.32时也只有40.5%，第1波100血不变、前期死亡集中在下横段），
    45%+ 需改第1波基础血量，本版按规则不动。
-   前期人物字期望：第1–5波0.75个/次，第6波起1.25个/次（不变）。 */
+   前期人物字期望：第1–5波0.75个/次，第6波起1.25个/次（不变）。
+   第十四版（用户实玩 v13 仍简单，明确指定「一个小怪需要兵种打10下」）：
+   第1波普通卒基础血量 100→200（1级兵种平均伤害20，正好约10下：
+   刀25打8下、骑/枪20打10下、弓15打14箭），血量成长保持 ×1.31/波、
+   精英×4、BOSS×36 倍率不变，即各波血量整体翻倍：普通第5波589、
+   第10波2272、第15波8767；BOSS第5波21204、第10波81804、
+   第15波315595。射程、伤害、技能/中毒成长×1.26（不随基础血量
+   翻倍，v13 的 HP/SKILL 拆分保持）、移速、概率、经济全部不变。
+   模拟（真人节奏AI每0.9秒一操作、次优摆放/合成/出售人物字，
+   120局/场景，人物场景第3波初凑齐指定人物，至第5波BOSS被击杀
+   或突破）：第5波BOSS通过率纯兵种0%、陵容1.7%、华妃91.7%、
+   甄嬛99.2%——10下规格下陵容档基本崩盘，只有华妃/甄嬛档能过，
+   按用户明确规格不下调，待实玩决定；前5波死亡位置中位纯兵种
+   43.8%（逐波39/42/43/46/65%）、陵容41.0%；第1波守得住，
+   漏怪局仅0.8%（0.02只/局）。480局复核：0%/0.6%/91.5%/99.4%。
+   注：本版AI与v13模拟AI不完全同源（同AI跑基础100血对照为
+   纯兵种0%/陵容90.0%/华妃100%/甄嬛100%、中位35.2%，陵容档
+   高于v13报告的59.2%），故跨版对比看趋势：陵容由能过变基本
+   不能过。 */
 var ENEMIES = {
   "谣言":{coeff:1.0, speed:29, reward:1,  cls:""},
   "陷害":{coeff:1.2, speed:26, reward:2,  cls:""},
@@ -702,7 +720,7 @@ var ENEMIES = {
 var HP_GROWTH = 1.31;    /* 第十三版小怪血量成长（v12 为 1.26） */
 var SKILL_GROWTH = 1.26; /* 技能/中毒伤害成长，保持 v12 不变 */
 function waveGrowth(){ return Math.pow(SKILL_GROWTH, G.wave-1); } /* 仅技能/中毒伤害用 */
-function enemyHp(typeName){ return Math.round(100*Math.pow(HP_GROWTH, G.wave-1)*ENEMIES[typeName].coeff); }
+function enemyHp(typeName){ return Math.round(200*Math.pow(HP_GROWTH, G.wave-1)*ENEMIES[typeName].coeff); }
 /* 第十一版地图严格按用户参考图（8列×5行=40格，行列 r1..r5/c1..c8）：
    白色初始可用6格永远固定中央3×2（r2c3-5、r3c3-5）；
    浅灰绿路径16格（左列下行→第4行横穿→下探第5行→右列上行）；
@@ -1735,7 +1753,7 @@ function checkActivation(side, opts){
 
 function spawnEnemy(side, typeName){
   var d=ENEMIES[typeName];
-  var hp = enemyHp(typeName);   /* 100 × 1.31^(波次-1) × 种类系数，BOSS×36（第十三版） */
+  var hp = enemyHp(typeName);   /* 200 × 1.31^(波次-1) × 种类系数，BOSS×36（第十四版） */
   var el=document.createElement("div");
   var strengthCls = d.cls ? d.cls : (d.coeff>=1.5 ? "strong" : (d.speed>=34 ? "fast" : ""));
   el.className="enemy "+strengthCls;
@@ -1812,7 +1830,7 @@ function updateSide(side, dt){
   if(side.spawnTimer<=0){
     spawnEnemy(side, pickEnemyType());
     /* 出怪间隔：第一波约 2.15 秒一只，随波次略密。第十版难度校准见 ENEMIES 处注释
-       （第十三版血量×1.31/波、BOSS×36=第5波10602血、移速+8%、精英第4波起）。 */
+       （第十四版基础血量200、×1.31/波、BOSS×36=第5波21204血、移速+8%、精英第4波起）。 */
     var base=Math.max(1.1, 2.15 - (G.wave-1)*0.08);
     side.spawnTimer=base*(0.85+Math.random()*0.35);
   }
