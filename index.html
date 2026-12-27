@@ -661,13 +661,21 @@ var LV_MULT = [1, 1.8, 3.24, 5.832, 10.498];   /* 1.8^(等级-1) */
    血量曲线拆开：只加厚小怪血量，玩家伤害与 v12 完全一致）。 */
 /* 人物攻击范围：陵容/温实初/苏培盛 2.4（第十二版由2.0补偿）< 皇后2.9 < 华妃3.5 < 甄嬛4.8（最大）。
    人物普攻与技能都只作用于攻击范围内的敌人，不再全屏。 */
+/* 第十五版全局概率下调（用户：圣旨与人物出现减小，尤其甄嬛/皇后/华妃）：
+   人物权重 w 小人物（陵容/温实初/苏培盛）×0.7、三大人物 ×0.4：
+   甄嬛5→2、华妃7→2.8、皇后7→2.8、陵容10→7、温实初6→4.2、苏培盛6→4.2，
+   权重总和 41→23。doDraw 里人物位出现概率再乘 23/41≈0.561，
+   两者叠加后每位人物字牌的绝对概率恰好变为原来的 ×0.7（小人物）/
+   ×0.4（三大人物），圣旨位概率 ×0.5（见 doDraw），差额全部回填兵种字。
+   已持有半个名字时的补齐偏向（genPersonChar 的 62%）保持不变：
+   三大人物是起手更难，一旦抽到一字、补齐仍有偏向。 */
 var PERSONS = [
-  {name:"甄嬛", skill:"熹妃回宫", desc:"远程高伤；技能清掉范围内的普通/精英卒，对范围内BOSS扣35%当前血", dmg:160, cd:1.0, rangeCells:4.8, aoeCells:0.9, proj:"谋", color:"#9e2b25", w:5,  period:14, periodMode:"clear"},
-  {name:"华妃", skill:"一丈红",   desc:"攻速快；技能对范围内敌人高伤并击退减速", dmg:120, cd:0.8, rangeCells:3.5, proj:"红", color:"#b03a2e", w:7,  period:10, periodMode:"huafei", periodBase:160},
-  {name:"皇后", skill:"母仪天下", desc:"技能定身范围内敌人，并使全体单位加速",   dmg:90,  cd:1.0, rangeCells:2.9, proj:"凤", color:"#8a6d2f", w:7,  period:13, periodMode:"queen",  periodBase:60},
-  {name:"陵容", skill:"息肌之毒", desc:"范围内敌人持续中毒并减速",               dmg:60,  cd:1.0, rangeCells:2.4, proj:"毒", color:"#3f6b35", w:10, dot:18, dotDur:3, aura:true},
-  {name:"温实初", skill:"妙手回春", desc:"技能伤害范围内敌人，并给胖橘护盾",     dmg:60,  cd:1.0, rangeCells:2.4, aoeCells:0.8, proj:"药", color:"#4a7a5b", w:6, period:12, periodMode:"doctor", periodBase:60},
-  {name:"苏培盛", skill:"御前总管", desc:"定时产赏银，请人费用微折",             dmg:60,  cd:1.0, rangeCells:2.4, proj:"针", color:"#5b4a8e", w:6,  silverEvery:6, silverAmt:1, discount:1}
+  {name:"甄嬛", skill:"熹妃回宫", desc:"远程高伤；技能清掉范围内的普通/精英卒，对范围内BOSS扣35%当前血", dmg:160, cd:1.0, rangeCells:4.8, aoeCells:0.9, proj:"谋", color:"#9e2b25", w:2,   period:14, periodMode:"clear"},
+  {name:"华妃", skill:"一丈红",   desc:"攻速快；技能对范围内敌人高伤并击退减速", dmg:120, cd:0.8, rangeCells:3.5, proj:"红", color:"#b03a2e", w:2.8, period:10, periodMode:"huafei", periodBase:160},
+  {name:"皇后", skill:"母仪天下", desc:"技能定身范围内敌人，并使全体单位加速",   dmg:90,  cd:1.0, rangeCells:2.9, proj:"凤", color:"#8a6d2f", w:2.8, period:13, periodMode:"queen",  periodBase:60},
+  {name:"陵容", skill:"息肌之毒", desc:"范围内敌人持续中毒并减速",               dmg:60,  cd:1.0, rangeCells:2.4, proj:"毒", color:"#3f6b35", w:7,   dot:18, dotDur:3, aura:true},
+  {name:"温实初", skill:"妙手回春", desc:"技能伤害范围内敌人，并给胖橘护盾",     dmg:60,  cd:1.0, rangeCells:2.4, aoeCells:0.8, proj:"药", color:"#4a7a5b", w:4.2, period:12, periodMode:"doctor", periodBase:60},
+  {name:"苏培盛", skill:"御前总管", desc:"定时产赏银，请人费用微折",             dmg:60,  cd:1.0, rangeCells:2.4, proj:"针", color:"#5b4a8e", w:4.2, silverEvery:6, silverAmt:1, discount:1}
 ];
 /* 小怪生命：第 1 波普通小怪仍 100（刀4下/骑5下/枪5下/弓7箭，平均约5下）。
    第十三版只加厚血量（用户实玩 v12「基本随便过关」，射程保持 v12 不变：
@@ -707,7 +715,16 @@ var PERSONS = [
    注：本版AI与v13模拟AI不完全同源（同AI跑基础100血对照为
    纯兵种0%/陵容90.0%/华妃100%/甄嬛100%、中位35.2%，陵容档
    高于v13报告的59.2%），故跨版对比看趋势：陵容由能过变基本
-   不能过。 */
+   不能过。
+   第十五版（用户追加「小鬼生命再加一档」+ 圣旨/人物全局概率减小）：
+   第1波普通卒基础血量 200→300（1级兵种平均伤害20，约15下：
+   刀25打12下、骑/枪20打15下、弓15打20箭），成长保持 ×1.31/波、
+   精英×4、BOSS×36 不变，各波血量为 v14 的 1.5 倍：普通第5波883、
+   第10波3408、第15波13150；精英第5波3534；BOSS第5波31806、
+   第10波122706、第15波473393。技能/中毒伤害 SKILL_GROWTH×1.26
+   不跟着涨，射程/伤害/移速/经济不变。概率下调见 PERSONS 与
+   doDraw 处注释（圣旨×0.5、小人物字×0.7、三大人物字×0.4，
+   全波次生效，前5波在原0.6权重之上再叠加）。 */
 var ENEMIES = {
   "谣言":{coeff:1.0, speed:29, reward:1,  cls:""},
   "陷害":{coeff:1.2, speed:26, reward:2,  cls:""},
@@ -720,7 +737,7 @@ var ENEMIES = {
 var HP_GROWTH = 1.31;    /* 第十三版小怪血量成长（v12 为 1.26） */
 var SKILL_GROWTH = 1.26; /* 技能/中毒伤害成长，保持 v12 不变 */
 function waveGrowth(){ return Math.pow(SKILL_GROWTH, G.wave-1); } /* 仅技能/中毒伤害用 */
-function enemyHp(typeName){ return Math.round(200*Math.pow(HP_GROWTH, G.wave-1)*ENEMIES[typeName].coeff); }
+function enemyHp(typeName){ return Math.round(300*Math.pow(HP_GROWTH, G.wave-1)*ENEMIES[typeName].coeff); }
 /* 第十一版地图严格按用户参考图（8列×5行=40格，行列 r1..r5/c1..c8）：
    白色初始可用6格永远固定中央3×2（r2c3-5、r3c3-5）；
    浅灰绿路径16格（左列下行→第4行横穿→下探第5行→右列上行）；
@@ -1108,18 +1125,26 @@ function doDraw(side){
   var discarded = side.bench.filter(Boolean).length;
   side.silver -= cost; side.drawCount++;
   /* 刷新区严格 5 格：整组替换，未摆放的字被刷掉。
-     构成：人物字位 + 1 圣旨（摆放格未全解锁时）+ 兵种，偶有第二个人物字 */
+     构成：人物字位 + 圣旨位（摆放格未全解锁时）+ 兵种，偶有第二个人物字 */
   var unopened = side.slots.filter(function(s){return !s.path && !s.open;}).length;
   /* 第十版前期人物概率降低一点：第1–5波人物字权重为正常的约60%
      （不是 v8 的40%）——第一人物字位 60% 出人物字（否则兵种）、
      第二人物字位 15%（正常25%×60%），期望约0.75个/次；
-     第6波起恢复正常：必出1个 + 25%第二个，期望约1.25个/次。 */
+     第6波起恢复正常：必出1个 + 25%第二个，期望约1.25个/次。
+     第十五版全局再下调（所有波次，前5波在0.6之上叠加）：
+     人物权重总和 41→23（小人物×0.7、三大人物×0.4，见 PERSONS），
+     人物位出现概率乘 23/41≈0.561，叠加后小人物字绝对概率×0.7、
+     三大人物字×0.4；人物字期望第1–5波 0.75→约0.42个/次、
+     第6波起 1.25→约0.70个/次。圣旨位由必出改为 50% 出圣旨、
+     50% 回填兵种（期望 1→0.5个/次，格子全解锁后仍为兵种）。
+     兵种字权重不变，概率差额全部回填兵种。 */
   var early = G.wave<=5;
-  var tiles = [(early && Math.random()>=0.60) ? troopTile(randTroop()) : genPersonChar(side)];
-  tiles.push(unopened>0 ? shovelTile() : troopTile(randTroop()));
+  var personFactor = PERSONS.reduce(function(a,p){return a+p.w;},0)/41; /* 23/41，41为v14权重总和 */
+  var tiles = [Math.random()<(early?0.60:1)*personFactor ? genPersonChar(side) : troopTile(randTroop())];
+  tiles.push((unopened>0 && Math.random()<0.5) ? shovelTile() : troopTile(randTroop()));
   tiles.push(troopTile(randTroop()));
   tiles.push(troopTile(randTroop()));
-  tiles.push(Math.random()<(early?0.15:0.25) ? genPersonChar(side) : troopTile(randTroop()));
+  tiles.push(Math.random()<(early?0.15:0.25)*personFactor ? genPersonChar(side) : troopTile(randTroop()));
   for(var i=tiles.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), tmp=tiles[i]; tiles[i]=tiles[j]; tiles[j]=tmp; }
   tiles.forEach(function(t,k){ t.justDrawn=true; side.bench[k]=t; });
   sfx("draw");
@@ -1753,7 +1778,7 @@ function checkActivation(side, opts){
 
 function spawnEnemy(side, typeName){
   var d=ENEMIES[typeName];
-  var hp = enemyHp(typeName);   /* 200 × 1.31^(波次-1) × 种类系数，BOSS×36（第十四版） */
+  var hp = enemyHp(typeName);   /* 300 × 1.31^(波次-1) × 种类系数，BOSS×36（第十五版） */
   var el=document.createElement("div");
   var strengthCls = d.cls ? d.cls : (d.coeff>=1.5 ? "strong" : (d.speed>=34 ? "fast" : ""));
   el.className="enemy "+strengthCls;
@@ -1830,7 +1855,7 @@ function updateSide(side, dt){
   if(side.spawnTimer<=0){
     spawnEnemy(side, pickEnemyType());
     /* 出怪间隔：第一波约 2.15 秒一只，随波次略密。第十版难度校准见 ENEMIES 处注释
-       （第十四版基础血量200、×1.31/波、BOSS×36=第5波21204血、移速+8%、精英第4波起）。 */
+       （第十五版基础血量300、×1.31/波、BOSS×36=第5波31806血、移速+8%、精英第4波起）。 */
     var base=Math.max(1.1, 2.15 - (G.wave-1)*0.08);
     side.spawnTimer=base*(0.85+Math.random()*0.35);
   }
